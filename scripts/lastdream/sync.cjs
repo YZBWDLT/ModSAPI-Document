@@ -14,7 +14,7 @@ const dest = path.resolve(__dirname, '../../static/last-dream');
 const art = path.join(dest,'art');
 fs.mkdirSync(art,{recursive:true});
 const texture = path.join(source, 'resource/textures/ui/quest_map');
-for (const name of ['sky','dial','inner','constellations','art/deer','art/prism','art/mushroom','art/glimmer']) {
+for (const name of ['sky','dial','inner','constellations','art/deer','art/prism','art/mushroom','art/glimmer','art/fall','art/leaf','art/snow']) {
   fs.copyFileSync(path.join(texture,name+'.png'), path.join(art,path.basename(name)+'.png'));
 }
 
@@ -24,7 +24,7 @@ const ids = new Map();
 const slug = s=>s.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');
 const fragment = html => load(html, {xmlMode:false}, false);
 const formulas = [];
-const imgs = new Set();
+const imgs = new Map();
 for(const f of files){
   const id = f === '光宇宙.md' ? 'light' : String(parseInt(f,10));
   if (books[id] || id==='NaN') throw Error('Unrecognized chapter '+f);
@@ -71,8 +71,7 @@ for(const [b,book] of Object.entries(books)) for(const s of book.sections){
       const filePath=fs.realpathSync(path.resolve(design,file));
       if(!filePath.startsWith(path.join(source,'docs')+path.sep))throw Error(file);
       const name=path.basename(filePath);
-      if(!imgs.has(name))fs.copyFileSync(filePath,path.join(art,name));
-      imgs.add(name);
+      imgs.set(name,filePath);
       a.attr(attr,'art/'+name);
       if(attr==='src'){
         const {width,height}=imageSize(fs.readFileSync(filePath));
@@ -189,7 +188,72 @@ many('effect',6,'霜冻 冻结 暗噬 孢子感染 结晶化 聚光灼伤 星之
 many('land',5,'灵树生态 雪地森林 发光蘑菇地 棱镜之森 彩晶洞穴','主世界');
 many('land',5,'幽怨之地 幽怨空间 光宇宙 记忆中的星界 星界 遗留之海 星梦之屿','区域与维度');
 for(const s of books[16].sections.filter(s=>s.level===2))add('ruin',16,s.title,'探索地点');
-const catalog={books,groups,entries};
+// Keep the source books in the checkout. Only export selected articles and stories.
+const sourceStories=JSON.parse(fs.readFileSync(path.join(__dirname,'stories.json'),'utf8'));
+const storyIds=new Set();
+const chapters=sourceStories.map(({book,key,label,name,art,preview,pages})=>{
+  const stories=pages.map(({source,links,...page})=>{
+    locate(book,source);
+    const id='story/'+key+'/'+page.key;
+    if(storyIds.has(id))throw Error('Duplicate story: '+id);
+    storyIds.add(id);
+    const related=links.map(title=>{
+      const match=entries.find(e=>e.title===title);
+      if(!match)throw Error('Missing story link: '+title);
+      return match.id;
+    });
+    return {...page,id,group:'story',tag:label+' · '+name,related};
+  });
+  return {key,label,name,art,preview,pages:stories};
+});
+const destinations=new Map();
+function bind(ref,url){
+  if(!destinations.has(ref))destinations.set(ref,new Set());
+  destinations.get(ref).add(url);
+}
+for (const chapter of sourceStories){
+  bind('#book/'+chapter.book,'#story/'+chapter.key);
+  for(const page of chapter.pages){
+    bind('#book/'+chapter.book+'/'+locate(chapter.book,page.source).key,'#story/'+chapter.key+'/'+page.key);
+  }
+}
+function selectParts(e){
+  const sections=books[e.b].sections;
+  const first=locate(e.b,e.anchor);
+  const parts=[];
+  if(!e.only){
+    for(let i=sections.indexOf(first);i<sections.length;i++){
+      if(sections[i]!==first&&sections[i].level<=first.level)break;
+      parts.push(sections[i]);
+    }
+  }
+  for(const extra of e.extra)parts.push(locate(e.b,extra));
+  return parts;
+}
+for(const e of entries){
+  e.parts=selectParts(e);
+  for(const s of e.parts)bind('#book/'+e.b+'/'+s.key,'#entry/'+e.id);
+}
+function publish({id,group,title,tag,anchor,info,parts}){
+  const body=parts.map(s=>{
+    const h='h'+Math.min(s.level,4);
+    return (s.key===anchor?'':'<'+h+'>'+s.title+'</'+h+'>')+s.html;
+  }).join('\n');
+  const $=fragment(body);
+  $('a[href^="#book/"]').each((_,el)=>{
+    const a=$(el);
+    const links=destinations.get(a.attr('href'));
+    const target=links?.size===1?[...links][0]:null;
+    if(target && target!=='#entry/'+id)a.attr('href',target);
+    else a.replaceWith(a.contents());
+  });
+  return {id,group,title,tag,info,html:$.html()};
+}
+const catalog={groups,entries:entries.map(publish),chapters};
+// Media in private design chapters should not be copied into a new build.
+for(const [name,filePath] of imgs){
+  if(catalog.entries.some(e=>e.html.includes('"art/'+name+'"')))fs.copyFileSync(filePath,path.join(art,name));
+}
 fs.writeFileSync(path.join(dest,'catalog.js'),'window.CATALOG='+JSON.stringify(catalog)+';\n');
-console.log(files.length+' books, '+entries.length+' entries, '+imgs.size+' references');
+console.log(entries.length+' entries, '+storyIds.size+' stories');
 console.log(groups.map(([id,name])=>name+' '+entries.filter(e=>e.group===id).length).join(' / '));

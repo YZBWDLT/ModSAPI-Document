@@ -1,13 +1,12 @@
 'use strict';
-const {books,groups,entries} = window.CATALOG;
+const {chapters,groups,entries} = window.CATALOG;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const names = Object.fromEntries(groups);
+const names = {...Object.fromEntries(groups),story:'故事剧情'};
 const main = $('#main'), search = $('#search'), input = $('#search input'), drawer = $('#drawer');
 const escapeHtml = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const plain = html => html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-const entryLink = e => '#entry/'+e.id;
-const sourceLink = e => '#book/'+e.b+'/'+e.anchor;
+const entryLink = e=>e.group==='story'?'#'+e.id:'#entry/'+e.id;
 const byTitle = name => entries.find(e=>e.title===name);
 const count = id => entries.filter(e=>e.group===id).length;
 const storageKey = 'last-dream:bookmarks';
@@ -19,10 +18,67 @@ const features = [
   ['发光蘑菇地','mushroom','巨大的菌伞在水洼里映出柔光。越过浮游的孢子与薄雾，林间的光亮便一点点暗了下去。'],
   ['微光','glimmer','入夜后，一点星光从天空落下。走近这位失去记忆的旅伴，跟随它去感知世界的异变。']
 ];
-const shortcuts = [
-  ['0/当前制作范围','当前制作范围'],['2','第一章剧情'],['1','世界观与属性'],
-  ['11','系统与数值'],['14','星塔网络'],['light','光宇宙'],['19','界面设计']
-];
+const stories=chapters.flatMap(c=>c.pages);
+const library=[...entries,...stories];
+const findEntry=id=>library.find(e=>e.id===id);
+const lastPageKey='last-dream:story';
+const pad=n=>String(n).padStart(2,'0');
+let lastPage;
+try{lastPage=stories.find(s=>s.id===localStorage.getItem(lastPageKey))}catch{}
+
+function storyArt(art){
+  if(art!=='stars')return '<img class="story-art" alt="" src="art/'+art+'.png">';
+  const nodes=[[30,99],[98,60],[172,112],[264,30],[326,80],[256,165],[172,112]];
+  const lights=nodes.slice(0,-1).map(([x,y],i)=>
+    '<g transform="translate('+x+' '+y+') scale('+(i===2?1:.5)+')">'+
+      '<circle r="17" opacity=".55"/><path d="M0-16Q1-1 14 0Q1 1 0 16Q-1 1-14 0Q-1-1 0-16" fill="white"/></g>'
+  ).join('');
+  return '<svg aria-hidden="true" class="story-art star-field" viewBox="0 0 360 190" stroke="currentColor" fill="none">'+
+    '<ellipse cx="183" cy="98" rx="171" ry="43" transform="rotate(-17 183 98)" opacity=".36"/>'+
+    '<circle cx="172" cy="112" r="50" opacity=".3" stroke-dasharray="2 4"/>'+
+    '<polyline points="'+nodes.join(' ')+'" opacity=".8"/>'+lights+'</svg>';
+}
+function storyShelf(){
+  const jump=lastPage?'<a href="'+entryLink(lastPage)+'">继续阅读 <span>· '+lastPage.title+'</span>'+icon('arrow')+'</a>':
+    '<a href="#story">开始阅读 '+icon('arrow')+'</a>';
+  return '<section class="wrap chapters">'+sectionHead('故事剧情',jump)+
+    '<div class="story-covers">'+chapters.map(c=>
+      '<a class="cover" href="#story/'+c.key+'">'+storyArt(c.art)+'<div><small>'+c.label+(c.preview?' · 预览':'')+
+      '</small><h3>'+c.name+'</h3><span>'+c.pages.length+' 篇 '+icon('arrow')+'</span></div></a>'
+    ).join('')+'</div></section>';
+}
+function storyPage(id,key){
+  const arc=chapters.find(c=>c.key===id)||chapters[0];
+  const page=arc.pages.find(p=>p.key===key)||arc.pages[0];
+  const pos=arc.pages.indexOf(page);
+  const nav=chapters.map(c=>'<a href="#story/'+c.key+'"'+(c===arc?' aria-current="true"':'')+'>'+
+    c.label+(c.preview?'预览':'')+'</a>').join('');
+  const timeline=arc.pages.map((p,i)=>'<a href="'+entryLink(p)+'"'+(p===page?' aria-current="page"':'')+'>'+
+    '<span>'+pad(i+1)+'</span>'+p.title+'</a>').join('');
+  const prev=arc.pages[pos-1], next=arc.pages[pos+1];
+  const end=arc.key==='main'?'<a href="#story/stars">第二章预览 '+icon('next')+'</a>':
+    '<a href="#story/main">回到第一章 '+icon('arrow')+'</a>';
+  const paragraphs=page.paragraphs.map(t=>t.startsWith('「')?
+    '<blockquote>'+escapeHtml(t)+'</blockquote>':'<p>'+escapeHtml(t)+'</p>').join('');
+  const links=page.related.map(findEntry).map(e=>
+    '<a href="'+entryLink(e)+'">'+icon(e.group)+e.title+'</a>').join('');
+  const small=matchMedia('(max-width: 850px)').matches;
+  main.innerHTML='<div class="wrap inner story">'+breadcrumbs([[null,'故事剧情']])+
+    '<div class="story-head"><h1>故事剧情</h1><nav aria-label="故事分组">'+nav+'</nav></div>'+
+    '<div class="reader"><aside><details class="timeline"'+(small?'':' open')+'>'+
+    '<summary>'+arc.name+'<small>'+pad(pos+1)+' / '+pad(arc.pages.length)+'</small></summary>'+
+    '<nav aria-label="篇目">'+timeline+'</nav></details></aside>'+
+    '<article><div class="story-scene">'+storyArt(page.art)+'<div class="scene-title">'+
+    '<small>'+icon('star')+arc.name+' · '+pad(pos+1)+'</small><h2>'+page.title+'</h2></div>'+bookmark(page)+'</div>'+
+    '<div class="prose">'+paragraphs+'</div>'+
+    '<nav class="story-nav" aria-label="翻篇">'+(prev?'<a href="'+entryLink(prev)+'">'+icon('prev')+prev.title+'</a>':'<a href="#home">'+icon('prev')+'图鉴首页</a>')+
+    (next?'<a href="'+entryLink(next)+'">'+next.title+icon('next')+'</a>':end)+'</nav>'+
+    '<div class="story-links"><span>相关图鉴</span>'+links+'</div></article></div></div>';
+  lastPage=page;
+  try{localStorage.setItem(lastPageKey,page.id)}catch{}
+  return page.title+' · 故事剧情';
+}
+
 function showToast(message){
   clearTimeout(toastTimer);
   $('#toast').textContent=message;
@@ -38,7 +94,7 @@ function toggleSave(button){
   let message=saved.has(id)?'已添加到收藏':'已取消收藏';
   try{localStorage.setItem(storageKey,JSON.stringify([...saved]))}catch{message+='（仅本次浏览）'}
   if(location.hash==='#saved')render(false);
-  else button.outerHTML=bookmark(entries.find(e=>e.id===id));
+  else button.outerHTML=bookmark(findEntry(id));
   showToast(message);
 }
 function breadcrumbs(links){
@@ -71,8 +127,7 @@ function home(){
     '<button data-step="1" aria-label="下一幅">'+icon('next')+'</button></div></div></section>'+
     '<section class="wrap categories">'+sectionHead('图鉴分类','<a href="#group/all">全部条目 <span>'+entries.length+'</span>'+icon('arrow')+'</a>')+
     '<div class="card-grid">'+cards()+'</div><div class="secondary">'+secondary()+'</div></section>'+
-    '<section class="wrap chapters">'+sectionHead('策划分册','<a href="#books">全部分册 <span>'+Object.keys(books).length+'</span>'+icon('arrow')+'</a>')+
-    '<div class="quick">'+shortcuts.map(([id,name])=>'<a href="#book/'+id+'">'+name+'</a>').join('')+'</div></section>';
+    storyShelf();
   switchFeature(slide);
   let start;
   $('.stage').addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
@@ -84,14 +139,14 @@ function home(){
   },{passive:true});
 }
 function entryTile(e){
-  return '<div class="tile"><a href="'+entryLink(e)+'">'+icon(e.group)+'<div><strong>'+e.title+'</strong><small>'+names[e.group]+' · '+e.tag+'</small></div></a>'+bookmark(e)+'</div>';
+  return '<div class="tile"><a href="'+entryLink(e)+'">'+icon(e.group==='story'?'book':e.group)+'<div><strong>'+e.title+'</strong><small>'+names[e.group]+' · '+e.tag+'</small></div></a>'+bookmark(e)+'</div>';
 }
 function collection(group){
   const favorites=group==='saved', all=group==='all';
-  const filtered=entries.filter(e=>favorites?saved.has(e.id):all||e.group===group);
+  const filtered=(favorites?library:entries).filter(e=>favorites?saved.has(e.id):all||e.group===group);
   const title=favorites?'我的收藏':all?'全部条目':names[group];
   const tags=e=>['partner','wild'].includes(e.group)?e.tag.split('、'):[e.tag];
-  const choices=all||favorites?groups.filter(([id])=>filtered.some(e=>e.group===id)).map(([id,name])=>[id,name]):
+  const choices=all||favorites?Object.entries(names).filter(([id])=>filtered.some(e=>e.group===id)).map(([id,name])=>[id,name]):
     [...new Set(filtered.flatMap(tags))].map(t=>[t,t]);
   main.innerHTML='<div class="wrap inner">'+breadcrumbs([[null,title]])+
     '<div class="heading"><h1>'+title+' <span id="total">'+filtered.length+'</span></h1>'+
@@ -116,43 +171,7 @@ function collection(group){
   paint();
   return title;
 }
-function bookList(){
-  main.innerHTML='<div class="wrap inner">'+breadcrumbs([[null,'策划分册']])+'<div class="heading"><h1>策划分册</h1></div><div class="books">'+
-    Object.entries(books).map(([id,b])=>'<a href="#book/'+id+'"><small>'+(id==='light'?'✦':id.padStart(2,'0'))+'</small>'+b.title+icon('next')+'</a>').join('')+'</div></div>';
-  return '策划分册';
-}
-function sectionMarkup(s,includeHeading=true){
-  const rank=Math.min(4,s.level);
-  return '<section id="s-'+s.key+'">'+(includeHeading?'<h'+rank+'>'+s.title+'</h'+rank+'>':'')+s.html+'</section>';
-}
-function readBook(id,anchor){
-  const b=books[id];
-  const nav=b.sections.slice(1).filter(s=>s.level<=3);
-  const i=Object.keys(books).indexOf(id);
-  const prev=Object.keys(books)[i-1],next=Object.keys(books)[i+1];
-  main.innerHTML='<div class="wrap inner">'+breadcrumbs([['#books','策划分册'],[null,b.title]])+
-    '<div class="reader"><aside><details open><summary>本册目录</summary><div>'+nav.map(s=>'<a class="level'+s.level+'" href="#book/'+id+'/'+s.key+'">'+s.title+'</a>').join('')+
-    '</div></details></aside><article><h1>'+b.title+'</h1>'+b.sections.map(s=>sectionMarkup(s,s.level!==1)).join('')+
-    '<div class="book-nav">'+(prev?'<a href="#book/'+prev+'">'+icon('prev')+books[prev].title+'</a>':'')+
-    (next?'<a href="#book/'+next+'">'+books[next].title+icon('next')+'</a>':'')+'</div></article></div></div>';
-  if(matchMedia('(max-width: 850px)').matches)$('aside details').open=false;
-  return b.title;
-}
-function portion(e){
-  const secs=books[e.b].sections;
-  const start=secs.findIndex(s=>s.key===e.anchor);
-  const parts=[];
-  if(!e.only){
-    for(let i=start;i<secs.length;i++){
-      if(i>start&&secs[i].level<=secs[start].level)break;
-      parts.push(secs[i]);
-    }
-  }
-  for(const key of e.extra)parts.push(secs.find(s=>s.key===key));
-  return parts;
-}
-const textOf = e=>[e.title,e.tag,...e.info.flat(),...portion(e).map(s=>plain(s.html))].join(' ');
-for(const e of entries)e.text=textOf(e);
+for(const e of entries)e.text=[e.title,e.tag,...e.info.flat(),plain(e.html)].join(' ');
 const relatedLines=[
   '狼鹿 Neva 雪地森林 狼嚎 唤春 狼灵闪', '微光 世界感知 次元背囊 星光物品',
   '松尾鼠 松果', '棱镜之森 棱光灵 特殊水晶 彩晶之心 彩晶灵', '棱镜之森 彩晶洞穴 彩晶矿 彩晶 结晶化 聚光灼伤',
@@ -167,21 +186,22 @@ function related(e){
   return [...set].slice(0,8);
 }
 function detail(e){
-  const parts=portion(e);
+  const appearances=stories.filter(s=>s.related.includes(e.id));
   const infos=e.info.map(([label,value])=>'<div class="'+(value.length>25?'wide':'')+'"><dt>'+escapeHtml(label)+'</dt><dd>'+escapeHtml(value)+'</dd></div>').join('');
   const more=related(e);
   const feature=features.find(f=>f[0]===e.title);
   main.innerHTML='<div class="wrap inner">'+breadcrumbs([['#group/'+e.group,names[e.group]],[null,e.title]])+
     '<div class="reader entry"><aside>'+(feature?'<img class="aside-art" src="art/'+feature[1]+'.png" alt="'+e.title+'">':'')+
-    '<a class="source" href="'+sourceLink(e)+'">'+icon('book')+'<div><small>查看原文</small>'+books[e.b].title+'</div>'+icon('next')+'</a>'+
+    (appearances.length?'<h3>故事剧情</h3><div class="related">'+appearances.map(s=>'<a href="'+entryLink(s)+'">'+s.title+icon('next')+'</a>').join('')+'</div>':'')+
     (more.length?'<h3>关联条目</h3><div class="related">'+more.map(t=>'<a href="'+entryLink(t)+'">'+t.title+' <small>'+names[t.group]+'</small></a>').join('')+'</div>':'')+'</aside>'+
     '<article><div class="entry-title"><div>'+icon(e.group)+'<div><small>'+e.tag+'</small><h1>'+e.title+'</h1></div></div>'+bookmark(e)+'</div>'+
-    (infos?'<dl>'+infos+'</dl>':'')+parts.map(s=>sectionMarkup(s,s.key!==e.anchor)).join('')+
+    (infos?'<dl>'+infos+'</dl>':'')+e.html+
     '<a class="back" href="#group/'+e.group+'">'+icon('prev')+'浏览'+names[e.group]+'</a></article></div></div>';
   return e.title;
 }
 const index = entries.map(e=>({title:e.title,sub:names[e.group]+' · '+e.tag,href:entryLink(e),type:e.group,text:e.text})).concat(
-  Object.entries(books).flatMap(([id,b])=>b.sections.map(s=>({title:s.title,sub:s.level===1?'策划分册':b.title,href:'#book/'+id+'/'+s.key,type:'book',text:plain(s.html)})))
+  {title:'故事剧情',sub:'第一章 · 自由探索 · 第二章预览',href:'#story',type:'book',text:'故事剧情'},
+  stories.map(s=>({title:s.title,sub:'故事剧情 · '+s.tag,href:entryLink(s),type:'book',text:s.paragraphs.join(' ')}))
 );
 function searchResults(){
   const query=input.value.trim().toLowerCase();
@@ -216,8 +236,7 @@ function render(reset=true){
   let title;
   if(page==='group'&&(id==='all'||groups.some(g=>g[0]===id)))title=collection(id);
   else if(page==='saved')title=collection('saved');
-  else if(page==='books')title=bookList();
-  else if(page==='book'&&Object.hasOwn(books,id))title=readBook(id,key);
+  else if(page==='story')title=storyPage(id,key);
   else if(entry)title=detail(entry);
   else home();
   document.title=title?title+' · 遗梦旧章':'遗梦旧章 · 图鉴';
@@ -225,20 +244,12 @@ function render(reset=true){
     window.scrollTo(0,0);
     main.focus({preventScroll:true});
   }
-  if(page==='book'&&key&&Object.hasOwn(books,id)){
-    const target=document.getElementById('s-'+key);
-    if(target)target.scrollIntoView();
-    const active=$$('aside a').find(a=>a.getAttribute('href')==='#'+route());
-    if(active){
-      active.setAttribute('aria-current','location');
-      if($('aside details').open)$('aside details div').scrollTop=active.offsetTop-95;
-    }
-  }
+
 }
 $$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
 $('#directory').innerHTML='<a href="#home">图鉴首页'+icon('next')+'</a><a href="#group/all">全部条目'+icon('next')+'</a>'+
   '<div>'+groups.map(([id,name])=>'<a href="#group/'+id+'">'+icon(id)+name+'</a>').join('')+'</div>'+
-  '<a href="#books">策划分册'+icon('next')+'</a>'+shortcuts.map(([id,label])=>'<a class="sub" href="#book/'+id+'">'+label+'</a>').join('');
+  '<a href="#story">故事剧情'+icon('next')+'</a>'+chapters.map(c=>'<a class="sub" href="#story/'+c.key+'">'+c.label+' · '+c.name+(c.preview?'（预览）':'')+'</a>').join('');
 $('#menu').onclick=()=>drawer.showModal();
 $('#find').onclick=openSearch;
 input.oninput=searchResults;

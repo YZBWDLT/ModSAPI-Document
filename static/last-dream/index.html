@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#090a0d">
   <title>遗梦旧章 · 图鉴</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="catalog.js"></script>
+  <link rel="stylesheet" href="style.css?v=story1">
+  <script defer src="catalog.js?v=story1"></script>
   <script defer src="icons.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=story1"></script>
 </head>
 <body>
   <a href="#main" class="skip">跳至正文</a>
@@ -20,23 +20,23 @@
       <span>遗梦旧章<small>LAST DREAM</small></span>
     </a>
     <div class="tools">
-      <button type="button" id="find" aria-haspopup="dialog" aria-label="搜索图鉴" aria-keyshortcuts="/">
-        <i data-icon="search"></i><span>搜索图鉴</span><kbd>/</kbd>
+      <button type="button" id="find" aria-haspopup="dialog" aria-label="搜索图鉴与剧情" aria-keyshortcuts="/">
+        <i data-icon="search"></i><span>搜索图鉴与剧情</span><kbd>/</kbd>
       </button>
       <a href="#saved" aria-label="我的收藏" title="我的收藏"><i data-icon="save"></i><span>收藏</span></a>
       <button type="button" id="menu" aria-label="打开目录" aria-haspopup="dialog"><i data-icon="menu"></i><span>目录</span></button>
     </div>
   </div></header>
   <main id="main" tabindex="-1"><noscript>请启用 JavaScript 以查看图鉴。</noscript></main>
-  <footer class="wrap"><img src="mark.svg" alt="" width="31" height="31"><span>遗梦旧章</span><span>第一章 · 元素伙伴</span><a href="#books">策划分册 <i data-icon="next"></i></a></footer>
+  <footer class="wrap"><img src="mark.svg" alt="" width="31" height="31"><span>遗梦旧章</span><span>第一章 · 元素伙伴</span><a href="#story">故事剧情 <i data-icon="next"></i></a></footer>
 
   <dialog id="drawer" aria-labelledby="drawer-title">
     <div class="modal-head"><h2 id="drawer-title">目录</h2><button data-close aria-label="关闭目录"><i data-icon="close"></i></button></div>
     <nav id="directory" aria-label="网站目录"></nav>
   </dialog>
-  <dialog id="search" aria-label="搜索图鉴与策划分册">
+  <dialog id="search" aria-label="搜索图鉴与故事剧情">
     <div class="modal-head"><i data-icon="search"></i>
-      <input type="search" placeholder="搜索条目、效果、获取方式或正文" aria-label="搜索关键词" autocomplete="off">
+      <input type="search" placeholder="搜索条目、剧情或正文" aria-label="搜索关键词" autocomplete="off">
       <button data-close aria-label="关闭搜索"><i data-icon="close"></i></button>
     </div>
     <div id="hits"></div>
