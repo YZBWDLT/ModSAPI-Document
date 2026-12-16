@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="214" viewBox="0 0 1280 214" role="img" aria-labelledby="title desc">
+  <title id="title">缄魂 · 方块生物贴图色板</title>
+  <desc id="desc">暗壳、壳纹、旧骨、魂光。只有最后三色自发光。</desc>
+  <style>
+    text { font: 16px "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; fill: #e2e1dd }
+    .group { font-weight: bold; letter-spacing: 3px }
+    .hex { font: 15px Consolas, monospace; fill: #b1b6c9 }
+  </style>
+  <rect width="1280" height="214" rx="8" fill="#10121a"/>
+  <g transform="translate(24 0)">
+    <text class="group" y="35">暗壳</text>
+    <path d="M56 29H372" stroke="#464957"/>
+    <g transform="translate(0 0)">
+      <rect y="57" width="90" height="71" fill="#0B0A0E" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">腔底</text>
+      <text class="hex" y="183">#0B0A0E</text>
+    </g>
+    <g transform="translate(94 0)">
+      <rect y="57" width="90" height="71" fill="#1A1926" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">壳缝</text>
+      <text class="hex" y="183">#1A1926</text>
+    </g>
+    <g transform="translate(188 0)">
+      <rect y="57" width="90" height="71" fill="#2D2B3F" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">壳面</text>
+      <text class="hex" y="183">#2D2B3F</text>
+    </g>
+    <g transform="translate(282 0)">
+      <rect y="57" width="90" height="71" fill="#3D3F5A" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">顶面</text>
+      <text class="hex" y="183">#3D3F5A</text>
+    </g>
+  </g>
+  <g transform="translate(434 0)">
+    <text class="group" y="35">壳纹</text>
+    <path d="M56 29H184" stroke="#464957"/>
+    <g transform="translate(0 0)">
+      <rect y="57" width="90" height="71" fill="#39545A" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">暗纹</text>
+      <text class="hex" y="183">#39545A</text>
+    </g>
+    <g transform="translate(94 0)">
+      <rect y="57" width="90" height="71" fill="#507981" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">亮纹</text>
+      <text class="hex" y="183">#507981</text>
+    </g>
+  </g>
+  <g transform="translate(656 0)">
+    <text class="group" y="35">旧骨</text>
+    <path d="M56 29H278" stroke="#464957"/>
+    <g transform="translate(0 0)">
+      <rect y="57" width="90" height="71" fill="#AD9F86" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">骨根</text>
+      <text class="hex" y="183">#AD9F86</text>
+    </g>
+    <g transform="translate(94 0)">
+      <rect y="57" width="90" height="71" fill="#C4B79E" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">骨面</text>
+      <text class="hex" y="183">#C4B79E</text>
+    </g>
+    <g transform="translate(188 0)">
+      <rect y="57" width="90" height="71" fill="#DCCFB0" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">骨尖</text>
+      <text class="hex" y="183">#DCCFB0</text>
+    </g>
+  </g>
+  <g transform="translate(974 0)">
+    <text class="group" y="35">魂光</text>
+    <path d="M56 29H278" stroke="#464957"/>
+    <g transform="translate(0 0)">
+      <rect y="57" width="90" height="71" fill="#4FF8BA" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">魂火</text>
+      <text class="hex" y="183">#4FF8BA</text>
+    </g>
+    <g transform="translate(94 0)">
+      <rect y="57" width="90" height="71" fill="#87FBD4" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">亮边</text>
+      <text class="hex" y="183">#87FBD4</text>
+    </g>
+    <g transform="translate(188 0)">
+      <rect y="57" width="90" height="71" fill="#D2FEF7" stroke="#ffffff" stroke-opacity=".12"/>
+      <text y="156">亮芯</text>
+      <text class="hex" y="183">#D2FEF7</text>
+    </g>
+  </g>
+</svg>
