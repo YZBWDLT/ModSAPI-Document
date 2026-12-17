@@ -1,4 +1,4 @@
-@font-face{font-family:Atlas;src:url(title.woff) format("woff");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:Atlas;src:url(title.woff?v=tasks1) format("woff");font-style:normal;font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--bg:#090a0c;--text:#f6f6f7;--soft:#bec1c8;--dim:#9ca1ac;--line:#ffffff2b;--serif:Atlas,"Noto Serif SC","Songti SC",SimSun,serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--bar:76px}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-padding-top:calc(var(--bar) + 28px)}
@@ -29,7 +29,7 @@ main{outline:none;min-height:calc(100vh - 220px)}
 .tools{gap:30px;color:#d6d8dd;font:500 16px var(--serif)}
 .tools a,.tools button{gap:9px;height:40px}
 .tools>a:hover,.tools button:hover,.section-head a:hover,.secondary a:hover,.crumbs a:hover,.text-btn:hover,#directory a:hover{color:white;text-shadow:0 0 12px #ffffff88}
-#find{width:clamp(205px,20vw,306px);padding:0 13px;border:1px solid #ffffff32;border-radius:4px;color:#bcbfc7;gap:12px;font:14px var(--sans);background:#ffffff04}
+#find{width:clamp(228px,20vw,306px);padding:0 13px;border:1px solid #ffffff32;border-radius:4px;color:#bcbfc7;gap:12px;font:14px var(--sans);background:#ffffff04}
 #find:hover{background:#ffffff0d;border-color:#ffffff6b}
 #find svg{width:18px}
 kbd{margin-left:auto;border:1px solid #ffffff3b;border-radius:3px;padding:1px 6px;font:13px/1.25 var(--sans);color:#bec1c8}
@@ -363,4 +363,130 @@ html:has(dialog[open]){overflow:hidden}
   .story-nav{gap:12px}
   .story-nav a{font-size:14px;gap:4px}
   .cover h3{margin-bottom:8px}
+}
+
+/* 任务清单 */
+.catalog-links,.task-mast,.progress-box div,.task-controls,.task-phases,.task-controls label,.task-actions,#task-info .modal-head span{display:flex;align-items:center}
+.catalog-links a:first-child{color:#e3e6ed;padding-right:20px;margin-right:20px;border-right:1px solid var(--line)}
+.catalog-links a{min-height:26px}
+.task-board{max-width:1120px}
+.task-board .crumbs{margin-bottom:20px}
+.task-mast{isolation:isolate;overflow:hidden;position:relative;justify-content:space-between;gap:22px;padding:26px 4%;border-block:1px solid #ffffff33;background:linear-gradient(90deg,#0b0e14e8,#12192642 50%,#090c12dc),url(art/sky.png) center 57%/cover}
+.task-mast::before,.task-mast::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.task-mast::before{background:url(art/constellations.png) center 40%/cover;opacity:.68}
+.task-mast::after{background:url(art/dial.png) center/contain no-repeat;width:39%;top:50%;left:55%;height:auto;aspect-ratio:1;transform:translate(-50%,-50%) rotate(20deg);opacity:.56}
+.task-mast .star-field{position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);width:29%;height:96%;opacity:.84;pointer-events:none;z-index:-1}
+.task-mast h1{font-size:clamp(30px,2.8vw,42px);letter-spacing:.12em;margin:6px 0}
+.task-mast .overline{font-size:14px;color:#dde1ec}
+.task-mast p{color:var(--soft);font-size:14px}
+.progress-box{align-self:end;margin-bottom:9px;width:clamp(200px,22vw,262px);font-size:14px;color:#d5d9e3}
+.progress-box div{justify-content:space-between}
+.progress-box output{color:white;font:21px Georgia,serif;letter-spacing:.08em}
+#task-progress{display:block;width:100%;height:3px;margin-top:14px;appearance:none;border:none;background:#ffffff36;accent-color:#fff}
+#task-progress::-webkit-progress-bar{background:transparent}
+#task-progress::-webkit-progress-value{background:#fafcff;box-shadow:0 0 12px #e5efff}
+#task-progress::-moz-progress-bar{background:white}
+.task-controls{justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:18px 0 10px;border-bottom:1px solid var(--line)}
+.task-phases{gap:clamp(20px,3vw,40px);flex-wrap:wrap;color:var(--soft);font:500 17px var(--serif)}
+.task-phases button{position:relative;padding:14px 0 18px;letter-spacing:.06em}
+.task-phases button:hover,.task-phases [aria-pressed=true]{color:#fff;text-shadow:0 0 12px #fff7}
+.task-phases [aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;height:1px;bottom:-1px;background:white;box-shadow:0 0 8px #fff8}
+.task-controls label{gap:7px;color:var(--soft);cursor:pointer;font-size:14px;padding:7px 0}
+#hide-done{accent-color:#fff;width:15px;height:15px;margin:0}
+#task-list{margin:0;padding:0;list-style:none;--node:30px}
+#task-list li{position:relative}
+#task-list a{display:grid;grid-template-columns:var(--node) 42px minmax(0,1fr) auto 7em 21px;gap:20px;align-items:center;padding:20px 24px;color:#e9ebf0}
+#task-list li::after{content:"";position:absolute;inset:auto 0 0 calc(34px + var(--node));height:1px;background:linear-gradient(90deg,#ffffff1c,#ffffff2b 50%,#ffffff0f);pointer-events:none}
+#task-list li:last-child::after{display:none}
+#task-list .current a{background:linear-gradient(92deg,#b3c9fe1f,#bbcffe09 75%,transparent)}
+#task-list a:hover,#task-list a:focus-visible{background-color:#b5ceff12;color:#fff}
+.task-node{position:relative;display:grid;place-items:center;height:100%;color:white}
+.task-node::before{content:"";width:1px;position:absolute;inset:-20px auto;background:linear-gradient(var(--line) calc(50% - 16px),transparent calc(50% - 16px) calc(50% + 16px),var(--line) calc(50% + 16px))}
+li:first-child .task-node::before{mask-image:linear-gradient(transparent 50%,black 50%)}
+li:last-child .task-node::before{mask-image:linear-gradient(black 50%,transparent 50%)}
+li:only-child .task-node::before{display:none}
+.task-node::after{content:"";position:absolute;transform:rotate(45deg);width:10px;height:10px;border:1px solid #aeb4c1}
+.current .task-node::after,.done .task-node::after{width:19px;height:19px;border-color:currentColor}
+.task-node svg{width:16px;height:16px;filter:drop-shadow(0 0 5px #fff)}
+.current .task-node::after{box-shadow:0 0 14px #c7daff70,inset 0 0 8px #c7daff33}
+.task-no{font:20px Georgia,serif;color:var(--soft);letter-spacing:.08em}
+.task-copy strong{font:600 20px/1.5 var(--serif);letter-spacing:.055em}
+.task-copy small{display:block;margin-top:5px;font-size:14px;color:var(--soft)}
+.task-state,.task-phase{font-size:14px;color:var(--dim)}
+.task-phase{text-align:right}
+.task-state{letter-spacing:.08em}
+.current .task-state{color:#f2f6ff}
+.done .task-copy strong,.done .task-node{color:var(--dim)}
+#task-list a>svg{color:var(--soft);width:17px;justify-self:end}
+#task-empty button{margin:14px auto;color:white;text-decoration:underline}
+#task-info{width:min(680px,93vw);max-height:90dvh;overscroll-behavior:contain}
+#task-info .modal-head{padding:8px 14px 8px 26px}
+#task-info .modal-head span{gap:12px;letter-spacing:.1em;font:500 15px var(--serif);color:var(--soft)}
+.task-banner{min-height:138px;position:relative;display:flex;align-items:center;padding:22px 32px;isolation:isolate;background:linear-gradient(90deg,#0b0e15f2,#121a2622),url(art/sky.png) center 54%/cover;border-bottom:1px solid var(--line);overflow:hidden}
+.task-banner .story-art{position:absolute;z-index:-1;width:47%;height:98%;right:-1%;top:2%;object-fit:contain;mask-image:linear-gradient(to right,transparent,#000 40%)}
+.task-banner small{font:500 14px var(--serif);color:var(--soft);letter-spacing:.14em}
+.task-banner h2{margin-top:7px;font-size:clamp(22px,2vw,27px);text-wrap:balance;text-shadow:0 1px 8px black}
+.task-banner>div{max-width:72%}
+.task-body{padding:22px 32px 0;color:#d9dce3;line-height:1.85;font-size:15px}
+.task-body h3{display:flex;align-items:center;gap:12px;font-size:18px;color:white;margin-bottom:8px}
+.task-body h3::before{content:"";width:7px;height:7px;transform:rotate(45deg);border:1px solid #f5f7ff;box-shadow:0 0 8px #fff4}
+.task-body ul{padding-left:1.35em;margin:0 0 20px}
+.task-body li::marker{color:#a5abb7}
+.task-body li+li{margin-top:6px}
+.task-body .story-links{margin-top:22px;gap:9px 18px}
+.task-actions{position:sticky;bottom:0;justify-content:space-between;padding:15px 26px;gap:8px;background:#101115;border-top:1px solid var(--line)}
+.task-actions button{gap:6px;font-size:14px;color:var(--soft);min-height:40px}
+.task-actions button:disabled{opacity:.35;cursor:default}
+.task-actions button:enabled:hover{color:white;background:#ffffff0e}
+.task-actions svg{width:16px}
+#mark-task{background:#f1f3f8;color:#101115;border:1px solid #fff;padding:0 22px;font-weight:500}
+#mark-task:enabled:hover{color:black;background:#fff;box-shadow:0 0 20px #fff2}
+#mark-task[aria-pressed=true]{color:white;background:#ffffff0a;border-color:#ffffff6b}
+@media(max-width:850px){
+  #task-list a{gap:12px;padding-inline:10px;grid-template-columns:var(--node) 30px minmax(0,1fr) auto auto 16px}
+  .task-phases{font-size:15px;gap:18px}
+  .task-mast::after{opacity:.35}
+  .task-mast .star-field{opacity:.4;left:56%;width:24%}
+}
+@media(max-width:680px){
+  .catalog-links a:first-child{margin-right:10px;padding-right:10px}
+  .catalog-links a{min-height:34px}
+  .task-board .crumbs{margin-bottom:12px}
+  .task-mast{display:block;padding:20px}
+  .task-mast .star-field{left:85%;top:28%;width:38%;opacity:.55}
+  .task-mast::after{width:68%;left:84%;opacity:.34}
+  .task-mast .overline{font-size:12px}
+  .task-mast p{font-size:12px}
+  .progress-box,.task-controls label{font-size:13px}
+  .progress-box{margin:12px 0 0;width:100%}
+  .progress-box output{font-size:17px}
+  #task-progress{margin-top:7px}
+  .task-controls{gap:8px;margin:8px 0 0;padding-bottom:4px}
+  .task-phases{gap:0;width:100%;justify-content:space-between;font-size:clamp(12px,3.46vw,15px)}
+  .task-phases button{padding:11px 0;letter-spacing:0}
+  .task-controls label{margin-left:auto;padding:4px 0}
+  #task-list{--node:24px}
+  #task-list a{grid-template-columns:var(--node) 1fr auto auto 12px;gap:6px 10px;padding:16px 5px}
+  #task-list li::after{left:38px}
+  .task-copy{grid-area:2/2/3/5}
+  .task-copy strong{font-size:17px}
+  .task-copy small{font-size:13px}
+  .task-node{grid-row:1/3}
+  .task-node::before{inset-block:-16px}
+  .task-no{font-size:15px}
+  .task-state,.task-phase{font-size:12px}
+  #task-list a>svg{grid-area:1/5/3/6;width:14px}
+  .task-banner{padding:18px 20px;min-height:118px}
+  .task-banner>div{max-width:78%}
+  .task-banner .story-art{opacity:.8}
+  #task-info .modal-head{padding:6px 9px 6px 18px}
+  .task-body{padding:18px 20px 0;font-size:14px}
+  .task-body h3{font-size:17px}
+  .task-actions{padding:10px 12px}
+  .task-actions button{gap:3px;font-size:13px}
+  #mark-task{padding-inline:10px}
+}
+@media(max-width:410px){
+  .catalog-links span,.catalog-links a:last-child svg{display:none}
+  .categories .section-head{gap:8px}
 }

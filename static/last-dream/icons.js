@@ -1,5 +1,7 @@
 // 图鉴用 64 格线稿，工具栏用 24 格线稿。
 const glyphs = {
+  tasks:'<path d="m3 6 1.6 1.7L8 4m3 2h10M3 12l1.6 1.7L8 10m3 2h10M3 18l1.6 1.7L8 16m3 2h10"/>',
+  tick:'<path d="m4 12 5 5L20 6" stroke-width="2"/>',
   search:'<circle cx="10.4" cy="10.4" r="7.2"/><path d="m16 16 5 5"/>',
   save:'<path d="M5 3h14v18l-7-5-7 5Z"/>',
   menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',

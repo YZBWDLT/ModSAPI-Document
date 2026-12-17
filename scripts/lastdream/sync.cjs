@@ -249,11 +249,27 @@ function publish({id,group,title,tag,anchor,info,parts}){
   });
   return {id,group,title,tag,info,html:$.html()};
 }
-const catalog={groups,entries:entries.map(publish),chapters};
+// 数组顺序即制作顺序。持久化和分享链接使用固定的 key。
+const taskKeys=new Set();
+const targets=[...entries,...chapters.flatMap(chapter=>chapter.pages)];
+const tasks=JSON.parse(fs.readFileSync(path.join(__dirname,'tasks.json'),'utf8')).map(({key,links,...item})=>{
+  if(!/^[a-z][a-z0-9-]*$/.test(key)||taskKeys.has(key))throw Error('Invalid or repeated task key: '+key);
+  taskKeys.add(key);
+  if(!item.phase||!item.title||!item.summary||!item.steps?.length||!item.verify||!links?.length)
+    throw Error('Incomplete task: '+key);
+  if(item.art!=='stars'&&!fs.existsSync(path.join(art,item.art+'.png')))throw Error('Missing task art: '+key);
+  const related=links.map(title=>{
+    const found=targets.filter(target=>target.title===title);
+    if(found.length!==1)throw Error('Unresolved task link: '+key+' / '+title);
+    return found[0].id;
+  });
+  return {key,...item,related};
+});
+const catalog={groups,entries:entries.map(publish),chapters,tasks};
 // Media in private design chapters should not be copied into a new build.
 for(const [name,filePath] of imgs){
   if(catalog.entries.some(e=>e.html.includes('"art/'+name+'"')))fs.copyFileSync(filePath,path.join(art,name));
 }
 fs.writeFileSync(path.join(dest,'catalog.js'),'window.CATALOG='+JSON.stringify(catalog)+';\n');
-console.log(entries.length+' entries, '+storyIds.size+' stories');
+console.log(entries.length+' entries, '+storyIds.size+' stories, '+tasks.length+' tasks');
 console.log(groups.map(([id,name])=>name+' '+entries.filter(e=>e.group===id).length).join(' / '));

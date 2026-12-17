@@ -11,6 +11,8 @@ read = lambda filename: (folder / filename).read_text(encoding="utf-8")
 data = json.loads(read("catalog.js").split("=", 1)[1].rstrip(";\n\r"))
 text = read('index.html') + read('app.js') + ' '.join(g[1] for g in data["groups"])
 text += ''.join(e['title'] for e in data['entries'])
+for task in data["tasks"]:
+    text += task["phase"] + task["title"]
 for chapter in data["chapters"]:
     text += chapter["label"] + chapter["name"]
     text += "".join(page["title"] for page in chapter["pages"])

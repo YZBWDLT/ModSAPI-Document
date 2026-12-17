@@ -1,5 +1,5 @@
 'use strict';
-const {chapters,groups,entries} = window.CATALOG;
+const {chapters,groups,entries,tasks} = window.CATALOG;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const names = {...Object.fromEntries(groups),story:'故事剧情'};
@@ -79,6 +79,125 @@ function storyPage(id,key){
   return page.title+' · 故事剧情';
 }
 
+// 任务顺序由清单决定，勾选仅影响本机视图。
+const taskDialog=$('#task-info');
+const taskStorage='last-dream:tasks';
+const phases=[...new Set(tasks.map(t=>t.phase))];
+let taskPhase='', hideDone=false, done=new Set(), taskSequence=[];
+try{
+  const stored=JSON.parse(localStorage.getItem(taskStorage)||'[]');
+  if(Array.isArray(stored))done=new Set(tasks.filter(t=>stored.includes(t.key)).map(t=>t.key));
+}catch{}
+
+function visibleTasks(){
+  return tasks.filter(t=>(!taskPhase||taskPhase===t.phase)&&(!hideDone||!done.has(t.key)));
+}
+function drawTasks(){
+  const visible=visibleTasks(), next=tasks.find(t=>!done.has(t.key));
+  $('#task-count').textContent=done.size+' / '+tasks.length;
+  $('#task-progress').value=done.size;
+  $$('.task-phases button').forEach(b=>b.setAttribute('aria-pressed',String(taskPhase===b.dataset.phase)));
+  $('#hide-done').checked=hideDone;
+  $('#task-list').innerHTML=visible.map(t=>{
+    const finished=done.has(t.key), current=t===next;
+    const state=finished?'已完成':current?'下一项':'';
+    const number=tasks.indexOf(t)+1;
+    return '<li value="'+number+'" class="'+(finished?'done':current?'current':'')+'">'+
+      '<a data-task="'+t.key+'" href="#tasks/'+t.key+'" aria-haspopup="dialog">'+
+      '<span class="task-node">'+(finished?icon('tick'):current?icon('star'):'')+'</span>'+
+      '<span class="task-no">'+pad(number)+'</span>'+
+      '<span class="task-copy"><strong>'+escapeHtml(t.title)+'</strong><small>'+escapeHtml(t.summary)+'</small></span>'+
+      '<span class="task-state">'+state+'</span><span class="task-phase">'+escapeHtml(t.phase)+'</span>'+icon('next')+
+      '</a></li>';
+  }).join('');
+  $('#task-empty').hidden=visible.length>0;
+}
+function taskPage(key,reset){
+  const task=tasks.find(t=>t.key===key);
+  const fresh=!$('#task-list');
+  if(fresh){
+    main.innerHTML='<div class="wrap inner task-board">'+breadcrumbs([[null,'任务清单']])+
+      '<div class="task-mast">'+storyArt('stars')+'<div><div class="overline">'+icon('star')+'第一章 · 元素伙伴<i></i></div>'+
+        '<h1>任务清单</h1><p>按建议制作顺序排列，点击查看详情。</p></div>'+
+        '<div class="progress-box"><div>本机已完成 <output id="task-count"></output></div>'+
+        '<progress id="task-progress" aria-label="本机完成进度" max="'+tasks.length+'"></progress></div></div>'+
+      '<div class="task-controls"><div class="task-phases" role="group" aria-label="制作阶段">'+
+      ['',...phases].map(p=>'<button data-phase="'+escapeHtml(p)+'">'+escapeHtml(p||'全部任务')+'</button>').join('')+
+      '</div><label><input type="checkbox" id="hide-done">隐藏已完成</label></div>'+
+      '<ol id="task-list" aria-label="按制作顺序排列的任务"></ol>'+
+      '<p id="task-empty" class="empty" hidden>本组任务已全部勾选。<button class="text-btn">显示已完成</button></p></div>';
+    $$('.task-phases button').forEach(b=>b.onclick=()=>{taskPhase=b.dataset.phase;drawTasks()});
+    $('#hide-done').onchange=e=>{hideDone=e.target.checked;drawTasks()};
+    $('#task-empty button').onclick=()=>{hideDone=false;drawTasks();$('#hide-done').focus()};
+    $('#task-list').onclick=e=>{
+      const link=e.target.closest('[data-task]');
+      if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      history.pushState({taskRow:true},'',link.hash);
+      taskPage(link.dataset.task,false);
+    };
+    if(reset){window.scrollTo(0,0);main.focus({preventScroll:true})}
+  }
+  document.title='任务清单 · 遗梦旧章';
+  if(task&&!visibleTasks().includes(task)){taskPhase='';hideDone=false}
+  if(fresh||task)drawTasks();
+  if(task){
+    taskSequence=visibleTasks();
+    showTask(task);
+  }else if(!fresh)restoreTaskFocus();
+}
+function showTask(t){
+  const no=tasks.indexOf(t)+1, at=taskSequence.indexOf(t);
+  const related=t.related.map(findEntry).map(e=>'<a href="'+entryLink(e)+'">'+
+    icon(e.group==='story'?'book':e.group)+escapeHtml(e.title)+'</a>').join('');
+  document.title=t.title+' · 任务清单 · 遗梦旧章';
+  taskDialog.dataset.key=t.key;
+  taskDialog.innerHTML='<div class="modal-head"><span>'+icon('tasks')+'任务 '+pad(no)+' / '+tasks.length+
+    '</span><button data-close aria-label="关闭任务详情" autofocus>'+icon('close')+'</button></div>'+
+    '<div class="task-banner">'+storyArt(t.art)+'<div><small>'+escapeHtml(t.phase)+'</small>'+
+      '<h2 id="task-title">'+escapeHtml(t.title)+'</h2></div></div>'+
+    '<div class="task-body"><h3>制作内容</h3><ul>'+t.steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+
+      '</ul><h3>验收标准</h3><p>'+escapeHtml(t.verify)+'</p>'+
+      '<div class="story-links"><span>相关条目</span>'+related+'</div></div>'+
+    '<div class="task-actions"><button data-move="-1" '+(at===0?'disabled':'')+'>'+icon('prev')+'上一项</button>'+
+    '<button id="mark-task"></button><button data-move="1" '+(at===taskSequence.length-1?'disabled':'')+'>下一项'+icon('next')+'</button></div>';
+  function updateMark(){
+    const marked=done.has(t.key);
+    $('#mark-task').innerHTML=icon('tick')+(marked?'取消完成':'标为完成');
+    $('#mark-task').setAttribute('aria-pressed',String(marked));
+  }
+  updateMark();
+  $('#mark-task').onclick=()=>{
+    if(done.has(t.key))done.delete(t.key);else done.add(t.key);
+    updateMark();
+    try{localStorage.setItem(taskStorage,JSON.stringify([...done]))}
+    catch{$('#mark-task').textContent=done.has(t.key)?'已完成（仅本次）':'已取消（仅本次）'}
+    drawTasks();
+  };
+  $$('[data-move]').forEach(b=>b.onclick=()=>{
+    const dest=taskSequence[at+Number(b.dataset.move)];
+    history.replaceState(history.state,'','#tasks/'+dest.key);
+    showTask(dest);
+  });
+  if(!taskDialog.open)taskDialog.showModal();
+  taskDialog.scrollTop=0;
+  $('#task-info [data-close]').focus({preventScroll:true});
+}
+function restoreTaskFocus(){
+  const rows=$$('[data-task]'), active=tasks.findIndex(t=>t.key===taskDialog.dataset.key);
+  const row=rows.find(a=>tasks.findIndex(t=>t.key===a.dataset.task)>=active)||rows.at(-1)||$('#hide-done');
+  row.focus({preventScroll:true});
+  row.scrollIntoView({block:'nearest'});
+}
+taskDialog.addEventListener('close',()=>{
+  if(taskDialog.open||route()!=='tasks/'+taskDialog.dataset.key)return;
+  if(history.state?.taskRow)history.back();
+  else{
+    history.replaceState(history.state,'','#tasks');
+    taskPage(null,false);
+  }
+});
+
 function showToast(message){
   clearTimeout(toastTimer);
   $('#toast').textContent=message;
@@ -125,7 +244,9 @@ function home(){
     '<div class="carousel"><button data-step="-1" aria-label="上一幅">'+icon('prev')+'</button>'+
     features.map(([title],i)=>'<button data-dot="'+i+'" aria-label="'+title+'"></button>').join('')+
     '<button data-step="1" aria-label="下一幅">'+icon('next')+'</button></div></div></section>'+
-    '<section class="wrap categories">'+sectionHead('图鉴分类','<a href="#group/all">全部条目 <span>'+entries.length+'</span>'+icon('arrow')+'</a>')+
+    '<section class="wrap categories">'+sectionHead('图鉴分类',
+      '<nav class="catalog-links" aria-label="图鉴快捷入口"><a href="#tasks">'+icon('tasks')+'任务清单</a>'+
+      '<a href="#group/all">全部条目 <span>'+entries.length+'</span>'+icon('arrow')+'</a></nav>')+
     '<div class="card-grid">'+cards()+'</div><div class="secondary">'+secondary()+'</div></section>'+
     storyShelf();
   switchFeature(slide);
@@ -200,6 +321,8 @@ function detail(e){
   return e.title;
 }
 const index = entries.map(e=>({title:e.title,sub:names[e.group]+' · '+e.tag,href:entryLink(e),type:e.group,text:e.text})).concat(
+  {title:'任务清单',sub:'第一章 · 制作顺序',href:'#tasks',type:'tasks',text:'制作任务 开发计划 任务清单'},
+  tasks.map(t=>({title:t.title,sub:'任务清单 · '+t.phase,href:'#tasks/'+t.key,type:'tasks',text:[t.summary,...t.steps,t.verify].join(' ')})),
   {title:'故事剧情',sub:'第一章 · 自由探索 · 第二章预览',href:'#story',type:'book',text:'故事剧情'},
   stories.map(s=>({title:s.title,sub:'故事剧情 · '+s.tag,href:entryLink(s),type:'book',text:s.paragraphs.join(' ')}))
 );
@@ -236,6 +359,7 @@ function render(reset=true){
   let title;
   if(page==='group'&&(id==='all'||groups.some(g=>g[0]===id)))title=collection(id);
   else if(page==='saved')title=collection('saved');
+  else if(page==='tasks')return taskPage(id,reset);
   else if(page==='story')title=storyPage(id,key);
   else if(entry)title=detail(entry);
   else home();
@@ -249,6 +373,7 @@ function render(reset=true){
 $$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
 $('#directory').innerHTML='<a href="#home">图鉴首页'+icon('next')+'</a><a href="#group/all">全部条目'+icon('next')+'</a>'+
   '<div>'+groups.map(([id,name])=>'<a href="#group/'+id+'">'+icon(id)+name+'</a>').join('')+'</div>'+
+  '<a href="#tasks">任务清单'+icon('next')+'</a>'+
   '<a href="#story">故事剧情'+icon('next')+'</a>'+chapters.map(c=>'<a class="sub" href="#story/'+c.key+'">'+c.label+' · '+c.name+(c.preview?'（预览）':'')+'</a>').join('');
 $('#menu').onclick=()=>drawer.showModal();
 $('#find').onclick=openSearch;
@@ -285,5 +410,8 @@ document.addEventListener('click',event=>{
     $('#viewer').showModal();
   }
 });
-window.addEventListener('hashchange',()=>{for(const d of $$('dialog[open]'))d.close();render()});
+window.addEventListener('hashchange',()=>{
+  for(const d of $$('dialog[open]'))d.close();
+  render();
+});
 render();
