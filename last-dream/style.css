@@ -1,4 +1,4 @@
-@font-face{font-family:Atlas;src:url(title.woff?v=tasks3) format("woff");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:Atlas;src:url(title.woff?v=tasks4) format("woff");font-style:normal;font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--bg:#090a0c;--text:#f6f6f7;--soft:#bec1c8;--dim:#9ca1ac;--line:#ffffff2b;--serif:Atlas,"Noto Serif SC","Songti SC",SimSun,serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--bar:76px}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-padding-top:calc(var(--bar) + 28px)}
@@ -433,6 +433,13 @@ li:only-child .task-node::before{display:none}
 .task-body{padding:22px 32px 0;color:#d9dce3;line-height:1.85;font-size:15px}
 .task-body h3{display:flex;align-items:center;gap:12px;font-size:18px;color:white;margin-bottom:8px}
 .task-body h3::before{content:"";width:7px;height:7px;transform:rotate(45deg);border:1px solid #f5f7ff;box-shadow:0 0 8px #fff4}
+.task-lore{margin-bottom:20px}
+.task-reference{display:block;position:relative;width:min(100%,54dvh,500px);margin:0 auto 22px;cursor:zoom-in;border:1px solid #ffffff42}
+.task-reference img{width:100%;height:auto}
+.task-reference span{display:flex;gap:6px;align-items:center;position:absolute;right:7px;bottom:7px;padding:3px 9px;background:#0a0c11dc;color:white;font-size:12px}
+.task-reference svg{width:14px;height:14px}
+.task-reference:hover span{background:#080a0f}
+.task-body:has(.task-reference){padding-bottom:22px}
 .task-body ul{padding-left:1.35em;margin:0 0 20px}
 .task-body li::marker{color:#a5abb7}
 .task-body li+li{margin-top:6px}

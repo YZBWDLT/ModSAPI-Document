@@ -261,9 +261,14 @@ const taskGroups=sections.map(section=>{
     const id=section.key+'/'+key;
     if(!/^[a-z][a-z0-9-]*$/.test(key)||taskKeys.has(id))throw Error('Invalid or repeated task: '+id);
     taskKeys.add(id);
-    if(!item.tag||!item.title||!item.summary||!item.steps?.length||!item.verify||!links?.length)
+    if(!item.tag||!item.title||!item.summary||!item.steps?.length||!item.verify||!Array.isArray(links))
       throw Error('Incomplete task: '+id);
     if(item.art!=='stars'&&!fs.existsSync(path.join(art,item.art+'.png')))throw Error('Missing task art: '+id);
+    if(item.reference){
+      const {file,alt}=item.reference;
+      if(!/^[a-z0-9_-]+\.png$/.test(file)||!alt||!fs.existsSync(path.join(art,file)))
+        throw Error('Invalid task reference: '+id);
+    }
     const related=links.map(title=>{
       const found=targets.filter(target=>target.title===title);
       if(found.length!==1)throw Error('Unresolved task link: '+id+' / '+title);

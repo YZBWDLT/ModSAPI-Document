@@ -29,5 +29,6 @@ npm run build
 
 - `#tasks` 默认显示模型，保留原来的 `#tasks/creatures` 链接和勾选记录，`#tasks/buildings` 和 `#tasks/textures` 分别进入建筑与贴图。任务详情地址为 `#tasks/<板块 key>/<任务 key>`。
 - `tag` 是类型或场景，`title` 与 `summary` 用于清单，`steps` 列出制作内容，`verify` 写验收条件。
-- `links` 填图鉴或剧情完整标题，`art` 填站内插画文件名（省略扩展名）或 `stars`。修改后执行上方的同步、字体生成和构建步骤，并更新网页引用的资源版本。
+- `lore` 可选，用于角色设定。需要展示可放大的参考图时，在 `static/last-dream/art/` 下放置 PNG，在任务中填写 `reference.file`（文件名）与 `reference.alt`（图片说明）。
+- `links` 填图鉴或剧情完整标题，没有关联条目时填空数组，`art` 填站内插画文件名（省略扩展名）或 `stars`。修改后执行上方的同步、字体生成和构建步骤，并更新网页引用的资源版本。
 - 个人勾选记录按板块保存在浏览器的 `last-dream:tasks:<板块 key>` 中，项目实际进度需另行核对。

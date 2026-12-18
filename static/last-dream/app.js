@@ -159,6 +159,9 @@ function showTask(t){
   const no=tasks.indexOf(t)+1, at=taskSequence.indexOf(t);
   const related=t.related.map(findEntry).map(e=>'<a href="'+entryLink(e)+'">'+
     icon(e.group==='story'?'book':e.group)+escapeHtml(e.title)+'</a>').join('');
+  const ref=t.reference;
+  const picture=ref?'<button class="task-reference" aria-haspopup="dialog" aria-label="放大查看'+escapeHtml(t.title)+'参考图">'+
+    '<img src="art/'+escapeHtml(ref.file)+'" alt="'+escapeHtml(ref.alt)+'"><span>'+icon('search')+'查看大图</span></button>':'';
   document.title=t.title+' · 任务清单 · 遗梦旧章';
   taskDialog.dataset.section=activeGroup.key;
   taskDialog.dataset.key=t.key;
@@ -166,9 +169,11 @@ function showTask(t){
     '</span><button data-close aria-label="关闭任务详情" autofocus>'+icon('close')+'</button></div>'+
     '<div class="task-banner">'+storyArt(t.art)+'<div><small>'+escapeHtml(t.tag)+'</small>'+
       '<h2 id="task-title">'+escapeHtml(t.title)+'</h2></div></div>'+
-    '<div class="task-body"><h3>制作内容</h3><ul>'+t.steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+
+    '<div class="task-body">'+picture+
+      (t.lore?'<h3>角色设定</h3><p class="task-lore">'+escapeHtml(t.lore)+'</p>':'')+
+      '<h3>制作内容</h3><ul>'+t.steps.map(s=>'<li>'+escapeHtml(s)+'</li>').join('')+
       '</ul><h3>验收标准</h3><p>'+escapeHtml(t.verify)+'</p>'+
-      '<div class="story-links"><span>相关条目</span>'+related+'</div></div>'+
+      (related?'<div class="story-links"><span>相关条目</span>'+related+'</div>':'')+'</div>'+
     '<div class="task-actions"><button data-move="-1" '+(at===0?'disabled':'')+'>'+icon('prev')+'上一项</button>'+
     '<button id="mark-task"></button><button data-move="1" '+(at===taskSequence.length-1?'disabled':'')+'>下一项'+icon('next')+'</button></div>';
   function updateMark(){
@@ -336,7 +341,7 @@ const index = entries.map(e=>({title:e.title,sub:names[e.group]+' · '+e.tag,hre
   taskGroups.flatMap(g=>[
     {title:g.title+'任务',sub:'任务清单 · '+g.items.length+' 项',href:taskPath(g),type:g.icon,text:g.title+'制作任务'},
     ...g.items.map(t=>({title:t.title,sub:'任务清单 · '+g.title+' · '+t.tag,href:taskPath(g,t),
-      type:'tasks',text:[t.summary,...t.steps,t.verify].join(' ')}))
+      type:'tasks',text:[t.summary,t.lore,...t.steps,t.verify].join(' ')}))
   ]),
   {title:'故事剧情',sub:'第一章 · 自由探索 · 第二章预览',href:'#story',type:'book',text:'故事剧情'},
   stories.map(s=>({title:s.title,sub:'故事剧情 · '+s.tag,href:entryLink(s),type:'book',text:s.paragraphs.join(' ')}))
@@ -418,10 +423,11 @@ document.addEventListener('click',event=>{
   if(btn?.hasAttribute('data-step'))switchFeature(slide+Number(btn.dataset.step));
   if(btn?.hasAttribute('data-dot'))switchFeature(Number(btn.dataset.dot));
   if(btn?.hasAttribute('data-save'))toggleSave(btn);
-  if(node.matches('article img, article a[href^="art/"]:not([href$=".gpl"])')){
+  if(btn?.matches('.task-reference')||node.matches('article img, article a[href^="art/"]:not([href$=".gpl"])')){
     event.preventDefault();
-    $('#viewer img').src=node.src||node.href;
-    $('#viewer img').alt=node.alt||node.textContent;
+    const source=btn?.querySelector('img')||node;
+    $('#viewer img').src=source.src||source.href;
+    $('#viewer img').alt=source.alt||source.textContent;
     $('#viewer').showModal();
   }
 });
