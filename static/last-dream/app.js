@@ -332,7 +332,7 @@ function detail(e){
   return e.title;
 }
 const index = entries.map(e=>({title:e.title,sub:names[e.group]+' · '+e.tag,href:entryLink(e),type:e.group,text:e.text})).concat(
-  {title:'任务清单',sub:'生物 · 建筑 · 贴图',href:'#tasks',type:'tasks',text:'制作任务 开发计划 任务清单'},
+  {title:'任务清单',sub:taskGroups.map(g=>g.title).join(' · '),href:'#tasks',type:'tasks',text:'制作任务 开发计划 任务清单'},
   taskGroups.flatMap(g=>[
     {title:g.title+'任务',sub:'任务清单 · '+g.items.length+' 项',href:taskPath(g),type:g.icon,text:g.title+'制作任务'},
     ...g.items.map(t=>({title:t.title,sub:'任务清单 · '+g.title+' · '+t.tag,href:taskPath(g,t),

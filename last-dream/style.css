@@ -1,4 +1,4 @@
-@font-face{font-family:Atlas;src:url(title.woff?v=tasks2) format("woff");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:Atlas;src:url(title.woff?v=tasks3) format("woff");font-style:normal;font-weight:400 700;font-display:swap}
 :root{color-scheme:dark;--bg:#090a0c;--text:#f6f6f7;--soft:#bec1c8;--dim:#9ca1ac;--line:#ffffff2b;--serif:Atlas,"Noto Serif SC","Songti SC",SimSun,serif;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;--bar:76px}
 *{box-sizing:border-box}
 html{background:var(--bg);scroll-padding-top:calc(var(--bar) + 28px)}
