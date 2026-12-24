@@ -30,7 +30,7 @@ const result = FormUIReact.compile(tree, {namespace: 'my_page', css: stylesheet}
 
 打开 [JSX 编辑器](/formui/react-ui/index.html) 查看转换示例。左侧可编辑 JSX 和 CSS，也可导入文件。右侧可查看实际 JSON UI、解码后的组件数据和接入代码。勾选「生成 HUD 调用」会改变 Python 调用示例，同一份界面文件可用于两种模式。
 
-使用自己的网页时只需引入 [formui-react.js](/formui/react-ui/formui-react.js)。文件内已包含 JSX 解析器和许可。
+使用自己的网页时只需引入 <a href="/formui/react-ui/formui-react.js" download>formui-react.js</a>。文件内已包含 JSX 解析器和许可。
 
 ```html
 <script src="./formui-react.js"></script>

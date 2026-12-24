@@ -8,7 +8,7 @@ sidebar_position: 1
 
 FormUI 是网易《我的世界》ModSDK 的 Python 界面库。它包含行为包、资源包和开发时使用的编译工具。可以单独接入模组，不需要安装 ModSAPI。
 
-[源码仓库](https://github.com/jincarrot/FormUI) · [快速接入](quickstart.md) · [示例工程](examples.md) · [许可协议](https://github.com/jincarrot/FormUI/blob/main/LICENSE)
+[源码仓库](https://github.com/jincarrot/FormUI) · [快速接入](quickstart.md) · [示例工程](examples.md) · [MITNC-1.0 许可协议](https://github.com/jincarrot/FormUI/blob/main/LICENSE)
 
 ## 选择开发方式
 
@@ -32,4 +32,4 @@ FormUI React 实现了常用的 HTML、CSS 和组件接口。涉及浏览器专�
 
 ## 许可
 
-允许在免费或收费作品中嵌入 FormUI。允许修改及免费再分发，禁止售卖库本身、修改版或变相付费分发。欢迎自愿署名。第三方字体等资源遵循各自许可。
+FormUI 采用 MITNC-1.0（MIT + NO CLAUDE）。除协议第 2 条列明的 Anthropic 等排除对象外，获许可者可商用、修改和收费分发。再分发时须保留版权声明、许可声明与第 2 条，衍生作品也受该条约束。第三方资源遵循各自的许可。

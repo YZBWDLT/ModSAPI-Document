@@ -1,6 +1,6 @@
 # FormUI 示例工程
 
-[下载示例包](https://modsapi.pages.dev/formui/FormUI-examples.zip) · [下载 FormUI](https://github.com/jincarrot/FormUI/archive/refs/heads/main.zip) · [完整文档](https://modsapi.pages.dev/docs/extra_lib/FormUI/intro/)
+[下载示例包](https://modsapi.nekoawa.com/formui/FormUI-examples.zip) · [下载 FormUI](https://github.com/jincarrot/FormUI/archive/refs/heads/main.zip) · [完整文档](https://modsapi.nekoawa.com/docs/extra_lib/FormUI/intro/)
 
 示例包只含演示脚本、演示资源和辅助工具。将两个压缩包分别解压，用 Python 3.8 或更高版本运行下列命令。第一个参数指向含有 `behavior`、`resource` 和 `tools` 的 FormUI 源码目录。第二个参数是一个全新的输出目录。
 
@@ -15,4 +15,4 @@ python prepare.py ../FormUI-main ../FormUI-Demo
 - 采集计数器在 `behavior/scripts/react_example.py`。列表工厂在 `tools/examples/listview_form.py`，这两个示例供单独调用。
 - `tools/generate_*.py`、`react_symbols.py` 和 `preview_*.py` 用于维护字库和样式。常规编译不依赖这些工具。
 
-示例采用 [FormUI 许可协议](LICENSE)。库内第三方资源遵循其原有授权。
+示例采用 [MITNC-1.0 许可协议](LICENSE)。库内第三方资源遵循其原有授权。

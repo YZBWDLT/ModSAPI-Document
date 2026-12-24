@@ -4,8 +4,8 @@
   <ShortName>ModSAPI</ShortName>
   <Description>Search ModSAPI</Description>
   <InputEncoding>UTF-8</InputEncoding>
-  <Image width="16" height="16" type="image/x-icon">https://modsapi.pages.dev/img/favicon.ico</Image>
-  <Url type="text/html" method="get" template="https://modsapi.pages.dev/search?q={searchTerms}"/>
-  <Url type="application/opensearchdescription+xml" rel="self" template="https://modsapi.pages.dev/opensearch.xml" />
-  <moz:SearchForm>https://modsapi.pages.dev/</moz:SearchForm>
+  <Image width="16" height="16" type="image/x-icon">https://modsapi.nekoawa.com/img/favicon.ico</Image>
+  <Url type="text/html" method="get" template="https://modsapi.nekoawa.com/search?q={searchTerms}"/>
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://modsapi.nekoawa.com/opensearch.xml" />
+  <moz:SearchForm>https://modsapi.nekoawa.com/</moz:SearchForm>
 </OpenSearchDescription>
