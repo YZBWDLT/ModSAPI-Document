@@ -1,0 +1,38 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ContainerSlot
+[type] ContainerSlot  容器槽位
+[get] ContainerSlot.amount: number  容器槽位：读取数量
+[set] ContainerSlot.amount = number  容器槽位：设置数量
+[call] ContainerSlot.clearDynamicProperties(): void  容器槽位：清除动态属性
+[call] ContainerSlot.getCanDestroy(): string[]  容器槽位：获取可破坏的方块列表
+[call] ContainerSlot.getCanPlaceOn(): string[]  容器槽位：获取可放置到的方块列表
+[call] ContainerSlot.getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined  容器槽位：获取动态属性
+[call] ContainerSlot.getDynamicPropertyIds(): string[]  容器槽位：获取动态属性标识符列表
+[call] ContainerSlot.getDynamicPropertyTotalByteCount(): number  容器槽位：获取动态属性总字节数
+[call] ContainerSlot.getItem(): ItemStack | undefined  容器槽位：获取槽位物品
+[call] ContainerSlot.getLore(): string[]  容器槽位：获取物品描述
+[call] ContainerSlot.getRawLore(): RawMessage[]  容器槽位：获取原始物品描述
+[call] ContainerSlot.getTags(): string[]  容器槽位：获取全部标签
+[call] ContainerSlot.hasItem(): boolean  容器槽位：是否具有物品
+[call] ContainerSlot.hasTag(tag: string): boolean  容器槽位：是否具有标签
+[get] ContainerSlot.isStackable: boolean  容器槽位：读取是否可堆叠
+[call] ContainerSlot.isStackableWith(itemStack: ItemStack): boolean  容器槽位：是否可以与物品合并
+[get] ContainerSlot.isValid: boolean  容器槽位：读取是否有效
+[get] ContainerSlot.keepOnDeath: boolean  容器槽位：读取保留在死亡
+[set] ContainerSlot.keepOnDeath = boolean  容器槽位：设置保留在死亡
+[get] ContainerSlot.lockMode: ItemLockMode  容器槽位：读取锁定模式
+[set] ContainerSlot.lockMode = ItemLockMode  容器槽位：设置锁定模式
+[get] ContainerSlot.maxAmount: number  容器槽位：读取最大数量
+[get] ContainerSlot.nameTag: string  容器槽位：读取显示名称
+[set] ContainerSlot.nameTag = string  容器槽位：设置显示名称
+[call] ContainerSlot.setCanDestroy(blockIdentifiers?: string[]): void  容器槽位：设置可破坏的方块列表
+[call] ContainerSlot.setCanPlaceOn(blockIdentifiers?: string[]): void  容器槽位：设置可放置到的方块列表
+[call] ContainerSlot.setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void  容器槽位：批量设置动态属性
+[call] ContainerSlot.setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void  容器槽位：设置动态属性
+[call] ContainerSlot.setItem(itemStack?: ItemStack): void  容器槽位：设置槽位物品
+[call] ContainerSlot.setLore(loreList?: (RawMessage | string)[]): void  容器槽位：设置物品描述
+[get] ContainerSlot.type: ItemType  容器槽位：读取类型
+[get] ContainerSlot.typeId: string  容器槽位：读取类型标识符

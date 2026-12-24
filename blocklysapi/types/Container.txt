@@ -1,0 +1,24 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## Container
+[type] Container  容器
+[call] Container.addItem(itemStack: ItemStack): ItemStack | undefined  容器：添加物品
+[call] Container.clearAll(): void  容器：清除全部
+[get] Container.containerRules: ContainerRules  容器：读取容器规则
+[call] Container.contains(itemStack: ItemStack): boolean  容器：包含
+[get] Container.emptySlotsCount: number  容器：读取空槽位数量
+[call] Container.find(itemStack: ItemStack): number | undefined  容器：查找
+[call] Container.findLast(itemStack: ItemStack): number | undefined  容器：查找最后
+[call] Container.firstEmptySlot(): number | undefined  容器：查找第一个空槽位
+[call] Container.firstItem(): number | undefined  容器：获取第一个物品
+[call] Container.getItem(slot: number): ItemStack | undefined  容器：获取槽位物品
+[call] Container.getSlot(slot: number): ContainerSlot  容器：获取槽位
+[get] Container.isValid: boolean  容器：读取是否有效
+[call] Container.moveItem(fromSlot: number, toSlot: number, toContainer: Container): void  容器：移动物品
+[call] Container.setItem(slot: number, itemStack?: ItemStack): void  容器：设置槽位物品
+[get] Container.size: number  容器：读取大小
+[call] Container.swapItems(slot: number, otherSlot: number, otherContainer: Container): void  容器：交换物品
+[call] Container.transferItem(fromSlot: number, toContainer: Container): ItemStack | undefined  容器：转移物品
+[get] Container.weight: number  容器：读取权重

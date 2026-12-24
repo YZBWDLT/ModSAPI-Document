@@ -1,0 +1,178 @@
+{
+const KEY = "bs_demo:tide_hud_v1";
+const defaultPrefs = {right:false, position:true, warnings:true, fast:false};
+let root;
+const css = `
+.tide, .tide-settings { font-size:10px; color:#e5fcff; background:rgba(11,26,42,.94);
+  border:1px solid #427888; border-radius:7px; box-sizing:border-box; }
+.tide { width:148px; height:77px; padding:4px 7px; }
+.tide .rail { display:flex; align-items:center; gap:4px; height:16px; }
+.tide .track { width:70px; height:4px; background:#314b60; }
+.tide .unit { width:24px; color:#90c4cf; }
+.tide .value { font-size:9px; }
+.tide .loc { color:#a7c4dc; font-size:9px; }
+.tide .alert { color:#ff957e; }
+.tide-settings { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:324px; height:188px; padding:10px; background:#101f35; }
+.tide-settings .strip { height:25px; display:flex; align-items:center; gap:5px; }
+.tide-settings .title { font-size:14px; color:#85f3d5; }
+.tide-settings .pair { display:flex; align-items:center; gap:12px; height:96px; }
+.tide .grow, .tide-settings .grow { flex:1; }
+.tide .aqua { color:#85f3d5; }
+.tide-settings .hint { height:17px; font-size:9px; color:#bad8ec; }
+.tide button, .tide-settings button { color:#dff8ff; background:#253e57;
+  border:0; border-radius:4px; height:21px; padding:0 5px; font-size:10px; }
+.tide button { width:26px; height:15px; font-size:9px; padding:0; }
+.tide-settings .option { width:138px; margin-bottom:2px; }
+.tide-settings .enabled { background:#195457; color:#9af6db; }
+.tide-settings .apply { background:#85f3d5; color:#11283b; }
+.tide button:hover, .tide-settings button:hover { background:#3b6584; color:white; }
+.tide button:active, .tide-settings button:active { background:#156370; }
+@media (max-width:335px),(max-height:202px) { .tide-settings { transform:translate(-50%,-50%) scale(.79); } }
+`;
+
+function settings() {
+    try {
+        const raw = player.getDynamicProperty(KEY);
+        const stored = typeof raw === "string" ? JSON.parse(raw) : {};
+        return {...defaultPrefs, ...stored};
+    } catch {
+        return {...defaultPrefs};
+    }
+}
+
+function clock() {
+    const total = Math.floor(((world.getTimeOfDay() + 6000) % 24000) * 60 / 1000);
+    const pad = n => (n < 10 ? "0" : "") + n;
+    return pad(Math.floor(total/60)) + ":" + pad(total%60);
+}
+
+function vitals(id) {
+    try {
+        const attr = player.getComponent(id);
+        if (attr && attr.effectiveMax > 0) return [Math.ceil(attr.currentValue), Math.ceil(attr.effectiveMax)];
+    } catch {}
+    return null;
+}
+
+function snapshot() {
+    if (!player.isValid) return null;
+    try {
+        const hp = vitals("minecraft:health");
+        const hunger = vitals("minecraft:player.hunger");
+        const bag = player.getComponent("minecraft:inventory")?.container;
+        const free = bag?.isValid ? bag.emptySlotsCount : null;
+        const yaw = (player.getRotation().y % 360 + 360) % 360;
+        const facing = ["南","西南","西","西北","北","东北","东","东南"][Math.round(yaw/45) % 8];
+        const dim = player.dimension.id;
+        const place = dim === "minecraft:nether" ? "下界" : dim === "minecraft:the_end" ? "末地" : "主世界";
+        const {x,y,z} = player.location;
+        const coords = [x,y,z].map(Math.floor).join(" ");
+        const warn = hp && hp[0] <= hp[1]*.3 ? "生命偏低" :
+            hunger && hunger[0] <= 6 ? "需要进食" : free === 0 ? "背包已满" : "";
+        return {hp, hunger, free, facing, place, coords, warn, time:clock(), level:player.level};
+    } catch {
+        return null;
+    }
+}
+
+function Metric({name, value, color}) {
+    const percent = value ? Math.min(100, Math.max(0, Math.round(value[0]*100/value[1]))) : 0;
+    return <div className="rail">
+        <span className="unit">{name}</span>
+        <div className="track"><div style={{width:percent+"%", height:4, background:color}} /></div>
+        <span className="value">{value ? value.join("/") : "—"}</span>
+    </div>;
+}
+
+function Gauge({prefs, live}) {
+    const [data,setData] = useState(snapshot);
+    useEffect(() => {
+        if (!live) return;
+        let last = "";
+        const id = system.runInterval(() => {
+            const current = snapshot();
+            const encoded = JSON.stringify(current);
+            if (encoded !== last) {
+                last = encoded;
+                setData(current);
+            }
+        }, prefs.fast ? 10 : 30);
+        return () => system.clearRun(id);
+    }, [live, prefs.fast]);
+    if (!data) return <div className="tide">等候玩家数据…</div>;
+    const low = prefs.warnings && data.warn;
+    return <div className="tide">
+        <div className="rail">
+            <span className="aqua">{data.time}</span>
+            <span className={low ? "alert grow" : "grow"}>{low || data.place + " · " + data.facing}</span>
+            {live && <button onClick={configure}>设置</button>}
+        </div>
+        <Metric name="生命" value={data.hp} color="#ff957e" />
+        <Metric name="饥饿" value={data.hunger} color="#f9cd7b" />
+        <div className="rail loc">{prefs.position ? data.coords + " · " + data.facing :
+            "背包余 " + (data.free ?? "—") + " 格 · 等级 " + data.level}</div>
+    </div>;
+}
+
+function Settings() {
+    const [prefs,set] = useState(settings);
+    const [error,say] = useState("");
+    function option(id, title) {
+        return <button className={prefs[id] ? "option enabled" : "option"}
+            onClick={() => set(prev => ({...prev, [id]:!prev[id]}))}>{title} · {prefs[id] ? "开" : "关"}</button>;
+    }
+    function apply() {
+        try {
+            player.setDynamicProperty(KEY, JSON.stringify(prefs));
+        } catch {
+            return say("设置保存失败，请稍后再试");
+        }
+        root.close();
+        mountLater(prefs, 5);
+    }
+    return <div className="tide-settings">
+        <div className="strip">
+            <span className="title grow">潮汐 · 生存仪表</span>
+            <button onClick={() => root.close()}>关闭仪表</button>
+        </div>
+        <div className="pair">
+            <Gauge prefs={prefs} live={false} />
+            <div>
+                {option("right","靠右显示")}
+                {option("position","坐标替代背包")}
+                {option("warnings","低值警示")}
+                {option("fast","快速刷新")}
+            </div>
+        </div>
+        <div className="hint">{error || "请在 5 秒内回到游戏画面。点击仪表右侧的设置可重新调整。"}</div>
+        <div className="strip">
+            <button onClick={() => set({...defaultPrefs})}>恢复默认</button>
+            <button className="apply grow" onClick={apply}>保存并在 5 秒后显示</button>
+        </div>
+    </div>;
+}
+
+function configure() {
+    if (root) root.close();
+    system.run(() => { root = React.show(<Settings />, css); });
+}
+
+// combineUI 挂在当时的顶层界面。输入参数 hud 可跳过设置，用已存偏好直接挂载。
+function mountLater(prefs, seconds) {
+    player.onScreenDisplay.setActionBar("请回到游戏画面 · " + seconds + " 秒后显示仪表");
+    const task = system.runInterval(() => {
+        seconds--;
+        if (seconds > 0) {
+            player.onScreenDisplay.setActionBar("请回到游戏画面 · " + seconds + " 秒后显示仪表");
+            return;
+        }
+        system.clearRun(task);
+        root = React.show(<Gauge prefs={prefs} live={true} />, css, {
+            combineUI:true, width:148, height:77, offset:[prefs.right ? "23%" : "-23%", "-23%"]
+        });
+    },20);
+}
+if (input().trim() === "hud") mountLater(settings(), 1);
+else configure();
+}

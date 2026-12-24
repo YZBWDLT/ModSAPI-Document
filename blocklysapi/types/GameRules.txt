@@ -1,0 +1,80 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## GameRules
+[type] GameRules  游戏规则
+[get] GameRules.commandBlockOutput: boolean  游戏规则：读取命令方块输出
+[set] GameRules.commandBlockOutput = boolean  游戏规则：设置命令方块输出
+[get] GameRules.commandBlocksEnabled: boolean  游戏规则：读取命令方块已启用
+[set] GameRules.commandBlocksEnabled = boolean  游戏规则：设置命令方块已启用
+[get] GameRules.doDayLightCycle: boolean  游戏规则：读取启用天光照循环
+[set] GameRules.doDayLightCycle = boolean  游戏规则：设置启用天光照循环
+[get] GameRules.doEntityDrops: boolean  游戏规则：读取启用实体掉落物
+[set] GameRules.doEntityDrops = boolean  游戏规则：设置启用实体掉落物
+[get] GameRules.doFireTick: boolean  游戏规则：读取启用火焰游戏刻
+[set] GameRules.doFireTick = boolean  游戏规则：设置启用火焰游戏刻
+[get] GameRules.doImmediateRespawn: boolean  游戏规则：读取启用立即重生
+[set] GameRules.doImmediateRespawn = boolean  游戏规则：设置启用立即重生
+[get] GameRules.doInsomnia: boolean  游戏规则：读取启用失眠
+[set] GameRules.doInsomnia = boolean  游戏规则：设置启用失眠
+[get] GameRules.doLimitedCrafting: boolean  游戏规则：读取启用有限合成
+[set] GameRules.doLimitedCrafting = boolean  游戏规则：设置启用有限合成
+[get] GameRules.doMobLoot: boolean  游戏规则：读取启用生物战利品
+[set] GameRules.doMobLoot = boolean  游戏规则：设置启用生物战利品
+[get] GameRules.doMobSpawning: boolean  游戏规则：读取启用生物生成
+[set] GameRules.doMobSpawning = boolean  游戏规则：设置启用生物生成
+[get] GameRules.doTileDrops: boolean  游戏规则：读取启用方块掉落物
+[set] GameRules.doTileDrops = boolean  游戏规则：设置启用方块掉落物
+[get] GameRules.doWeatherCycle: boolean  游戏规则：读取启用天气循环
+[set] GameRules.doWeatherCycle = boolean  游戏规则：设置启用天气循环
+[get] GameRules.drowningDamage: boolean  游戏规则：读取溺水伤害
+[set] GameRules.drowningDamage = boolean  游戏规则：设置溺水伤害
+[get] GameRules.fallDamage: boolean  游戏规则：读取摔落伤害
+[set] GameRules.fallDamage = boolean  游戏规则：设置摔落伤害
+[get] GameRules.fireDamage: boolean  游戏规则：读取火焰伤害
+[set] GameRules.fireDamage = boolean  游戏规则：设置火焰伤害
+[get] GameRules.freezeDamage: boolean  游戏规则：读取冻结伤害
+[set] GameRules.freezeDamage = boolean  游戏规则：设置冻结伤害
+[get] GameRules.functionCommandLimit: number  游戏规则：读取函数命令限制
+[set] GameRules.functionCommandLimit = number  游戏规则：设置函数命令限制
+[get] GameRules.keepInventory: boolean  游戏规则：读取保留物品栏
+[set] GameRules.keepInventory = boolean  游戏规则：设置保留物品栏
+[get] GameRules.maxCommandChainLength: number  游戏规则：读取最大命令连锁长度
+[set] GameRules.maxCommandChainLength = number  游戏规则：设置最大命令连锁长度
+[get] GameRules.mobGriefing: boolean  游戏规则：读取生物破坏环境
+[set] GameRules.mobGriefing = boolean  游戏规则：设置生物破坏环境
+[get] GameRules.naturalRegeneration: boolean  游戏规则：读取自然再生
+[set] GameRules.naturalRegeneration = boolean  游戏规则：设置自然再生
+[get] GameRules.playersSleepingPercentage: number  游戏规则：读取玩家睡眠百分比
+[set] GameRules.playersSleepingPercentage = number  游戏规则：设置玩家睡眠百分比
+[get] GameRules.projectilesCanBreakBlocks: boolean  游戏规则：读取投射物可否破坏方块
+[set] GameRules.projectilesCanBreakBlocks = boolean  游戏规则：设置投射物可否破坏方块
+[get] GameRules.pvp: boolean  游戏规则：读取玩家互相伤害
+[set] GameRules.pvp = boolean  游戏规则：设置玩家互相伤害
+[get] GameRules.randomTickSpeed: number  游戏规则：读取随机游戏刻速度
+[set] GameRules.randomTickSpeed = number  游戏规则：设置随机游戏刻速度
+[get] GameRules.recipesUnlock: boolean  游戏规则：读取配方解锁
+[set] GameRules.recipesUnlock = boolean  游戏规则：设置配方解锁
+[get] GameRules.respawnBlocksExplode: boolean  游戏规则：读取重生方块爆炸
+[set] GameRules.respawnBlocksExplode = boolean  游戏规则：设置重生方块爆炸
+[get] GameRules.sendCommandFeedback: boolean  游戏规则：读取发送命令反馈
+[set] GameRules.sendCommandFeedback = boolean  游戏规则：设置发送命令反馈
+[get] GameRules.showBorderEffect: boolean  游戏规则：读取显示边界效果
+[set] GameRules.showBorderEffect = boolean  游戏规则：设置显示边界效果
+[get] GameRules.showCoordinates: boolean  游戏规则：读取显示坐标
+[set] GameRules.showCoordinates = boolean  游戏规则：设置显示坐标
+[get] GameRules.showDaysPlayed: boolean  游戏规则：读取显示天已游玩
+[set] GameRules.showDaysPlayed = boolean  游戏规则：设置显示天已游玩
+[get] GameRules.showDeathMessages: boolean  游戏规则：读取显示死亡消息
+[set] GameRules.showDeathMessages = boolean  游戏规则：设置显示死亡消息
+[get] GameRules.showRecipeMessages: boolean  游戏规则：读取显示配方消息
+[set] GameRules.showRecipeMessages = boolean  游戏规则：设置显示配方消息
+[get] GameRules.showTags: boolean  游戏规则：读取显示标签
+[set] GameRules.showTags = boolean  游戏规则：设置显示标签
+[get] GameRules.spawnRadius: number  游戏规则：读取生成半径
+[set] GameRules.spawnRadius = number  游戏规则：设置生成半径
+[get] GameRules.tntExplodes: boolean  游戏规则：读取炸药爆炸
+[set] GameRules.tntExplodes = boolean  游戏规则：设置炸药爆炸
+[get] GameRules.tntExplosionDropDecay: boolean  游戏规则：读取炸药爆炸掉落衰减
+[set] GameRules.tntExplosionDropDecay = boolean  游戏规则：设置炸药爆炸掉落衰减

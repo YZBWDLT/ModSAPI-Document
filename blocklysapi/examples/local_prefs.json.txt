@@ -1,0 +1,10 @@
+{
+  "title": "保存玩家偏好",
+  "source": "{\nconst key = \"demo:color\";\nawait localStorage.setItem(key, \"绿色\");\nconsole.log(await localStorage.getItem(key));\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

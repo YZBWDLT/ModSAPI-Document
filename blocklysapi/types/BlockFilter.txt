@@ -1,0 +1,18 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockFilter
+[object] BlockFilter = { excludePermutations?: BlockPermutation[], excludeTags?: string[], excludeTypes?: string[], includePermutations?: BlockPermutation[], includeTags?: string[], includeTypes?: string[] }  构造方块筛选
+[get] BlockFilter.excludePermutations: BlockPermutation[]  方块筛选：读取排除状态组合
+[set] BlockFilter.excludePermutations = BlockPermutation[]  方块筛选：设置排除状态组合
+[get] BlockFilter.excludeTags: string[]  方块筛选：读取排除标签
+[set] BlockFilter.excludeTags = string[]  方块筛选：设置排除标签
+[get] BlockFilter.excludeTypes: string[]  方块筛选：读取排除类型
+[set] BlockFilter.excludeTypes = string[]  方块筛选：设置排除类型
+[get] BlockFilter.includePermutations: BlockPermutation[]  方块筛选：读取包含状态组合
+[set] BlockFilter.includePermutations = BlockPermutation[]  方块筛选：设置包含状态组合
+[get] BlockFilter.includeTags: string[]  方块筛选：读取包含标签
+[set] BlockFilter.includeTags = string[]  方块筛选：设置包含标签
+[get] BlockFilter.includeTypes: string[]  方块筛选：读取包含类型
+[set] BlockFilter.includeTypes = string[]  方块筛选：设置包含类型

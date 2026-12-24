@@ -1,0 +1,10 @@
+{
+const signal = world.afterEvents.playerBreakBlock;
+let mined = 0;
+const count = signal.subscribe(event => {
+    if (event.player.id !== player.id) return;
+    player.onScreenDisplay.setActionBar("开采进度 " + (++mined) + " / 10");
+    if (mined >= 10) signal.unsubscribe(count);
+});
+player.sendMessage("开始挖掘十个方块吧！");
+}

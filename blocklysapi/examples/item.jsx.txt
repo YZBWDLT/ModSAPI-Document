@@ -1,0 +1,7 @@
+{
+const inventory = player.getComponent("minecraft:inventory");
+if (inventory && inventory.container) {
+    const remainder = inventory.container.addItem(new ItemStack("minecraft:stone", 1));
+    if (remainder) console.warn("背包空间不足");
+}
+}

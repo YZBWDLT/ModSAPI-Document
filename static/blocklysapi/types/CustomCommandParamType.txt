@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## CustomCommandParamType
+[enum] CustomCommandParamType.BlockType: CustomCommandParamType  自定义命令参数类型：方块类型
+[enum] CustomCommandParamType.Boolean: CustomCommandParamType  自定义命令参数类型：真假值
+[enum] CustomCommandParamType.EntitySelector: CustomCommandParamType  自定义命令参数类型：实体选择器
+[enum] CustomCommandParamType.EntityType: CustomCommandParamType  自定义命令参数类型：实体类型
+[enum] CustomCommandParamType.Enum: CustomCommandParamType  自定义命令参数类型：枚举
+[enum] CustomCommandParamType.Float: CustomCommandParamType  自定义命令参数类型：浮点数
+[enum] CustomCommandParamType.Integer: CustomCommandParamType  自定义命令参数类型：整数
+[enum] CustomCommandParamType.ItemType: CustomCommandParamType  自定义命令参数类型：物品类型
+[enum] CustomCommandParamType.Location: CustomCommandParamType  自定义命令参数类型：位置
+[enum] CustomCommandParamType.PlayerSelector: CustomCommandParamType  自定义命令参数类型：玩家选择器
+[enum] CustomCommandParamType.String: CustomCommandParamType  自定义命令参数类型：文本

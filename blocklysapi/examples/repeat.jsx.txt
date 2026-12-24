@@ -1,0 +1,8 @@
+{
+let count = 0;
+const task = mc.interval(() => {
+    count++;
+    player.onScreenDisplay.setActionBar("计时：" + count);
+    if (count >= 5) system.clearRun(task);
+}, 20);
+}

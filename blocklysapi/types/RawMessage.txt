@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## RawMessage
+[object] RawMessage = { rawtext?: RawMessage[], score?: RawMessageScore, text?: string, translate?: string, with?: string[] | RawMessage }  构造富文本消息
+[get] RawMessage.rawtext: RawMessage[]  富文本消息：读取原始文本
+[set] RawMessage.rawtext = RawMessage[]  富文本消息：设置原始文本
+[get] RawMessage.score: RawMessageScore  富文本消息：读取分数
+[set] RawMessage.score = RawMessageScore  富文本消息：设置分数
+[get] RawMessage.text: string  富文本消息：读取文本
+[set] RawMessage.text = string  富文本消息：设置文本
+[get] RawMessage.translate: string  富文本消息：读取翻译
+[set] RawMessage.translate = string  富文本消息：设置翻译
+[get] RawMessage.with: string[] | RawMessage  富文本消息：读取带有
+[set] RawMessage.with = string[] | RawMessage  富文本消息：设置带有

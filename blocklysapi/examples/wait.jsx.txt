@@ -1,0 +1,5 @@
+{
+player.sendMessage("一秒后继续");
+await mc.wait(20);
+player.sendMessage("等待结束");
+}

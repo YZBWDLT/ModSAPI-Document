@@ -1,0 +1,185 @@
+{
+const {Button, Item} = OreUI;
+const key = "library:survey_v1";
+function readBook() {
+    const raw = player.getDynamicProperty(key);
+    if (raw===undefined) return {active:0,sites:Array.from({length:6},()=>({mode:1,margin:0}))};
+    const invalid = "测量簿格式异常，已保留原有存档";
+    if (typeof raw !== "string") throw Error(invalid);
+    let book;
+    try { book = JSON.parse(raw); } catch { throw Error(invalid); }
+    const point = p => p==null || (typeof p.dim==="string" && p.dim.length>0 &&
+        [p.x,p.y,p.z].every(Number.isSafeInteger));
+    if (!Number.isInteger(book?.active) || book.active<0 || book.active>=6 ||
+        !Array.isArray(book.sites) || book.sites.length!==6) throw Error(invalid);
+    for (const site of book.sites) {
+        if (!Number.isInteger(site?.mode) || !modes[site.mode] ||
+            ![0,5,10,15,20].includes(site.margin) || !point(site.a) || !point(site.b) ||
+            (site.a && site.b && site.a.dim!==site.b.dim)) throw Error(invalid);
+        const m = site.material;
+        if (m!=null && (typeof m.id!=="string" || !m.id || !Number.isSafeInteger(m.size) || m.size<1))
+            throw Error(invalid);
+        bill(site);
+    }
+    return book;
+}
+const modes = ["实心","外壳","四壁","地板","棱框"];
+const defaultSize = new ItemStack("minecraft:stone").maxAmount;
+const axis = (a,b) => Math.abs(a-b)+1;
+function bill(site) {
+    const {a,b,mode,margin} = site;
+    if (!a || !b) return;
+    const x = axis(a.x,b.x), y = axis(a.y,b.y), z = axis(a.z,b.z);
+    const u = Math.max(0,x-2), v = Math.max(0,y-2), w = Math.max(0,z-2);
+    const volume = x*y*z, shell = volume-u*v*w;
+    // 外壳扣掉六块面的内部，宽度只有一格的轴只算一个面。
+    const frame = shell - (x-u)*v*w - (y-v)*u*w - (z-w)*u*v;
+    const raw = [volume,shell,(x*z-u*w)*y,x*z,frame][mode];
+    const units = Math.ceil(raw*(100+margin)/100);
+    if (!Number.isSafeInteger(units)) throw Error("选区过大，请缩短两点间距");
+    return {raw,units,dims:x+" × "+y+" × "+z};
+}
+function inventory(material) {
+    if (!material) return;
+    const bag = player.getComponent("minecraft:inventory")?.container;
+    if (!bag?.isValid) return;
+    let have = 0;
+    for (let i=0;i<bag.size;i++) {
+        const stack = bag.getItem(i);
+        if (stack?.typeId===material.id) have+=stack.amount;
+    }
+    return have;
+}
+const position = p => p ? [p.x,p.y,p.z].join(" ") : "未选取";
+const stacks = (n,size) => Math.floor(n/size)+" 组"+(n%size ? " + "+n%size+" 件" : "");
+const css = `
+.stage {--ore-size-unit:1px; --ore-size-pixel:.5px; width:100%; height:100%; background:rgba(0,0,0,.56); color:#fff; font-size:11px;}
+.book {position:absolute; left:50%; top:50%; width:428px; height:224px; transform:translate(-50%,-50%); background:#48494a; border:2px solid #1e1e1f;}
+@media (max-width:440px), (max-height:235px) { .book {transform:translate(-50%,-50%) scale(.8);} }
+@media (max-width:355px), (max-height:190px) { .book {transform:translate(-50%,-50%) scale(.63);} }
+@media (min-width:620px) and (min-height:340px) { .book {transform:translate(-50%,-50%) scale(1.35);} }
+.line {display:flex; align-items:center; gap:4px; height:29px;}
+.fill {flex:1; min-width:0;}
+.book .ore-button {padding:0 4px; font-size:11px; min-width:0; min-height:0; height:24px;}
+.head {height:31px; background:#e6e8eb; color:#1e1e1f; padding:0 6px; border-bottom:2px solid #8c8d90; font-size:13px;}
+.side {position:absolute; top:34px; left:0; width:194px; height:166px; padding:5px; box-sizing:border-box; background:#313233;}
+.sheet {position:absolute; left:201px; width:221px; top:34px; padding-top:5px;}
+.note {font-size:10px; color:#d0d1d4; height:15px;}
+.total {font-size:13px; color:#a0e081; height:20px;}
+.tip {position:absolute; left:0; bottom:0; width:100%; height:22px; padding:0 6px; box-sizing:border-box; color:#d9efca; background:#1e1e1f; font-size:10px;}
+`;
+function Survey() {
+    const [book,set] = useState(readBook);
+    const [message,say] = useState("对准方块标 A，关闭后移到另一角，重开标 B。所有点位自动保存。");
+    const [resetting,reset] = useState(false);
+    const index = book.active, site = book.sites[index];
+    const {a,b,mode,material,margin} = site;
+    const cost = bill(site), size = material?.size || defaultSize;
+    const [available,refresh] = useState(()=>inventory(material));
+    const missing = cost && available !== undefined ? Math.max(0,cost.units-available) : null;
+    function keep(next,note) {
+        try {
+            player.setDynamicProperty(key,JSON.stringify(next));
+            set(next);
+            say(note);
+            reset(false);
+        } catch { say("保存失败，原有工程未修改"); return; }
+        refresh(inventory(next.sites[next.active].material));
+    }
+    function put(data,note) {
+        const next = {...site,...data};
+        try { bill(next); }
+        catch (e) { say(e.message); return; }
+        keep({...book,sites:book.sites.map((item,j)=>j===index ? next : item)},note);
+    }
+    function mark(which,feet) {
+        const loc = feet ? player.location : player.getBlockFromViewDirection({maxDistance:12})?.block;
+        if (!loc) return say("请对准十二格内的方块，或选择脚下取点");
+        const p = {dim:player.dimension.id,x:Math.floor(loc.x),y:Math.floor(loc.y)-(feet?1:0),z:Math.floor(loc.z)};
+        const other = which==="a" ? b : a;
+        if (other && p.dim!==other.dim) return say("角点须在同一维度，请切换工程或清空当前点位");
+        put({[which]:p},which.toUpperCase()+" 点已保存 · "+position(p));
+    }
+    function selectMaterial() {
+        const bag = player.getComponent("minecraft:inventory")?.container;
+        const stack = bag?.getItem(player.selectedSlotIndex);
+        if (!stack) return say("请手持建筑材料，再运行测量簿");
+        put({material:{id:stack.typeId,size:stack.maxAmount}},"背包按同一物品标识合计，每格按一件估算。");
+    }
+    function report() {
+        if (!cost) return;
+        const parts = [
+            "工程 "+(index+1)+" · "+a.dim+" · "+modes[mode],
+            "A "+position(a)+"    B "+position(b),
+            "长高宽 "+cost.dims+"    净用量 "+cost.raw,
+            (material?.id || "暂未指定材料")+"    预留 "+margin+"%",
+            "总计 "+cost.units+" 件 · "+stacks(cost.units,size),
+            "至少 "+Math.ceil(cost.units/size/27)+" 个单箱容积"
+        ];
+        const have = inventory(material);
+        refresh(have);
+        if (have!==undefined) parts.push("背包 "+have+" 件，尚缺 "+Math.max(0,cost.units-have)+" 件");
+        else if (material) parts.push("暂时无法读取背包");
+        player.sendMessage(parts.join("\n"));
+        say("完整清单已发送给自己");
+    }
+    function point(which,p) {
+        return <div>
+            <div className="line">
+                <span className="fill">{which.toUpperCase()+" 点"}</span>
+                <Button onClick={()=>mark(which,false)}>准星</Button>
+                <Button color="secondary" onClick={()=>mark(which,true)}>脚下</Button>
+            </div>
+            <div className="note">{position(p)}</div>
+        </div>;
+    }
+    return <div className="stage"><div className="book">
+        <div className="line head">
+            <span className="fill">建筑测量簿</span>
+            <Button color="secondary" onClick={()=>keep({...book,active:(index+5)%6},"已切换工程")}>上一册</Button>
+            <span>{(index+1)+" / 6"}</span>
+            <Button color="secondary" onClick={()=>keep({...book,active:(index+1)%6},"已切换工程")}>下一册</Button>
+            <Button color="secondary" onClick={()=>page.close()}>关闭</Button>
+        </div>
+        <div className="side">
+            <div className="note">{(a||b)?.dim || "尚未设置维度"} · 含两个端点</div>
+            {point("a",a)}
+            {point("b",b)}
+            <div className="line">
+                {resetting ? <>
+                    <Button color="secondary" onClick={()=>reset(false)}>保留</Button>
+                    <Button onClick={()=>put({a:null,b:null},"已清空角点，材料与方案保留")}>确认清空两点</Button>
+                </> : <>
+                    <Button color="secondary" onClick={()=>reset(true)}>清空两点</Button>
+                    <Button onClick={selectMaterial}>选手持材料</Button>
+                </>}
+            </div>
+            <div className="line" style={{height:20}}>
+                {material && <Item identifier={material.id} width={17} height={17}/>}
+                <span className="note">{material?material.id.replace(/^minecraft:/,"").slice(0,23):"未指定 · 每组 "+size+" 件"}</span>
+            </div>
+        </div>
+        <div className="sheet">
+            <div className="line">
+                <Button color="secondary" onClick={()=>put({mode:(mode+1)%5},"依次切换实心、外壳、四壁、地板和棱框")}>方案 · {modes[mode]}</Button>
+                <Button color="secondary" onClick={()=>put({margin:(margin+5)%25},"损耗预留按总量向上取整")}>预留 {margin}%</Button>
+            </div>
+            {cost ? <>
+                <div className="note">长高宽 {cost.dims}</div>
+                <div className="total">{cost.units+" 件 · 含预留 "+(cost.units-cost.raw)}</div>
+                <div className="note">{stacks(cost.units,size)}</div>
+                <div className="note">合计至少 {Math.ceil(cost.units/(size*27))} 个单箱容积</div>
+                <div className="line" style={{height:25}}>{missing===null?(material?"背包暂不可用":"选材料可对照背包"):"现有 "+available+" · 缺 "+missing+" 件"}</div>
+                <Button onClick={report}>发送清单给自己</Button>
+            </> : <>
+                <div className="line">还需要选取 {!a&&!b?"A、B":!a?"A":"B"} 点</div>
+                <div className="note">外壳包含顶面和地板。</div>
+                <div className="note">四壁只计周围一圈，棱框只计边线。</div>
+                <div className="note">不会改动世界或扣除物品。</div>
+            </>}
+        </div>
+        <div className="line tip">{message}</div>
+    </div></div>;
+}
+const page = React.show(<Survey/>,css);
+}

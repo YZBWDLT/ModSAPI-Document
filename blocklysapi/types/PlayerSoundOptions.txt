@@ -1,0 +1,12 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## PlayerSoundOptions
+[object] PlayerSoundOptions = { location?: Vector3, pitch?: number, volume?: number }  构造玩家声音选项
+[get] PlayerSoundOptions.location: Vector3  玩家声音选项：读取位置
+[set] PlayerSoundOptions.location = Vector3  玩家声音选项：设置位置
+[get] PlayerSoundOptions.pitch: number  玩家声音选项：读取音高
+[set] PlayerSoundOptions.pitch = number  玩家声音选项：设置音高
+[get] PlayerSoundOptions.volume: number  玩家声音选项：读取音量
+[set] PlayerSoundOptions.volume = number  玩家声音选项：设置音量

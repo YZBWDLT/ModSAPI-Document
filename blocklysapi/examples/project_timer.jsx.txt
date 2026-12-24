@@ -1,0 +1,234 @@
+{
+const {Button} = OreUI;
+const KEY = "bs_demo:training_clock_v1";
+const plans = [
+    {name:"热身演练", work:30, rest:10},
+    {name:"短时采集", work:300, rest:60},
+    {name:"工地轮班", work:900, rest:180},
+    {name:"专注建造", work:1500, rest:300}
+];
+const css = `
+.clock { --ore-size-unit:1px; --ore-size-pixel:.5px; position:absolute; left:50%; top:50%; width:366px;
+  height:207px; transform:translate(-50%,-50%); background:#48494a; border:2px solid #1e1e1f; font-size:11px; color:white; }
+.clock .bar { height:31px; display:flex; align-items:center; padding:0 8px; gap:5px; }
+.clock .head { background:#e6e8eb; color:#1e1e1f; font-size:14px; border-bottom:2px solid #8c8d90; }
+.clock .grow { flex:1; }
+.clock .ore-button { height:24px; min-height:0; min-width:0; font-size:11px; padding:0 6px; }
+.clock .dial { margin:4px 8px; height:69px; background:#222324; border-top:1px solid #141415; }
+.clock .big { font-size:25px; width:113px; }
+.clock .track { background:#141415; height:5px; margin:0 8px; }
+.clock .accent { color:#a0e081; }
+.clock .caption { color:#d0d1d4; font-size:10px; }
+.clock .status { background:#313233; height:32px; font-size:10px; }
+.clock .info { height:14px; padding:0 8px; }
+@media (max-width:377px),(max-height:218px) { .clock { transform:translate(-50%,-50%) scale(.79); } }
+@media (max-width:300px),(max-height:172px) { .clock { transform:translate(-50%,-50%) scale(.62); } }
+`;
+
+function load() {
+    const defaults = {plan:0, rounds:3, phase:"ready", round:1, left:0, cycles:0, seconds:0, sessions:0};
+    const raw = player.getDynamicProperty(KEY);
+    if (raw === undefined) return defaults;
+    if (typeof raw !== "string") throw Error("训练记录类型异常，已保留原数据");
+    const saved = JSON.parse(raw);
+    if (!plans[saved.plan] || !["ready","work","rest","done"].includes(saved.phase))
+        throw new Error("训练钟存档异常，未覆盖原数据");
+    return {...defaults, ...saved};
+}
+
+const state = load();
+let page, task, deadline = 0, lastSave = 0, lastDraw = -1;
+let background = false, confirm = false, error = "";
+const active = () => state.phase === "work" || state.phase === "rest";
+const running = () => task !== undefined;
+const duration = () => plans[state.plan][state.phase === "rest" ? "rest" : "work"];
+
+function save() {
+    try {
+        player.setDynamicProperty(KEY, JSON.stringify(state));
+        error = "";
+    } catch {
+        error = "保存失败，本次进度暂留内存";
+    }
+    lastSave = Date.now();
+}
+
+function format(seconds) {
+    const pad = n => (n < 10 ? "0" : "") + n;
+    return pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
+}
+
+function remaining() {
+    if (state.phase === "ready") return duration();
+    if (!running()) return state.left;
+    return Math.min(duration(), Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+}
+
+function sync() {
+    if (page) page.render(<Clock />);
+}
+function stopTick() {
+    if (running()) system.clearRun(task);
+    task = undefined;
+}
+function pause() {
+    if (!running()) return;
+    state.left = remaining();
+    stopTick();
+    save();
+    sync();
+}
+function announce(text) {
+    player.sendMessage("训练钟 · " + text);
+    player.onScreenDisplay.setActionBar(text);
+}
+function leaveBackground() {
+    if (!background) return;
+    background = false;
+    world.afterEvents.chatSend.unsubscribe(chat);
+}
+
+// 每完成一段专注才结算。存档只记录剩余时间，离线或脚本停止期间不累加。
+function advance() {
+    if (state.phase === "work") {
+        state.cycles++;
+        state.seconds += duration();
+        if (state.round === state.rounds) {
+            stopTick();
+            state.phase = "done";
+            state.left = 0;
+            state.sessions++;
+            leaveBackground();
+            announce("本组 " + state.rounds + " 轮训练全部完成！");
+        } else {
+            state.phase = "rest";
+            announce("已完成第 " + state.round + " 轮，请休息 " + format(duration()));
+        }
+    } else {
+        state.phase = "work";
+        state.round++;
+        announce("休息结束，开始第 " + state.round + " 轮");
+    }
+    if (active()) {
+        state.left = duration();
+        deadline = Date.now() + state.left * 1000;
+    }
+    confirm = false;
+    save();
+    sync();
+}
+
+function tick() {
+    const seconds = remaining();
+    if (seconds === 0) return advance();
+    if (seconds === lastDraw) return;
+    state.left = lastDraw = seconds;
+    if (Date.now() - lastSave >= 5000) save();
+    if (background && (seconds % 5 === 0 || seconds <= 3)) {
+        const phase = state.phase === "rest" ? "休息" : "专注";
+        player.onScreenDisplay.setActionBar(phase + " " + format(seconds) + " · 第 " + state.round + " 轮 · 聊天发“训练钟”返回");
+    }
+    sync();
+}
+
+function start() {
+    if (running()) return;
+    if (!active()) {
+        state.phase = "work";
+        state.round = 1;
+        state.left = duration();
+    }
+    confirm = false;
+    lastDraw = -1;
+    deadline = Date.now() + state.left * 1000;
+    task = system.runInterval(tick,10);
+    save();
+    sync();
+}
+
+function reset() {
+    if (active() && !confirm) {
+        confirm = true;
+        sync();
+        return;
+    }
+    stopTick();
+    confirm = false;
+    state.phase = "ready";
+    state.round = 1;
+    state.left = 0;
+    save();
+    sync();
+}
+
+function configure(plan, rounds) {
+    if (active()) return;
+    state.plan = plan;
+    state.rounds = rounds;
+    reset();
+}
+
+function chat({sender, message}) {
+    if (!background || sender.id !== player.id || message.trim() !== "训练钟") return;
+    leaveBackground();
+    system.runTimeout(showClock, 6);
+}
+
+function minimize() {
+    if (!running() || background) return;
+    background = true;
+    world.afterEvents.chatSend.subscribe(chat);
+    save();
+    announce("已转入后台，在公开聊天发送“训练钟”可返回。每 5 秒保存一次，切换脚本前请先暂停。");
+    page.close();
+}
+
+function Clock() {
+    const plan = plans[state.plan];
+    const left = remaining();
+    const percent = Math.round((1 - left / duration()) * 100);
+    const work = state.phase === "work";
+    const title = state.phase === "done" ? "训练完成" : !active() ? "准备开始" :
+        (work ? "专注" : "休息") + (running() ? "中" : "已暂停");
+    const tip = confirm ? "再次点确认将结束本组，保留已完成的统计" :
+        active() ? "关闭会暂停，后台继续。每 5 秒保存，换脚本前请先暂停。" : "点击方案名称切换时长，支持 1 至 8 轮";
+    return <div className="clock">
+        <div className="bar head">
+            <span className="grow">营地训练钟</span>
+            <Button color="secondary" onClick={() => page.close()}>关闭</Button>
+        </div>
+        <div className="bar">
+            <Button color="secondary" disabled={active()} onClick={() => configure((state.plan+1)%plans.length, state.rounds)}>{plan.name}</Button>
+            <span className="grow caption">{format(plan.work)} 专注 · {format(plan.rest)} 休息</span>
+            <Button color="secondary" disabled={active() || state.rounds <= 1} onClick={() => configure(state.plan,state.rounds-1)}>−</Button>
+            <span>{state.rounds} 轮</span>
+            <Button color="secondary" disabled={active() || state.rounds >= 8} onClick={() => configure(state.plan,state.rounds+1)}>+</Button>
+        </div>
+        <div className="dial">
+            <div className="bar" style={{height:42}}>
+                <span className="big">{format(left)}</span>
+                <span className="grow accent">{title}</span>
+                <span>第 {state.round} / {state.rounds} 轮</span>
+            </div>
+            <div className="track"><div style={{width:percent+"%", height:5, background:work ? "#6cc349" : "#71ceeb"}} /></div>
+            <div className="info caption">累计完成 {state.sessions} 组 · {state.cycles} 轮 · 专注 {Math.floor(state.seconds/60)} 分 {state.seconds%60} 秒</div>
+        </div>
+        <div className="bar">
+            <Button className="grow" onClick={running() ? pause : start}>{running() ? "暂停" : active() ? "继续" : "开始训练"}</Button>
+            <Button color="secondary" disabled={state.phase !== "rest" || !running()}
+                onClick={() => { if (state.phase === "rest" && running()) advance(); }}>跳过休息</Button>
+            <Button color={confirm ? "destructive" : "secondary"} onClick={reset}>{confirm ? "确认结束" : "重置本组"}</Button>
+            <Button color="secondary" disabled={!running()} onClick={minimize}>转入后台</Button>
+        </div>
+        <div className="bar status">{error || tip}</div>
+    </div>;
+}
+
+function showClock() {
+    page = React.show(<Clock />, css, {onClose:() => {
+        page = undefined;
+        if (!background) pause();
+    }});
+}
+showClock();
+}

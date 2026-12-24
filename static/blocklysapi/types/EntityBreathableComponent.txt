@@ -1,0 +1,25 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityBreathableComponent
+[get] EntityBreathableComponent.breathesAir: boolean  实体呼吸组件组件：读取呼吸空气
+[get] EntityBreathableComponent.breathesLava: boolean  实体呼吸组件组件：读取呼吸熔岩
+[get] EntityBreathableComponent.breathesSolids: boolean  实体呼吸组件组件：读取呼吸固体
+[get] EntityBreathableComponent.breathesWater: boolean  实体呼吸组件组件：读取呼吸水
+[static get] EntityBreathableComponent.componentId: any  实体呼吸组件组件：读取组件标识符
+[get] EntityBreathableComponent.generatesBubbles: boolean  实体呼吸组件组件：读取生成气泡
+[call] EntityBreathableComponent.getBreatheBlocks(): BlockPermutation[]  实体呼吸组件组件：获取可呼吸的方块列表
+[call] EntityBreathableComponent.getNonBreatheBlocks(): BlockPermutation[]  实体呼吸组件组件：获取不可呼吸的方块列表
+[get] EntityBreathableComponent.inhaleTime: number  实体呼吸组件组件：读取吸气时间
+[get] EntityBreathableComponent.suffocateTime: number  实体呼吸组件组件：读取窒息时间
+[get] EntityBreathableComponent.totalSupply: number  实体呼吸组件组件：读取总计供给
+
+## EntityComponent
+[type] EntityComponent  实体组件
+[get] EntityComponent.entity: Entity  实体组件：读取实体
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

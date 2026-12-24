@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ScoreboardObjective
+[type] ScoreboardObjective  记分板目标
+[call] ScoreboardObjective.addScore(participant: Entity | ScoreboardIdentity | string, scoreToAdd: number): number  记分板目标：添加分数
+[get] ScoreboardObjective.displayName: string  记分板目标：读取显示名称
+[call] ScoreboardObjective.getParticipants(): ScoreboardIdentity[]  记分板目标：获取全部参与者
+[call] ScoreboardObjective.getScore(participant: Entity | ScoreboardIdentity | string): number | undefined  记分板目标：获取分数
+[call] ScoreboardObjective.getScores(): ScoreboardScoreInfo[]  记分板目标：获取全部分数
+[call] ScoreboardObjective.hasParticipant(participant: Entity | ScoreboardIdentity | string): boolean  记分板目标：是否具有参与者
+[get] ScoreboardObjective.id: string  记分板目标：读取标识符
+[get] ScoreboardObjective.isValid: boolean  记分板目标：读取是否有效
+[call] ScoreboardObjective.removeParticipant(participant: Entity | ScoreboardIdentity | string): boolean  记分板目标：移除参与者
+[call] ScoreboardObjective.setScore(participant: Entity | ScoreboardIdentity | string, score: number): void  记分板目标：设置分数

@@ -1,0 +1,12 @@
+{
+const key = "demo:checkin";
+const day = world.getDay();
+const saved = player.getDynamicProperty(key);
+const record = typeof saved === "string" ? JSON.parse(saved) : {day: -1, count: 0};
+if (record.day !== day) {
+    record.day = day;
+    record.count++;
+    player.setDynamicProperty(key, JSON.stringify(record));
+}
+player.sendMessage("已打卡 " + record.count + " 天");
+}

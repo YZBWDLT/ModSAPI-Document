@@ -1,0 +1,191 @@
+{
+const {Button} = OreUI;
+const KEY = "bs_demo:notice_board_v1";
+const POSTED = "bs_demo:notice_posted_v1";
+const prefix = "留言 ";
+const limit = 48;
+let page, writing = false;
+
+const css = `
+.board { --ore-size-unit:1px; --ore-size-pixel:.5px; position:absolute; left:50%; top:50%;
+  width:374px; height:224px; transform:translate(-50%,-50%); border:2px solid #1e1e1f;
+  background:#48494a; color:white; font-size:11px; }
+.board .bar { display:flex; align-items:center; gap:6px; padding:0 8px; height:31px; }
+.board .head { background:#e6e8eb; color:#1e1e1f; font-size:14px; border-bottom:2px solid #8c8d90; }
+.board .grow { flex:1; }
+.board .ore-button { min-width:0; min-height:0; height:24px; font-size:11px; padding:0 6px; }
+.board .paper { height:126px; }
+.board .line { display:flex; align-items:center; gap:4px; height:39px; background:#313233; margin:0 8px 3px; padding:0 6px; }
+.board .author { color:#a0e081; font-size:10px; height:14px; }
+.board .muted { color:#d0d1d4; font-size:10px; }
+.board .foot { background:#313233; height:34px; }
+@media (max-width:386px),(max-height:234px) { .board { transform:translate(-50%,-50%) scale(.78); } }
+@media (max-width:301px),(max-height:182px) { .board { transform:translate(-50%,-50%) scale(.62); } }
+`;
+
+function readWall() {
+    const raw = world.getDynamicProperty(KEY);
+    if (raw !== undefined && typeof raw !== "string") throw Error("留言记录类型异常，已保留原数据");
+    const entries = typeof raw === "string" ? JSON.parse(raw) : [];
+    if (!Array.isArray(entries)) throw new Error("留言墙存档格式有误，已保留原始数据");
+    return entries;
+}
+
+function saveWall(entries) {
+    world.setDynamicProperty(KEY, JSON.stringify(entries.slice(0, limit)));
+}
+
+function age(when, now) {
+    const minutes = Math.max(0, Math.floor((now - when) / 60000));
+    if (!minutes) return "刚刚";
+    if (minutes < 60) return minutes + " 分钟前";
+    if (minutes < 1440) return Math.floor(minutes / 60) + " 小时前";
+    return Math.floor(minutes / 1440) + " 天前";
+}
+
+// 只监听自己主动发出的公开留言。其他玩家即使同时运行本脚本，也不会重复写入。
+function writeNote() {
+    if (writing) return;
+    writing = true;
+    page.close();
+    const expires = Date.now() + 90000;
+    let reminder;
+    function done(status) {
+        if (!writing) return;
+        writing = false;
+        system.clearRun(reminder);
+        world.afterEvents.chatSend.unsubscribe(onChat);
+        player.sendMessage(status);
+        system.runTimeout(() => openBoard(status), 6);
+    }
+    function onChat({sender, message}) {
+        if (!writing || sender.id !== player.id) return;
+        if (Date.now() >= expires) return done("已超时，未写入留言");
+        if (message.trim() === "取消留言") return done("已取消");
+        if (!message.startsWith(prefix)) return;
+        const body = message.slice(prefix.length).trim();
+        if (!body || Array.from(body).length > 22 || /[\u00a7\u0000-\u001f]/.test(body)) {
+            player.sendMessage("请用“留言 空格 内容”重新发送，限 1 至 22 字，不含颜色或换行。");
+            return;
+        }
+        try {
+            const wall = readWall();
+            const now = Date.now();
+            // 撤回或滚出最近 48 条，仍保留个人冷却。兼容旧留言记录。
+            const last = wall.find(entry => entry.owner === player.id);
+            const timestamp = player.getDynamicProperty(POSTED);
+            const posted = Math.max(typeof timestamp === "number" ? timestamp : 0, last?.time || 0);
+            if (now >= posted && now - posted < 15000) {
+                player.sendMessage("每 15 秒限发一条，请稍后再发。");
+                return;
+            }
+            wall.unshift({owner:player.id, author:player.name, time:now, body});
+            player.setDynamicProperty(POSTED, now);
+            saveWall(wall);
+        } catch {
+            return done("无法写入，请检查存档");
+        }
+        done("已发布到世界留言墙");
+    }
+    function hint() {
+        const seconds = Math.ceil((expires - Date.now()) / 1000);
+        if (seconds <= 0) return done("已超时，未写入留言");
+        player.onScreenDisplay.setActionBar("公开聊天发“留言 内容”或“取消留言” · " + seconds + " 秒");
+    }
+    world.afterEvents.chatSend.subscribe(onChat);
+    reminder = system.runInterval(hint, 20);
+    player.sendMessage("回到游戏，在公开聊天输入“留言 车站已建好”。公开可见，最多 22 字，输入“取消留言”返回。");
+    hint();
+}
+
+function Board({tip}) {
+    const [wall, setWall] = useState(readWall);
+    const [now, setNow] = useState(() => Date.now());
+    const [mine, setMine] = useState(false);
+    const [index, setIndex] = useState(0);
+    const [confirm, ask] = useState(null);
+    const [status, say] = useState(tip);
+    const rows = mine ? wall.filter(e => e.owner === player.id) : wall;
+    const pages = Math.max(1, Math.ceil(rows.length / 3));
+    const current = Math.min(index, pages - 1);
+
+    useEffect(() => {
+        let raw = world.getDynamicProperty(KEY);
+        let lastAge = Date.now();
+        const timer = system.runInterval(() => {
+            const next = world.getDynamicProperty(KEY);
+            if (Date.now() - lastAge >= 15000) {
+                lastAge = Date.now();
+                setNow(lastAge);
+            }
+            if (raw !== next) {
+                raw = next;
+                setWall(readWall());
+                ask(null);
+            }
+        }, 60);
+        return () => system.clearRun(timer);
+    }, []);
+
+    function turn(next, personal = mine) {
+        setMine(personal);
+        setIndex(next);
+        ask(null);
+        say("仅作者可撤回 · 保留最近 " + limit + " 条");
+    }
+    function remove(entry) {
+        if (entry.owner !== player.id) return;
+        if (entry.time !== confirm) {
+            ask(entry.time);
+            say("再次点击确认撤回，切页可取消");
+            return;
+        }
+        // 在点击时读取最新版本，以玩家和发布时间定位，避免误删别人刚发布的留言。
+        try {
+            const live = readWall();
+            const keep = live.filter(e => e.owner !== player.id || e.time !== entry.time);
+            if (live.length !== keep.length) saveWall(keep);
+            setWall(keep);
+            say(live.length === keep.length ? "该留言已经不存在" : "已撤回本条留言");
+        } catch {
+            say("撤回失败，请刷新后重试");
+        }
+        ask(null);
+    }
+
+    return <div className="board">
+        <div className="bar head">
+            <span className="grow">驿站留言墙</span>
+            <Button color="secondary" onClick={() => page.close()}>关闭</Button>
+        </div>
+        <div className="bar">
+            <Button color={mine ? "secondary" : "primary"} onClick={() => turn(0,false)}>世界 {wall.length}</Button>
+            <Button color={mine ? "primary" : "secondary"} onClick={() => turn(0,true)}>我的</Button>
+            <span className="grow" />
+            <Button color="secondary" disabled={!current} onClick={() => turn(current-1)}>上页</Button>
+            <span>{current+1} / {pages}</span>
+            <Button color="secondary" disabled={current+1 >= pages} onClick={() => turn(current+1)}>下页</Button>
+        </div>
+        <div className="paper">
+            {!rows.length && <div className="line">这里还没有留言。点“写留言”留下第一张短笺。</div>}
+            {rows.slice(current*3,current*3+3).map(entry =>
+                <div key={entry.owner+"-"+entry.time} className="line">
+                    <div className="grow">
+                        <div className="author">{Array.from(entry.author).slice(0,14).join("")} · {age(entry.time,now)}</div>
+                        <div>{entry.body}</div>
+                    </div>
+                    {entry.owner === player.id && <Button color={confirm === entry.time ? "destructive" : "secondary"}
+                        onClick={() => remove(entry)}>{confirm === entry.time ? "确认" : "撤回"}</Button>}
+                </div>)}
+        </div>
+        <div className="bar foot">
+            <span className="grow muted">{status}</span>
+            <Button onClick={writeNote}>写留言</Button>
+        </div>
+    </div>;
+}
+function openBoard(tip) {
+    page = React.show(<Board tip={tip} />, css);
+}
+openBoard("公开可见 · 每条最多 22 字 · 仅作者可撤回");
+}

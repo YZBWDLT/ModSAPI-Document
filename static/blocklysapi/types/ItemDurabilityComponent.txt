@@ -1,0 +1,19 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemDurabilityComponent
+[static get] ItemDurabilityComponent.componentId: any  物品耐久度组件：读取组件标识符
+[get] ItemDurabilityComponent.damage: number  物品耐久度组件：读取伤害
+[set] ItemDurabilityComponent.damage = number  物品耐久度组件：设置伤害
+[call] ItemDurabilityComponent.getDamageChance(unbreakingEnchantmentLevel?: number): number  物品耐久度组件：获取伤害概率
+[call] ItemDurabilityComponent.getDamageChanceRange(): NumberRange  物品耐久度组件：获取伤害概率范围
+[get] ItemDurabilityComponent.maxDurability: number  物品耐久度组件：读取最大耐久度
+
+## ItemComponent
+[type] ItemComponent  物品组件
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

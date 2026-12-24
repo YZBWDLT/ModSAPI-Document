@@ -1,0 +1,23 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockVolume
+[new] new BlockVolume(from: Vector3, to: Vector3)  创建方块体积
+[call] BlockVolume.doesLocationTouchFaces(pos: Vector3): boolean  方块体积：位置是否紧邻外表面
+[call] BlockVolume.doesVolumeTouchFaces(other: BlockVolume): boolean  方块体积：区域是否紧邻外表面
+[get] BlockVolume.from: Vector3  方块体积：读取来自
+[set] BlockVolume.from = Vector3  方块体积：设置来自
+[call] BlockVolume.intersects(other: BlockVolume): BlockVolumeIntersection  方块体积：相交
+[get] BlockVolume.to: Vector3  方块体积：读取到
+[set] BlockVolume.to = Vector3  方块体积：设置到
+
+## BlockVolumeBase
+[type] BlockVolumeBase  方块体积基础
+[call] BlockVolumeBase.getBlockLocationIterator(): BlockLocationIterator  方块体积基础：获取方块位置迭代器
+[call] BlockVolumeBase.getCapacity(): number  方块体积基础：获取容量
+[call] BlockVolumeBase.getMax(): Vector3  方块体积基础：获取最大
+[call] BlockVolumeBase.getMin(): Vector3  方块体积基础：获取最小
+[call] BlockVolumeBase.getSpan(): Vector3  方块体积基础：获取跨度
+[call] BlockVolumeBase.isInside(location: Vector3): boolean  方块体积基础：是否在内部
+[call] BlockVolumeBase.translate(delta: Vector3): void  方块体积基础：翻译

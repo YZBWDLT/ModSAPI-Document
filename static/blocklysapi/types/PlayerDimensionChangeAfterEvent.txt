@@ -1,0 +1,11 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## PlayerDimensionChangeAfterEvent
+[type] PlayerDimensionChangeAfterEvent  玩家维度变化之后事件
+[get] PlayerDimensionChangeAfterEvent.fromDimension: Dimension  玩家维度变化之后事件：读取来自维度
+[get] PlayerDimensionChangeAfterEvent.fromLocation: Vector3  玩家维度变化之后事件：读取来自位置
+[get] PlayerDimensionChangeAfterEvent.player: Player  玩家维度变化之后事件：读取玩家
+[get] PlayerDimensionChangeAfterEvent.toDimension: Dimension  玩家维度变化之后事件：读取到维度
+[get] PlayerDimensionChangeAfterEvent.toLocation: Vector3  玩家维度变化之后事件：读取到位置

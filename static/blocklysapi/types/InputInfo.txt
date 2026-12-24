@@ -1,0 +1,10 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## InputInfo
+[type] InputInfo  输入信息
+[call] InputInfo.getButtonState(button: InputButton): ButtonState  输入信息：获取按钮状态
+[call] InputInfo.getMovementVector(): Vector2  输入信息：获取移动向量
+[get] InputInfo.lastInputModeUsed: InputMode  输入信息：读取最后输入模式已使用
+[get] InputInfo.touchOnlyAffectsHotbar: boolean  输入信息：读取触摸仅影响快捷栏

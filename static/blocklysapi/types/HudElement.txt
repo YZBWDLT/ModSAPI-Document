@@ -1,0 +1,18 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## HudElement
+[enum] HudElement.AirBubbles: HudElement  抬头显示元素：空气气泡
+[enum] HudElement.Armor: HudElement  抬头显示元素：护甲
+[enum] HudElement.Crosshair: HudElement  抬头显示元素：准星
+[enum] HudElement.Health: HudElement  抬头显示元素：生命值
+[enum] HudElement.HorseHealth: HudElement  抬头显示元素：马生命值
+[enum] HudElement.Hotbar: HudElement  抬头显示元素：快捷栏
+[enum] HudElement.Hunger: HudElement  抬头显示元素：饥饿
+[enum] HudElement.ItemText: HudElement  抬头显示元素：物品文本
+[enum] HudElement.PaperDoll: HudElement  抬头显示元素：纸娃娃人偶
+[enum] HudElement.ProgressBar: HudElement  抬头显示元素：进度栏
+[enum] HudElement.StatusEffects: HudElement  抬头显示元素：状态效果
+[enum] HudElement.ToolTips: HudElement  抬头显示元素：工具提示
+[enum] HudElement.TouchControls: HudElement  抬头显示元素：触摸控制

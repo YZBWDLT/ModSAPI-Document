@@ -1,0 +1,10 @@
+{
+  "title": "显示内置自定义表单",
+  "source": "{\nconst text = Observable.create(\"你好\");\nconst form = Form.create(\"我的表单\", {}, \"oreui\");\nform.textfield(\"输入内容\", text);\nform.label(text.map(value => \"当前内容：\" + value));\nform.button(\"发送消息\", () => player.sendMessage(text.getValue()));\nform.button(\"关闭\", () => form.close(player));\nconst shown = form.show(player);\nshown.onClose(args => console.log(\"表单已关闭\", args.closeReason));\nawait shown.ready;\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

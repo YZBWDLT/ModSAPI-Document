@@ -1,0 +1,4 @@
+{
+const nearby = player.dimension.getEntities({location: player.location, maxDistance: 10});
+console.log("附近实体数量", nearby.length);
+}

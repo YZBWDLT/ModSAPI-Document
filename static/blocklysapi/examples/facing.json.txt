@@ -1,0 +1,10 @@
+{
+  "title": "准星识别方块",
+  "source": "{\nconst hit = player.getBlockFromViewDirection({maxDistance: 8});\nif (hit) {\n    const b = hit.block;\n    player.sendMessage(b.typeId + \"  \" + [b.x, b.y, b.z].join(\" \"));\n} else player.sendMessage(\"请对准八格内的方块\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

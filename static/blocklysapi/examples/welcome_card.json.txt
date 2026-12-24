@@ -1,0 +1,10 @@
+{
+  "title": "第一张交互卡片",
+  "source": "{\nfunction Greeting() {\n    const [visible, setVisible] = React.useState(false);\n    return <OreUI.Modal open>\n        <header>旅行卡片</header>\n        <p>{visible ? player.dimension.id : \"你好，\" + player.name}</p>\n        <OreUI.Button onClick={() => setVisible(v => !v)}>\n            {visible ? \"返回问候\" : \"查看维度\"}\n        </OreUI.Button>\n        <OreUI.Button color=\"secondary\" onClick={() => root.unmount()}>关闭</OreUI.Button>\n    </OreUI.Modal>;\n}\nconst root = React.show(<Greeting />);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

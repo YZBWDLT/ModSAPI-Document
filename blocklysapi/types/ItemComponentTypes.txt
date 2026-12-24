@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemComponentTypes
+[enum] ItemComponentTypes.Book: ItemComponentTypes  物品组件类型：书
+[enum] ItemComponentTypes.Compostable: ItemComponentTypes  物品组件类型：可堆肥
+[enum] ItemComponentTypes.Cooldown: ItemComponentTypes  物品组件类型：冷却
+[enum] ItemComponentTypes.Durability: ItemComponentTypes  物品组件类型：耐久度
+[enum] ItemComponentTypes.Dyeable: ItemComponentTypes  物品组件类型：可染色
+[enum] ItemComponentTypes.Enchantable: ItemComponentTypes  物品组件类型：可附魔
+[enum] ItemComponentTypes.Food: ItemComponentTypes  物品组件类型：食物
+[enum] ItemComponentTypes.Inventory: ItemComponentTypes  物品组件类型：物品栏
+[enum] ItemComponentTypes.Potion: ItemComponentTypes  物品组件类型：药水

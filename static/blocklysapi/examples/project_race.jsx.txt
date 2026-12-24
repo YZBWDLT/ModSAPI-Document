@@ -1,0 +1,238 @@
+{
+const {Modal, Button, IconButton, Item, Scrollbar, Tag} = OreUI;
+const KEY = "bs_races_v1";
+const limits = [30,60,90,120,180,300,600];
+const raw = player.getDynamicProperty(KEY);
+if (raw !== undefined && typeof raw !== "string") throw Error("赛道存档类型异常，已保留原数据。");
+const saved = typeof raw === "string" ? JSON.parse(raw) : [null, null, null];
+if (!Array.isArray(saved) || saved.length!==3) throw Error("赛道存档格式错误，已保留原数据。");
+const dim = {"minecraft:overworld":"主世界","minecraft:nether":"下界","minecraft:the_end":"末地"};
+const row = {display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"};
+const stack = {display:"flex",flexDirection:"column",gap:6};
+const muted = {color:"#d0d1d4",fontSize:10};
+const btn = {minWidth:0,height:26,minHeight:0,fontSize:11,padding:"0 6px"};
+const stamp = t => (t/20).toFixed(2)+" 秒";
+const xyz = p => Math.floor(p.x)+" "+Math.floor(p.y)+" "+Math.floor(p.z);
+const distance = (a,b) => Math.sqrt((a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2);
+const diff = t => (t>0?"+":"")+stamp(t);
+const title = (c,i) => !i ? "起点" : c.ready && i===c.points.length-1 ? "终点" : "检查点 "+i;
+function save(id,course) {
+    const next = saved.slice();
+    next[id] = course;
+    player.setDynamicProperty(KEY,JSON.stringify(next));
+    saved[id] = course;
+}
+function nearest(c,p) {
+    return c.points.findIndex(q=>distance(q,p)<6);
+}
+function guide(point) {
+    return xyz(point)+" · "+Math.ceil(distance(point,player.location))+"m";
+}
+
+// 录点和挑战共用一个定时器，每次回到面板都释放本轮监听。
+function outdoors(id,recording) {
+    const c = saved[id];
+    const spawn = world.afterEvents.playerSpawn;
+    const runner = player.id;
+    let timer, stopped=false, held=null, armed=false, last=-100;
+    let countdown=null, start=null, index=1;
+    const splits = [];
+    const bar = text => player.onScreenDisplay.setActionBar(text);
+    function stop() {
+        if (stopped) return;
+        stopped = true;
+        system.clearRun(timer);
+        spawn.unsubscribe(respawn);
+    }
+    function back(message,mark=null) {
+        stop();
+        if (!player.isValid) return;
+        bar("");
+        show(id,message,mark);
+    }
+    function respawn(e) {
+        if (e.player.id===runner) back("玩家已重生，本轮已取消。");
+    }
+    function update() {
+        if (stopped) return;
+        if (!player.isValid) { stop(); return; }
+        if (player.dimension.id!==c.dim) return back("已离开赛道维度，本轮取消，原赛道保留。");
+        const now = system.currentTick, pos = player.location;
+        if (!player.isSneaking) {
+            armed = true;
+            held = null;
+        } else if (armed && held===null) held = now;
+        const crouch = held===null ? 0 : now-held;
+        const refresh = now-last>=6;
+        if (refresh) last = now;
+        if (recording) {
+            if (crouch>=20) return back("确认录入此处，点与点之间至少间隔六格。",pos);
+            if (refresh) bar("录制中 · 已存 "+c.points.length+" 点 | "+xyz(pos)+" | 下蹲一秒录点");
+            return;
+        }
+        if (crouch>=40) return back("已主动退出本轮挑战。");
+        if (start===null) {
+            const origin = c.points[0];
+            if (distance(pos,origin)>2.5) {
+                countdown = null;
+                if (refresh) bar("前往起点 "+guide(origin)+" | 下蹲两秒退出");
+                return;
+            }
+            if (countdown===null) countdown = now+60;
+            if (now<countdown) {
+                if (refresh) bar("留在起点 · "+Math.ceil((countdown-now)/20)+" 秒后出发");
+                return;
+            }
+            start = now;
+            player.sendMessage("出发！请按顺序经过各点，进入半径 2.5 格内即算通过。");
+        }
+        const elapsed = now-start;
+        const left = c.limit*20-elapsed;
+        if (left<0) return back("时间到！已通过 "+(index-1)+" / "+(c.points.length-1)+" 个目标。");
+        if (distance(pos,c.points[index])<=2.5) {
+            splits.push(elapsed);
+            const delta = c.best ? " · 比最佳 "+diff(elapsed-c.best.splits[index-1]) : "";
+            if (index===c.points.length-1) {
+                const win = !c.best || elapsed<c.best.time;
+                const best = win ? {time:elapsed,splits} : c.best;
+                save(id,{...c,best,last:splits,finishes:c.finishes+1});
+                return back((win?"刷新纪录！":"完赛！")+stamp(elapsed)+delta);
+            }
+            player.sendMessage("通过 "+title(c,index)+" · 累计 "+stamp(elapsed)+delta);
+            index++;
+        }
+        if (refresh) bar("剩 "+Math.ceil(left/20)+" 秒 | "+title(c,index)+" · "+guide(c.points[index])+
+            (held!==null?" | 下蹲两秒退出":""));
+    }
+    player.sendMessage(recording
+        ? "前往下一点，松开后再持续下蹲一秒，选择检查点或终点。已录入的位置会自动保存。"
+        : "在起点停留三秒后开始计时。下蹲两秒、切换维度或重生都会取消本轮。");
+    spawn.subscribe(respawn);
+    timer = system.runInterval(update,2);
+}
+
+/** @param {{children?: unknown, go: () => void, color?: "secondary"|"primary"|"destructive"|"gold", off?: boolean}} props */
+function Act({children,go,color="secondary",off=false}) {
+    return <Button style={btn} color={color} disabled={off} onClick={go}>{children}</Button>;
+}
+function show(initial,message="",mark=null) {
+    const root = React.createRoot();
+    function Track() {
+        const [id,select] = React.useState(initial);
+        const [c,set] = React.useState(saved[initial]);
+        const [note,say] = React.useState(message);
+        const [pending,confirm] = React.useState("");
+        const [point,aim] = React.useState(mark);
+        const [details,toggle] = React.useState(false);
+        function choose(i) {
+            select(i);
+            set(saved[i]);
+            confirm("");
+            aim(null);
+            toggle(false);
+            say("");
+        }
+        function edit(value,text) {
+            save(id,value);
+            set(value);
+            say(text);
+            confirm("");
+            aim(null);
+            toggle(false);
+        }
+        function go(recording) {
+            if (saved[id].dim!==player.dimension.id) return say("请先回到赛道所在维度。");
+            root.close();
+            outdoors(id,recording);
+        }
+        function create() {
+            save(id,{dim:player.dimension.id,points:[player.location],limit:90,ready:false,
+                finishes:0,best:null,last:null});
+            go(true);
+        }
+        function append(ready) {
+            if (player.dimension.id!==c.dim) return say("当前维度与赛道不同。");
+            const near = nearest(c,point);
+            if (near>=0) return say("离"+title(c,near)+"太近，请移动至少六格再录入。");
+            if (!ready && c.points.length>=11) return say("检查点已满，请设置终点。");
+            const next = {...c,points:[...c.points,point],ready};
+            if (ready) edit(next,"赛道已保存。可修改时限或开始挑战。");
+            else { save(id,next); go(true); }
+        }
+        function apply() {
+            if (pending==="删除赛道") edit(null,"此赛道及成绩已删除。");
+            if (pending==="撤回末点") edit({...c,points:c.points.slice(0,-1),ready:false,
+                finishes:0,best:null,last:null},"已撤回末点，继续录制即可。");
+        }
+        const phase = !c?"空白":c.ready?"可挑战":"录制中";
+        const hint = c && c.ready ? "按顺序通过，每点半径 2.5 格。计时以游戏刻为准。"
+            : "在起点新建，沿途下蹲一秒录点。最多十个检查点。";
+        return <Modal open style={{...stack,gap:0,position:"absolute",top:"50%",left:"50%",
+            transform:"translate(-50%,-50%)",width:"95%",height:"93%",maxWidth:460,maxHeight:300,
+            padding:0,margin:0,background:"#48494a",color:"white",fontSize:11,
+            border:"2px solid #1e1e1f","--ore-size-unit":"1.25px","--ore-size-pixel":".625px"}}>
+            <header style={{...row,flexShrink:0,padding:"4px 8px",background:"#e6e8eb",color:"#1e1e1f"}}>
+                <Item identifier="minecraft:clock" width={20} height={20}/>
+                <span style={{flex:1,fontSize:13}}>限时竞速赛道</span>
+                <Tag>{"赛道 "+(id+1)+" · "+phase}</Tag>
+                <IconButton aria-label="关闭" style={{width:24,height:24}} onClick={()=>root.close()}>×</IconButton>
+            </header>
+            <Scrollbar key={String(id)+pending+String(details)} style={{flex:1,minHeight:0,padding:8,overflow:"auto"}}>
+                <div style={stack}>
+                    {!point && !pending && <div style={row}>
+                        {[0,1,2].map(i=><Button key={i} style={{...btn,flex:1}} color={id===i?"primary":"secondary"}
+                            onClick={()=>choose(i)}>{"赛道 "+(i+1)}</Button>)}
+                    </div>}
+                    {note && <span style={{color:"#c6f7a8"}}>{note}</span>}
+                    {!c ? <>
+                        <div style={{background:"#313233",padding:9}}>站到想设为起点的位置，创建一条专属赛道。所有记录单独保存在你的角色上。</div>
+                        <Act color="primary" go={create}>以当前位置为起点</Act>
+                    </> : point ? <>
+                        <span style={{fontSize:14}}>{"候选位置 · "+xyz(point)}</span>
+                        <div style={row}>
+                            <Act color="primary" off={c.points.length>=11} go={()=>append(false)}>记为检查点</Act>
+                            <Act color="gold" go={()=>append(true)}>记为终点</Act>
+                        </div>
+                        <div style={row}>
+                            <Act go={()=>go(true)}>换个位置</Act>
+                            <Act go={()=>choose(id)}>放弃此点并暂停</Act>
+                        </div>
+                    </> : pending ? <>
+                        <span>{pending+"会清除这条赛道的所有成绩，确定继续吗？"}</span>
+                        <div style={row}>
+                            <Act color="destructive" go={apply}>确认操作</Act>
+                            <Act go={()=>confirm("")}>取消</Act>
+                        </div>
+                    </> : <>
+                        <div style={{...stack,gap:4,padding:7,background:"#313233"}}>
+                            <span>{(dim[c.dim] || c.dim)+" · 起点 "+xyz(c.points[0])+" · "+c.points.length+" 个点"}</span>
+                            <span>{"完赛 "+c.finishes+" 次 · 最佳 "+(c.best?stamp(c.best.time):"暂无")}</span>
+                        </div>
+                        {!details && <div style={row}>
+                            <Act color="primary" go={()=>go(!c.ready)}>{c.ready?"前往起点挑战":"继续录制"}</Act>
+                            <Act go={()=>edit({...c,limit:limits[(limits.indexOf(c.limit)+1)%limits.length]},"点击时限可循环切换。")}>
+                                {"时限 "+c.limit+" 秒"}
+                            </Act>
+                        </div>}
+                        <div style={row}>
+                            <Act go={()=>toggle(!details)}>{details?"收起":"路线与成绩"}</Act>
+                            <Act off={c.points.length<2} go={()=>confirm("撤回末点")}>撤回末点</Act>
+                            <Act color="destructive" go={()=>confirm("删除赛道")}>删除赛道</Act>
+                        </div>
+                        {details && c.points.map((p,i)=>
+                            <div key={i} style={{...stack,gap:2,padding:5,background:"#313233"}}>
+                                <span>{title(c,i)+" · "+xyz(p)}</span>
+                                {i>0 && c.last && <span style={muted}>{"本段 "+stamp(c.last[i-1]-(c.last[i-2]||0))+
+                                    " · 累计 "+stamp(c.last[i-1])+" · 最佳路线累计 "+stamp(c.best.splits[i-1])}</span>}
+                            </div>)}
+                    </>}
+                </div>
+            </Scrollbar>
+            <footer style={{...muted,padding:"4px 8px",background:"#313233",flexShrink:0}}>{hint}</footer>
+        </Modal>;
+    }
+    root.render(<Track/>);
+}
+const startAt = input().trim();
+show(["1","2","3"].includes(startAt)?Number(startAt)-1:0);
+}

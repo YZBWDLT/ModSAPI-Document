@@ -1,0 +1,37 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityNavigationGenericComponent
+[static get] EntityNavigationGenericComponent.componentId: any  实体导航通用组件：读取组件标识符
+
+## EntityNavigationComponent
+[type] EntityNavigationComponent  实体导航组件
+[get] EntityNavigationComponent.avoidDamageBlocks: boolean  实体导航组件：读取避开伤害方块
+[get] EntityNavigationComponent.avoidPortals: boolean  实体导航组件：读取避开传送门
+[get] EntityNavigationComponent.avoidSun: boolean  实体导航组件：读取避开太阳
+[get] EntityNavigationComponent.avoidWater: boolean  实体导航组件：读取避开水
+[get] EntityNavigationComponent.canBreach: boolean  实体导航组件：读取可否突破
+[get] EntityNavigationComponent.canBreakDoors: boolean  实体导航组件：读取可否破坏门
+[get] EntityNavigationComponent.canFloat: boolean  实体导航组件：读取可否浮点数
+[get] EntityNavigationComponent.canJump: boolean  实体导航组件：读取可否跳跃
+[get] EntityNavigationComponent.canOpenDoors: boolean  实体导航组件：读取可否打开门
+[get] EntityNavigationComponent.canOpenIronDoors: boolean  实体导航组件：读取可否打开铁门
+[get] EntityNavigationComponent.canPassDoors: boolean  实体导航组件：读取可否通过门
+[get] EntityNavigationComponent.canPathFromAir: boolean  实体导航组件：读取可否路径来自空气
+[get] EntityNavigationComponent.canPathOverLava: boolean  实体导航组件：读取可否路径超过熔岩
+[get] EntityNavigationComponent.canPathOverWater: boolean  实体导航组件：读取可否路径超过水
+[get] EntityNavigationComponent.canSink: boolean  实体导航组件：读取可否下沉
+[get] EntityNavigationComponent.canSwim: boolean  实体导航组件：读取可否游泳
+[get] EntityNavigationComponent.canWalk: boolean  实体导航组件：读取可否行走
+[get] EntityNavigationComponent.canWalkInLava: boolean  实体导航组件：读取可否行走进入熔岩
+[get] EntityNavigationComponent.isAmphibious: boolean  实体导航组件：读取是否两栖
+
+## EntityComponent
+[type] EntityComponent  实体组件
+[get] EntityComponent.entity: Entity  实体组件：读取实体
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

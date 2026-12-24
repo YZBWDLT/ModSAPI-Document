@@ -1,0 +1,41 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemStack
+[new] new ItemStack(itemType: ItemType | string, amount?: number)  创建物品堆
+[get] ItemStack.amount: number  物品堆：读取数量
+[set] ItemStack.amount = number  物品堆：设置数量
+[call] ItemStack.clearDynamicProperties(): void  物品堆：清除动态属性
+[call] ItemStack.clone(): ItemStack  物品堆：复制
+[call] ItemStack.getCanDestroy(): string[]  物品堆：获取可破坏的方块列表
+[call] ItemStack.getCanPlaceOn(): string[]  物品堆：获取可放置到的方块列表
+[call] ItemStack.getComponent(componentId: T): ItemComponentReturnType<T> | undefined  物品堆：获取组件
+[call] ItemStack.getComponents(): ItemComponent[]  物品堆：获取全部组件
+[call] ItemStack.getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined  物品堆：获取动态属性
+[call] ItemStack.getDynamicPropertyIds(): string[]  物品堆：获取动态属性标识符列表
+[call] ItemStack.getDynamicPropertyTotalByteCount(): number  物品堆：获取动态属性总字节数
+[call] ItemStack.getLore(): string[]  物品堆：获取物品描述
+[call] ItemStack.getRawLore(): RawMessage[]  物品堆：获取原始物品描述
+[call] ItemStack.getTags(): string[]  物品堆：获取全部标签
+[call] ItemStack.hasComponent(componentId: string): boolean  物品堆：是否具有组件
+[call] ItemStack.hasTag(tag: string): boolean  物品堆：是否具有标签
+[get] ItemStack.isStackable: boolean  物品堆：读取是否可堆叠
+[call] ItemStack.isStackableWith(itemStack: ItemStack): boolean  物品堆：是否可以与物品合并
+[get] ItemStack.keepOnDeath: boolean  物品堆：读取保留在死亡
+[set] ItemStack.keepOnDeath = boolean  物品堆：设置保留在死亡
+[get] ItemStack.localizationKey: string  物品堆：读取本地化键
+[get] ItemStack.lockMode: ItemLockMode  物品堆：读取锁定模式
+[set] ItemStack.lockMode = ItemLockMode  物品堆：设置锁定模式
+[call] ItemStack.matches(itemName: string, states?: Record<string, boolean | number | string>): boolean  物品堆：匹配
+[get] ItemStack.maxAmount: number  物品堆：读取最大数量
+[get] ItemStack.nameTag: string  物品堆：读取显示名称
+[set] ItemStack.nameTag = string  物品堆：设置显示名称
+[call] ItemStack.setCanDestroy(blockIdentifiers?: string[]): void  物品堆：设置可破坏的方块列表
+[call] ItemStack.setCanPlaceOn(blockIdentifiers?: string[]): void  物品堆：设置可放置到的方块列表
+[call] ItemStack.setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void  物品堆：批量设置动态属性
+[call] ItemStack.setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void  物品堆：设置动态属性
+[call] ItemStack.setLore(loreList?: (RawMessage | string)[]): void  物品堆：设置物品描述
+[get] ItemStack.type: ItemType  物品堆：读取类型
+[get] ItemStack.typeId: string  物品堆：读取类型标识符
+[get] ItemStack.weight: number  物品堆：读取权重

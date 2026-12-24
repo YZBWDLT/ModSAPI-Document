@@ -1,0 +1,8 @@
+{
+const players = world.getAllPlayers();
+if (players.length > 0) {
+    players[0].sendMessage("你好，第一个玩家！");
+} else {
+    console.log("当前没有在线玩家");
+}
+}

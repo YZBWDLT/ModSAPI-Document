@@ -1,0 +1,35 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## World
+[type] World  世界
+[call] World.clearDynamicProperties(): void  世界：清除动态属性
+[get] World.gameRules: GameRules  世界：读取游戏规则
+[call] World.getAbsoluteTime(): number  世界：获取绝对时间
+[call] World.getAllPlayers(): Player[]  获取全部玩家
+[call] World.getDay(): number  世界：获取世界天数
+[call] World.getDefaultSpawnLocation(): Vector3  世界：获取默认出生位置
+[call] World.getDifficulty(): Difficulty  世界：获取难度
+[call] World.getDimension(dimensionId: string): Dimension  世界：获取维度
+[call] World.getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined  世界：获取动态属性
+[call] World.getDynamicPropertyIds(): string[]  世界：获取动态属性标识符列表
+[call] World.getDynamicPropertyTotalByteCount(): number  世界：获取动态属性总字节数
+[call] World.getEntity(id: string): Entity | undefined  世界：获取实体
+[call] World.getLootTableManager(): LootTableManager  世界：获取战利品表管理器
+[call] World.getMoonPhase(): MoonPhase  世界：获取月相
+[call] World.getPlayers(options?: EntityQueryOptions): Player[]  查找世界玩家
+[call] World.getTimeOfDay(): number  世界：获取一天中的时刻
+[get] World.isHardcore: boolean  世界：读取是否极限
+[call] World.playMusic(trackId: string, musicOptions?: MusicOptions): void  世界：播放音乐
+[call] World.queueMusic(trackId: string, musicOptions?: MusicOptions): void  世界：将音乐加入播放队列
+[get] World.scoreboard: Scoreboard  世界：读取记分板
+[call] World.sendMessage(message: (RawMessage | string)[] | RawMessage | string): void  向全体玩家发送消息
+[call] World.setAbsoluteTime(absoluteTime: number): void  世界：设置绝对时间
+[call] World.setDefaultSpawnLocation(spawnLocation: Vector3): void  世界：设置默认出生位置
+[call] World.setDifficulty(difficulty: Difficulty): void  世界：设置难度
+[call] World.setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void  世界：批量设置动态属性
+[call] World.setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void  世界：设置动态属性
+[call] World.setTimeOfDay(timeOfDay: number | TimeOfDay): void  世界：设置一天中的时刻
+[call] World.stopMusic(): void  世界：停止音乐
+[get] World.structureManager: StructureManager  世界：读取结构管理器

@@ -1,0 +1,9 @@
+{
+mc.on("world.beforeEvents.playerBreakBlock", event => {
+    if (event.block.typeId === "minecraft:diamond_block") {
+        event.cancel = true;
+        const actor = event.player;
+        mc.timeout(() => actor.sendMessage("这个方块受到保护"), 1);
+    }
+});
+}

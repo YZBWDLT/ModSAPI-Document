@@ -1,0 +1,29 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemCustomComponent
+[object] ItemCustomComponent = { onBeforeDurabilityDamage?: (
+        arg0: ItemComponentBeforeDurabilityDamageEvent,
+        arg1: CustomComponentParameters,
+    ) => void, onCompleteUse?: (arg0: ItemComponentCompleteUseEvent, arg1: CustomComponentParameters) => void, onConsume?: (arg0: ItemComponentConsumeEvent, arg1: CustomComponentParameters) => void, onHitEntity?: (arg0: ItemComponentHitEntityEvent, arg1: CustomComponentParameters) => void, onMineBlock?: (arg0: ItemComponentMineBlockEvent, arg1: CustomComponentParameters) => void, onUse?: (arg0: ItemComponentUseEvent, arg1: CustomComponentParameters) => void, onUseOn?: (arg0: ItemComponentUseOnEvent, arg1: CustomComponentParameters) => void }  构造物品自定义组件
+[get] ItemCustomComponent.onBeforeDurabilityDamage: (
+        arg0: ItemComponentBeforeDurabilityDamageEvent,
+        arg1: CustomComponentParameters,
+    ) => void  物品自定义组件：读取在之前耐久度伤害
+[set] ItemCustomComponent.onBeforeDurabilityDamage = (
+        arg0: ItemComponentBeforeDurabilityDamageEvent,
+        arg1: CustomComponentParameters,
+    ) => void  物品自定义组件：设置在之前耐久度伤害
+[get] ItemCustomComponent.onCompleteUse: (arg0: ItemComponentCompleteUseEvent, arg1: CustomComponentParameters) => void  物品自定义组件：读取在完成使用
+[set] ItemCustomComponent.onCompleteUse = (arg0: ItemComponentCompleteUseEvent, arg1: CustomComponentParameters) => void  物品自定义组件：设置在完成使用
+[get] ItemCustomComponent.onConsume: (arg0: ItemComponentConsumeEvent, arg1: CustomComponentParameters) => void  物品自定义组件：读取在消耗
+[set] ItemCustomComponent.onConsume = (arg0: ItemComponentConsumeEvent, arg1: CustomComponentParameters) => void  物品自定义组件：设置在消耗
+[get] ItemCustomComponent.onHitEntity: (arg0: ItemComponentHitEntityEvent, arg1: CustomComponentParameters) => void  物品自定义组件：读取在命中实体
+[set] ItemCustomComponent.onHitEntity = (arg0: ItemComponentHitEntityEvent, arg1: CustomComponentParameters) => void  物品自定义组件：设置在命中实体
+[get] ItemCustomComponent.onMineBlock: (arg0: ItemComponentMineBlockEvent, arg1: CustomComponentParameters) => void  物品自定义组件：读取在挖掘方块
+[set] ItemCustomComponent.onMineBlock = (arg0: ItemComponentMineBlockEvent, arg1: CustomComponentParameters) => void  物品自定义组件：设置在挖掘方块
+[get] ItemCustomComponent.onUse: (arg0: ItemComponentUseEvent, arg1: CustomComponentParameters) => void  物品自定义组件：读取在使用
+[set] ItemCustomComponent.onUse = (arg0: ItemComponentUseEvent, arg1: CustomComponentParameters) => void  物品自定义组件：设置在使用
+[get] ItemCustomComponent.onUseOn: (arg0: ItemComponentUseOnEvent, arg1: CustomComponentParameters) => void  物品自定义组件：读取在使用在
+[set] ItemCustomComponent.onUseOn = (arg0: ItemComponentUseOnEvent, arg1: CustomComponentParameters) => void  物品自定义组件：设置在使用在

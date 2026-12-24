@@ -1,0 +1,17 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## RGBA
+[object] RGBA = { blue: number, green: number, red: number, alpha: number }  构造带透明度的颜色
+[get] RGBA.alpha: number  带透明度的颜色：读取透明度
+[set] RGBA.alpha = number  带透明度的颜色：设置透明度
+
+## RGB
+[object] RGB = { blue: number, green: number, red: number }  构造颜色
+[get] RGB.blue: number  颜色：读取蓝色
+[set] RGB.blue = number  颜色：设置蓝色
+[get] RGB.green: number  颜色：读取绿色
+[set] RGB.green = number  颜色：设置绿色
+[get] RGB.red: number  颜色：读取红色
+[set] RGB.red = number  颜色：设置红色

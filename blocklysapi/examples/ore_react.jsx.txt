@@ -1,0 +1,17 @@
+{
+function Counter() {
+    const [count, setCount] = useState(0);
+    const [fast, setFast] = useState(false);
+    return (
+        <OreUI.Modal open>
+            <header>计数器</header>
+            <OreUI.Label>当前计数 {count}</OreUI.Label>
+            <OreUI.Switch checked={fast} onChange={e => setFast(e.target.checked)}>每次加十</OreUI.Switch>
+            <OreUI.Button onClick={() => setCount(n => n + (fast ? 10 : 1))}>增加</OreUI.Button>
+            <OreUI.Button color="secondary" onClick={() => setCount(0)}>清零</OreUI.Button>
+            <OreUI.Button onClick={() => app.unmount()}>关闭</OreUI.Button>
+        </OreUI.Modal>
+    );
+}
+const app = React.render(<Counter />);
+}

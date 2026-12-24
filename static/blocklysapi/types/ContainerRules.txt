@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ContainerRules
+[object] ContainerRules = { allowedItems: string[], allowNestedStorageItems: boolean, bannedItems: string[], weightLimit?: number }  构造容器规则
+[get] ContainerRules.allowedItems: string[]  容器规则：读取允许的物品
+[set] ContainerRules.allowedItems = string[]  容器规则：设置允许的物品
+[get] ContainerRules.allowNestedStorageItems: boolean  容器规则：读取允许嵌套存储物品
+[set] ContainerRules.allowNestedStorageItems = boolean  容器规则：设置允许嵌套存储物品
+[get] ContainerRules.bannedItems: string[]  容器规则：读取封禁物品
+[set] ContainerRules.bannedItems = string[]  容器规则：设置封禁物品
+[get] ContainerRules.weightLimit: number  容器规则：读取权重限制
+[set] ContainerRules.weightLimit = number  容器规则：设置权重限制

@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## PlayAnimationOptions
+[object] PlayAnimationOptions = { blendOutTime?: number, controller?: string, nextState?: string, players?: Player[], stopExpression?: string }  构造播放动画选项
+[get] PlayAnimationOptions.blendOutTime: number  播放动画选项：读取混合退出时间
+[set] PlayAnimationOptions.blendOutTime = number  播放动画选项：设置混合退出时间
+[get] PlayAnimationOptions.controller: string  播放动画选项：读取控制器
+[set] PlayAnimationOptions.controller = string  播放动画选项：设置控制器
+[get] PlayAnimationOptions.nextState: string  播放动画选项：读取下一项状态
+[set] PlayAnimationOptions.nextState = string  播放动画选项：设置下一项状态
+[get] PlayAnimationOptions.players: Player[]  播放动画选项：读取玩家
+[set] PlayAnimationOptions.players = Player[]  播放动画选项：设置玩家
+[get] PlayAnimationOptions.stopExpression: string  播放动画选项：读取停止表达式
+[set] PlayAnimationOptions.stopExpression = string  播放动画选项：设置停止表达式

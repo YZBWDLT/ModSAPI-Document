@@ -1,0 +1,10 @@
+{
+  "title": "给予物品",
+  "source": "{\nconst inventory = player.getComponent(\"minecraft:inventory\");\nif (inventory && inventory.container) {\n    const remainder = inventory.container.addItem(new ItemStack(\"minecraft:stone\", 1));\n    if (remainder) console.warn(\"背包空间不足\");\n}\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

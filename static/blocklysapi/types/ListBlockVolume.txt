@@ -1,0 +1,18 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ListBlockVolume
+[new] new ListBlockVolume(locations: Vector3[])  创建列表方块体积
+[call] ListBlockVolume.add(locations: Vector3[]): void  列表方块体积：添加
+[call] ListBlockVolume.remove(locations: Vector3[]): void  列表方块体积：移除
+
+## BlockVolumeBase
+[type] BlockVolumeBase  方块体积基础
+[call] BlockVolumeBase.getBlockLocationIterator(): BlockLocationIterator  方块体积基础：获取方块位置迭代器
+[call] BlockVolumeBase.getCapacity(): number  方块体积基础：获取容量
+[call] BlockVolumeBase.getMax(): Vector3  方块体积基础：获取最大
+[call] BlockVolumeBase.getMin(): Vector3  方块体积基础：获取最小
+[call] BlockVolumeBase.getSpan(): Vector3  方块体积基础：获取跨度
+[call] BlockVolumeBase.isInside(location: Vector3): boolean  方块体积基础：是否在内部
+[call] BlockVolumeBase.translate(delta: Vector3): void  方块体积基础：翻译

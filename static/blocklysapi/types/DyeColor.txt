@@ -1,0 +1,21 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## DyeColor
+[enum] DyeColor.Black: DyeColor  染料颜色：黑色
+[enum] DyeColor.Blue: DyeColor  染料颜色：蓝色
+[enum] DyeColor.Brown: DyeColor  染料颜色：棕色
+[enum] DyeColor.Cyan: DyeColor  染料颜色：青色
+[enum] DyeColor.Gray: DyeColor  染料颜色：灰色
+[enum] DyeColor.Green: DyeColor  染料颜色：绿色
+[enum] DyeColor.LightBlue: DyeColor  染料颜色：光照蓝色
+[enum] DyeColor.Lime: DyeColor  染料颜色：黄绿色
+[enum] DyeColor.Magenta: DyeColor  染料颜色：品红色
+[enum] DyeColor.Orange: DyeColor  染料颜色：橙色
+[enum] DyeColor.Pink: DyeColor  染料颜色：粉色
+[enum] DyeColor.Purple: DyeColor  染料颜色：紫色
+[enum] DyeColor.Red: DyeColor  染料颜色：红色
+[enum] DyeColor.Silver: DyeColor  染料颜色：银色
+[enum] DyeColor.White: DyeColor  染料颜色：白色
+[enum] DyeColor.Yellow: DyeColor  染料颜色：黄色

@@ -1,0 +1,6 @@
+{
+const a = player.location;
+const b = {x: 0, y: 64, z: 0};
+const distance = Math.sqrt((a.x-b.x)**2 + (a.y-b.y)**2 + (a.z-b.z)**2);
+console.log("距离", distance);
+}

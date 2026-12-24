@@ -1,0 +1,173 @@
+{
+const {Modal, Button, IconButton, Item, Scrollbar, Textfield, Tag} = OreUI;
+const KEY = "bs_waypoints_v1";
+const DIM = {"minecraft:overworld":"主世界", "minecraft:nether":"下界", "minecraft:the_end":"末地"};
+const dir = ["北","东北","东","东南","南","西南","西","西北"];
+const max = 32;
+const raw = player.getDynamicProperty(KEY);
+if (raw !== undefined && typeof raw !== "string") throw Error("路标存档类型异常，已保留原数据。");
+const saved = typeof raw === "string" ? JSON.parse(raw) : [];
+if (!Array.isArray(saved)) throw Error("路标存档格式错误，已保留原数据。");
+
+function here(location=player.location) {
+    const {x,y,z} = location;
+    return {d:player.dimension.id, x:Math.floor(x), y:Math.floor(y), z:Math.floor(z)};
+}
+function address(p) {
+    return (DIM[p.d] || p.d) + "  " + p.x + "  " + p.y + "  " + p.z;
+}
+function offset(p,a=player.location) {
+    const x = p.x+.5-a.x, y = p.y-a.y, z = p.z+.5-a.z;
+    return {x, y, z, distance:Math.sqrt(x*x+y*y+z*z)};
+}
+function bearing(x,z) {
+    const v = player.getViewDirection();
+    const side = Math.atan2(v.x*z-v.z*x, v.x*x+v.z*z)*180/Math.PI;
+    const turn = Math.abs(side)>155 ? "转身" : side>18 ? "向右" : side< -18 ? "向左" : "直行";
+    return dir[(Math.round(Math.atan2(x,-z)*4/Math.PI)+8)%8] + " · " + turn;
+}
+function across(p) {
+    const d = player.dimension.id;
+    const ratio = d==="minecraft:overworld" && p.d==="minecraft:nether" ? 8
+        : d==="minecraft:nether" && p.d==="minecraft:overworld" ? 1/8 : 0;
+    if (!ratio) return "请先进入" + (DIM[p.d] || p.d);
+    return "本维传送门参考 X " + Math.floor(p.x*ratio) + "  Z " + Math.floor(p.z*ratio);
+}
+function navigate(p) {
+    root.close();
+    player.sendMessage("导航至 " + p.name + " · " + address(p) + "。持续下蹲两秒可结束导航。");
+    let crouch = null;
+    const task = system.runInterval(() => {
+        if (!player.isValid) return system.clearRun(task);
+        const tick = system.currentTick;
+        if (!player.isSneaking) crouch = null;
+        else if (crouch === null) crouch = tick;
+        const same = player.dimension.id === p.d;
+        const {x,y,z,distance} = offset(p);
+        const reached = same && distance<=3;
+        if (reached || (crouch!==null && tick-crouch>=40)) {
+            system.clearRun(task);
+            player.onScreenDisplay.setActionBar(reached ? "已到达 · " + p.name : "导航结束");
+            return;
+        }
+        const turn = x*x+z*z<4 ? "检查高度" : bearing(x,z);
+        const dy = Math.round(y);
+        const line = same ? turn + "  " + Math.ceil(distance) + "m  高差 " + (dy>0?"+":"") + dy
+            : (DIM[p.d] || p.d) + " · " + across(p);
+        player.onScreenDisplay.setActionBar(p.name + " | " + line + (crouch!==null ? " · 下蹲停止" : ""));
+    }, 5);
+}
+
+const row = {display:"flex",alignItems:"center",gap:5,flexWrap:"wrap"};
+const col = {display:"flex",flexDirection:"column",gap:6};
+const btn = {height:26,minHeight:0,minWidth:0,fontSize:11,padding:"0 6px"};
+const light = {color:"#d0d1d4",fontSize:10};
+/** @param {{children?: unknown, go: () => void, mode?: "secondary"|"primary"|"destructive", off?: boolean}} props */
+function Act({children,go,mode="secondary",off=false}) {
+    return <Button style={btn} color={mode} disabled={off} onClick={go}>{children}</Button>;
+}
+function Atlas() {
+    const [list,setList] = React.useState(saved);
+    const [pick,setPick] = React.useState(null);
+    const [mode,change] = React.useState("list");
+    const [page,turn] = React.useState(0);
+    const [local,toggle] = React.useState(false);
+    const [notice,say] = React.useState("每位玩家有自己的路标，收藏优先，其次按距离排列。");
+    const draft = React.useRef("");
+    const origin = player.location, pos = here(origin);
+    const points = list.filter(p=>!local || p.d===pos.d);
+    const distances = new Map(points.map(p=>[p,p.d===pos.d ? offset(p,origin).distance : Number.MAX_VALUE]));
+    points.sort((a,b)=>Number(b.star)-Number(a.star) || distances.get(a)-distances.get(b));
+    const end = Math.max(0,Math.ceil(points.length/4)-1);
+    const n = Math.min(page,end);
+    function open(mode,p=null) {
+        draft.current = p ? p.name : "";
+        setPick(p);
+        change(mode);
+        say(mode==="new" ? "保存时记录你脚下的方块坐标。" : mode==="remove" ? "删除后无法找回。" : "");
+    }
+    function commit(next,text) {
+        try { player.setDynamicProperty(KEY,JSON.stringify(next)); }
+        catch (e) { say("保存失败，请重试。"); return; }
+        setList(next);
+        open("list");
+        turn(0);
+        say(text);
+    }
+    function submit() {
+        const name = draft.current.trim().replace(/[§\r\n]/g,"").trim();
+        if (!name || name.length>12) return say("请填写 1 至 12 个字。");
+        if (list.some(p=>p!==pick && p.name===name)) return say("这个名称已经用过了。");
+        if (pick) return commit(list.map(p=>p===pick ? {...p,name} : p),"已改名为 "+name);
+        if (list.length>=max) return say("路标已满，请先删除一项。");
+        const p = here();
+        if (list.some(q=>q.d===p.d && q.x===p.x && q.y===p.y && q.z===p.z))
+            return say("这里已有路标，可以直接改名。");
+        commit([...list,{...p,name,star:false}],"已标记 "+name+" · "+address(p));
+    }
+    return <Modal open style={{...col,gap:0,position:"absolute",left:"50%",top:"50%",
+        transform:"translate(-50%,-50%)",width:"95%",height:"92%",maxWidth:462,maxHeight:296,
+        margin:0,padding:0,background:"#48494a",color:"white",fontSize:11,
+        border:"2px solid #1e1e1f","--ore-size-unit":"1.25px","--ore-size-pixel":".625px"}}>
+        <header style={{...row,background:"#e6e8eb",color:"#1e1e1f",padding:"4px 8px",flexShrink:0}}>
+            <Item identifier="minecraft:compass" width={20} height={20}/>
+            <span style={{flex:1,fontSize:13}}>探索路标手册</span>
+            <Tag>{list.length+" / "+max}</Tag>
+            <IconButton aria-label="关闭" style={{width:24,height:24}} onClick={()=>root.close()}>×</IconButton>
+        </header>
+        <Scrollbar key={mode+n} style={{flex:1,minHeight:0,padding:8,overflow:"auto"}}>
+            <div style={col}>
+                {mode==="list" ? <>
+                    <div style={row}>
+                        <Act mode="primary" go={()=>open("new")} off={list.length>=max}>标记这里</Act>
+                        <Act go={()=>{toggle(!local); turn(0);}}>{local?"仅本维度":"全部维度"}</Act>
+                        <span style={{...light,flex:1}}>{address(pos)}</span>
+                    </div>
+                    {!points.length && <div style={{padding:10}}>这里还没有路标，先标记一个常去的地点吧。</div>}
+                    {points.slice(n*4,n*4+4).map(p=>
+                        <div key={p.name} style={{...row,padding:4,background:"#313233"}}>
+                            <Item identifier={p.star?"minecraft:gold_ingot":"minecraft:paper"} width={17} height={17}/>
+                            <div style={{...col,flex:1,gap:1,minWidth:110}}>
+                                <span>{p.name+(p.d===pos.d?" · "+Math.ceil(distances.get(p))+"m":"")}</span>
+                                <span style={light}>{address(p)}</span>
+                            </div>
+                            <Act go={()=>open("info",p)}>管理</Act>
+                            <Act mode="primary" go={()=>navigate(p)}>导航</Act>
+                        </div>)}
+                    {end>0 && <div style={{...row,justifyContent:"center"}}>
+                        <Act off={!n} go={()=>turn(n-1)}>上页</Act><span>{(n+1)+" / "+(end+1)}</span>
+                        <Act off={n===end} go={()=>turn(n+1)}>下页</Act>
+                    </div>}
+                </> : mode==="new" || mode==="rename" ? <>
+                    <span>{pick?address(pick):address(pos)}</span>
+                    <Textfield maxLength={12} label="路标名称" defaultValue={pick?pick.name:""}
+                        onChange={e=>{draft.current=e.target.value;}} style={{width:"100%"}}/>
+                    <div style={row}>
+                        <Act mode="primary" go={submit}>保存</Act>
+                        <Act go={()=>open("list")}>取消</Act>
+                    </div>
+                </> : <>
+                    <span style={{fontSize:14}}>{pick.name}</span><span>{address(pick)}</span>
+                    {pick.d!==pos.d && <span style={light}>{across(pick)}</span>}
+                    {mode==="remove" ? <div style={row}>
+                        <Act mode="destructive" go={()=>commit(list.filter(p=>p!==pick),"路标已删除")}>确认删除</Act>
+                        <Act go={()=>open("info",pick)}>取消</Act>
+                    </div> : <div style={row}>
+                        <Act go={()=>commit(list.map(p=>p===pick?{...p,star:!p.star}:p),"收藏顺序已更新")}>
+                            {pick.star?"取消收藏":"收藏"}
+                        </Act>
+                        <Act go={()=>open("rename",pick)}>改名</Act>
+                        <Act mode="destructive" go={()=>open("remove",pick)}>删除</Act>
+                        <Act go={()=>open("list")}>返回</Act>
+                    </div>}
+                </>}
+            </div>
+        </Scrollbar>
+        <footer style={{...light,flexShrink:0,padding:"5px 8px",background:"#313233"}}>
+            {notice || "导航不传送玩家，持续下蹲两秒即可停止。"}
+        </footer>
+    </Modal>;
+}
+const root = React.createRoot();
+root.render(<Atlas/>);
+}

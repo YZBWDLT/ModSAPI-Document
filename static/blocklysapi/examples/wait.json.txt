@@ -1,0 +1,10 @@
+{
+  "title": "等待后继续执行",
+  "source": "{\nplayer.sendMessage(\"一秒后继续\");\nawait mc.wait(20);\nplayer.sendMessage(\"等待结束\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

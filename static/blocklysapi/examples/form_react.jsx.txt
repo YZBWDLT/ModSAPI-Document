@@ -1,0 +1,21 @@
+{
+const css = `
+@keyframes enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0px); }
+}
+.ore-modal { animation: enter 240ms ease-out; }
+`;
+function Counter() {
+    const [count, setCount] = useState(0);
+    const [fast, setFast] = useState(false);
+    return <OreUI.Modal open>
+        <header>补给计数</header>
+        <OreUI.Switch checked={fast} onChange={e => setFast(e.target.checked)}>每次加十</OreUI.Switch>
+        <OreUI.Button onClick={() => setCount(n => n + (fast ? 10 : 1))}>已备 {count} 份</OreUI.Button>
+        <OreUI.Button color="secondary" onClick={() => setCount(0)}>清零</OreUI.Button>
+        <OreUI.Button onClick={() => app.unmount()}>关闭</OreUI.Button>
+    </OreUI.Modal>;
+}
+const app = React.show(<Counter />, css);
+}

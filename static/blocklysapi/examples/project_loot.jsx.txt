@@ -1,0 +1,217 @@
+{
+const {Button, Item, Textfield} = OreUI;
+const key = "library:chest_v1";
+const preset = [
+    {name:"矿洞补给", rows:[["minecraft:torch",6,12],["minecraft:bread",3,4],["minecraft:iron_ingot",1,2]]},
+    {name:"遗迹宝藏", rows:[["minecraft:gold_ingot",8,3],["minecraft:emerald",3,2],["minecraft:diamond",1,1]]}
+];
+const read = () => {
+    const raw = player.getDynamicProperty(key);
+    if (raw===undefined) return preset;
+    if (typeof raw !== "string") throw Error("宝箱配方类型异常，已保留原数据");
+    const pools = JSON.parse(raw);
+    if (!Array.isArray(pools) || !pools.length || pools.length>8 ||
+        pools.some(p=>typeof p?.name!=="string" || !Array.isArray(p.rows) || p.rows.length>20 ||
+            p.rows.some(r=>!Array.isArray(r)||typeof r[0]!=="string"||
+                !Number.isInteger(r[1])||r[1]<1||r[1]>100||!Number.isInteger(r[2])||r[2]<1)))
+        throw Error("宝箱配方格式异常，已保留原有数据");
+    return pools;
+};
+function draw(rows, n) {
+    const total = rows.reduce((s, row) => s + row[1], 0);
+    if (!total) throw Error("先录入物品");
+    return Array.from({length:n}, () => {
+        let pick = Math.random() * total;
+        for (const [id, weight, amount] of rows) {
+            pick -= weight;
+            if (pick < 0) return new ItemStack(id, amount);
+        }
+        throw Error("物品权重无效");
+    });
+}
+function target() {
+    const b = player.getBlockFromViewDirection({maxDistance:6})?.block;
+    if (!b || !["minecraft:chest","minecraft:trapped_chest","minecraft:barrel"].includes(b.typeId))
+        throw Error("请对准六格内的箱子或木桶，再运行脚本");
+    const bag = b.getComponent("minecraft:inventory")?.container;
+    if (!bag?.isValid || bag.emptySlotsCount !== bag.size) throw Error("容器不可用或已有物品");
+    const id = [b.dimension.id,b.typeId,b.x,b.y,b.z,bag.size].join("/");
+    return {bag,id,position:[b.x,b.y,b.z].join(" ")};
+}
+const css = `
+.stage { --ore-size-unit:1px; --ore-size-pixel:.5px; width:100%; height:100%; color:white; background:rgba(0,0,0,.56); font-size:11px; }
+.dock { position:absolute; left:50%; top:50%; width:416px; height:224px; transform:translate(-50%,-50%); background:#48494a; border:2px solid #1e1e1f; }
+@media (max-width:434px), (max-height:235px) { .dock {transform:translate(-50%,-50%) scale(.8);} }
+@media (max-width:345px), (max-height:190px) { .dock {transform:translate(-50%,-50%) scale(.62);} }
+@media (min-width:620px) and (min-height:342px) { .dock {transform:translate(-50%,-50%) scale(1.35);} }
+.dock .ore-button {height:25px; min-width:0; min-height:0; padding:0 5px; font-size:11px;}
+.row {display:flex; align-items:center; gap:5px; height:29px;}
+.head {padding:1px 6px; font-size:13px; background:#e6e8eb; color:#1e1e1f; border-bottom:2px solid #8c8d90;}
+.grow {flex:1; min-width:0;}
+.bin {background:#313233; padding:4px 8px; height:139px;}
+.note {color:#d0d1d4; font-size:10px;}
+.tip {background:#252526; color:#a0e081; padding:0 8px; height:15px; font-size:10px;}
+`;
+function Dock() {
+    const [pools, save] = useState(read);
+    const [cat, setCat] = useState(0), [i, setIndex] = useState(0);
+    const [n, count] = useState(5), [tab, switchTo] = useState("pool");
+    const [tip, say] = useState("录入只保存物品类型，不扣物品，不复制名称或附魔。");
+    const [result, sample] = useState([]);
+    const pending = useRef(null), draft = useRef("");
+    const pool = pools[cat], rows = pool.rows, entry = rows[i];
+    const total = rows.reduce((s,row) => s+row[1],0);
+    function go(next) {
+        pending.current = null;
+        switchTo(next);
+        say("");
+    }
+    function commit(data, group, index, note) {
+        try {
+            player.setDynamicProperty(key, JSON.stringify(data));
+            save(data);
+            setCat(group);
+            setIndex(index);
+            sample([]);
+            go("pool");
+            say(note);
+        } catch { say("未能保存，原配方已保留"); }
+    }
+    function edit(list, index, note) {
+        commit(pools.map((p,j)=>j===cat ? {...p,rows:list} : p), cat, index, note);
+    }
+    function addItem() {
+        const bag = player.getComponent("minecraft:inventory")?.container;
+        const held = bag?.getItem(player.selectedSlotIndex);
+        if (!held) return say("请先手持一种物品，再打开配货台");
+        const index = rows.findIndex(r=>r[0]===held.typeId);
+        if (index >= 0) { setIndex(index); return say("已定位到同类物品，可直接调整份量"); }
+        if (rows.length >= 20 || held.typeId.length > 96) return say("每类最多 20 种，物品标识最长 96 字符");
+        edit([...rows,[held.typeId,1,held.amount]], rows.length,"已按手持数量录入，权重为 1");
+    }
+    function addPool() {
+        const name = draft.current.trim();
+        if (!name || name.length>10 || /[§\r\n]/.test(name)) return say("请填写 1 到 10 字的名称");
+        if (pools.some(p=>p.name===name)) return say("类别已存在");
+        if (pools.length>=8) return say("最多保存 8 个类别");
+        commit([...pools,{name,rows:[]}],pools.length,0,"类别已建立，请录入手持物品");
+    }
+    function adjust(k, d) {
+        try {
+            const copy = [...entry], max = k===1 ? 100 : new ItemStack(entry[0]).maxAmount;
+            copy[k] = Math.max(1,Math.min(max,copy[k]+d));
+            edit(rows.map((r,j)=>j===i ? copy : r),i,"配方已自动保存");
+        } catch { say("物品类型不可用，可将其移出类别"); }
+    }
+    function openBox() {
+        let written = 0;
+        try {
+            if (player.getGameMode() !== GameMode.Creative) throw Error("只有创造模式可以填箱，试抽不受限制");
+            const box = target();
+            if (!pending.current) {
+                go("confirm");
+                pending.current = box.id;
+                say("目标坐标  "+box.position+"    写入后不会自动撤销");
+                return;
+            }
+            if (pending.current!==box.id) throw Error("目标已改变，已取消");
+            pending.current = null;
+            const stacks = draw(rows,n);
+            const slots = Array.from({length:box.bag.size},(_,j)=>j);
+            for (const stack of stacks) {
+                const slot = slots.splice(Math.floor(Math.random()*slots.length),1)[0];
+                if (box.bag.getItem(slot)) throw Error("目标槽位已有物品");
+                box.bag.setItem(slot,stack);
+                written++;
+            }
+            go("pool");
+            say("已填入 "+written+" 组，坐标  "+box.position);
+        } catch (err) {
+            go("fill");
+            say((written ? "已放入 "+written+" 组，已停止" : "操作取消")+" · "+err.message);
+        }
+    }
+    const change = d => {
+        setCat((cat+d+pools.length)%pools.length);
+        setIndex(0);
+        sample([]);
+        say("");
+    };
+    const back = <Button color="secondary" onClick={()=>go("pool")}>返回配方</Button>;
+    const adjuster = (title, k) => <div className="row">
+        <span className="grow">{title+"  "+entry[k]}</span>
+        {[-5,-1,1,5].map(d=><Button key={d} color="secondary" onClick={()=>adjust(k,d)}>{d>0?"+"+d:String(d)}</Button>)}
+    </div>;
+    return <div className="stage"><div className="dock">
+        <div className="row head"><span className="grow">宝箱配货台 · {pool.name}</span>
+            <Button color="secondary" onClick={()=>page.close()}>关闭</Button></div>
+        <div className="row" style={{padding:"0 6px"}}>
+            {tab==="pool" ? <>
+                <Button color="secondary" onClick={()=>change(-1)}>上一类</Button>
+                <span>{(cat+1)+" / "+pools.length}</span>
+                <Button color="secondary" onClick={()=>change(1)}>下一类</Button>
+                <Button color="secondary" onClick={()=>{draft.current="";go("new");}}>新增类别</Button>
+                <span className="grow"/>
+                <Button onClick={()=>go("fill")} disabled={!entry}>抽取与填箱</Button>
+            </> : <>{back}<span className="note">配方按玩家保存 · 每组独立随机，允许重复</span></>}
+        </div>
+        <div className="bin">
+            {tab==="pool" && <>
+                <div className="row">
+                    <Button color="secondary" disabled={!entry} onClick={()=>setIndex((i+rows.length-1)%rows.length)}>上一种</Button>
+                    <span>{(entry?i+1:0)+" / "+rows.length}</span>
+                    <Button color="secondary" disabled={!entry} onClick={()=>setIndex((i+1)%rows.length)}>下一种</Button>
+                    <span className="grow"/>
+                    <Button onClick={addItem}>录入手持</Button>
+                    {entry ? <Button color="secondary" onClick={()=>go("remove")}>移出</Button> :
+                        <Button color="secondary" disabled={pools.length<2} onClick={()=>go("drop")}>删除空类</Button>}
+                </div>
+                {entry ? <>
+                    <div className="row"><Item identifier={entry[0]} width={21} height={21}/>
+                        <span className="grow">{entry[0].slice(0,32)}</span>
+                        <span>{"概率 "+(100*entry[1]/total).toFixed(1)+"%"}</span></div>
+                    {adjuster("抽中权重",1)}
+                    {adjuster("每组份量",2)}
+                    <span className="note">抽中概率等于本物品权重除以本类总权重 · 总权重 {total}</span>
+                </> : <div className="row">空类别。手持物品后运行脚本，切换到此类并录入。</div>}
+            </>}
+            {tab==="new" && <>
+                <Textfield label="类别名称" defaultValue="" maxLength={10} onInput={e=>{draft.current=e.target.value;}}/>
+                <div className="row"><Button onClick={addPool}>创建类别</Button></div>
+            </>}
+            {tab==="remove" && entry && <>
+                <div className="row">从本类别移出 {entry[0].slice(0,32)} 吗？</div>
+                <Button onClick={()=>edit(rows.filter((_,j)=>i!==j),Math.max(0,i-1),"已移出配方，背包未变动")}>确认移出</Button>
+            </>}
+            {tab==="drop" && !entry && pools.length>1 && <>
+                <div className="row">确定删除当前空类别吗？</div>
+                <Button onClick={()=>commit(pools.filter((_,j)=>j!==cat),0,0,"已删除空类别")}>确认删除</Button>
+            </>}
+            {tab==="fill" && <>
+                <div className="row">
+                    <Button color="secondary" onClick={()=>{count(Math.max(1,n-1));sample([]);}}>−</Button>
+                    <span>{n} 组</span>
+                    <Button color="secondary" onClick={()=>{count(Math.min(9,n+1));sample([]);}}>+</Button>
+                    <span className="grow"/>
+                    <Button color="secondary" onClick={()=>{try {sample(draw(rows,n));say("仅演示概率，填箱时会重新抽取");} catch {say("配方内有无效物品");}}}>试抽</Button>
+                    <Button onClick={openBox}>检查目标</Button>
+                </div>
+                <div className="row" style={{height:54}}>
+                    {result.map((s,j)=><div key={j} style={{width:37,textAlign:"center"}}>
+                        <Item identifier={s.typeId} width={22} height={22}/><div>{"×"+s.amount}</div>
+                    </div>)}
+                </div>
+                <div className="row">创造模式下对准空箱、陷阱箱或木桶，再打开配货台。</div>
+                <span className="note">只填充已有的空容器，不创建或替换方块。</span>
+            </>}
+            {tab==="confirm" && <>
+                <div className="row">从「{pool.name}」抽取 {n} 组物品放入目标空箱？</div>
+                <div className="row"><Button onClick={openBox}>确认填箱</Button>
+                    <Button color="secondary" onClick={()=>go("fill")}>取消</Button></div>
+            </>}
+        </div>
+        <div className="tip">{tip}</div>
+    </div></div>;
+}
+const page = React.show(<Dock/>,css);
+}

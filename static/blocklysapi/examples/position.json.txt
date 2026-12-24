@@ -1,0 +1,10 @@
+{
+  "title": "脚下坐标",
+  "source": "{\nconst {x, y, z} = player.location;\nconst pos = [x, y, z].map(Math.floor).join(\" \");\nplayer.onScreenDisplay.setActionBar(player.dimension.id + \"  \" + pos);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

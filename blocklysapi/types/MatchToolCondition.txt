@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## MatchToolCondition
+[type] MatchToolCondition  匹配工具条件
+[get] MatchToolCondition.count: NumberRange  匹配工具条件：读取数量
+[get] MatchToolCondition.durability: NumberRange  匹配工具条件：读取耐久度
+[get] MatchToolCondition.enchantments: EnchantInfo[]  匹配工具条件：读取附魔
+[get] MatchToolCondition.itemName: string  匹配工具条件：读取物品名称
+[get] MatchToolCondition.itemTagsAll: string[]  匹配工具条件：读取物品标签全部
+[get] MatchToolCondition.itemTagsAny: string[]  匹配工具条件：读取物品标签任意值
+[get] MatchToolCondition.itemTagsNone: string[]  匹配工具条件：读取物品标签无
+
+## LootItemCondition
+[type] LootItemCondition  战利品物品条件

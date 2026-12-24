@@ -1,0 +1,10 @@
+{
+  "title": "个人打卡簿",
+  "source": "{\nconst key = \"demo:checkin\";\nconst day = world.getDay();\nconst saved = player.getDynamicProperty(key);\nconst record = typeof saved === \"string\" ? JSON.parse(saved) : {day: -1, count: 0};\nif (record.day !== day) {\n    record.day = day;\n    record.count++;\n    player.setDynamicProperty(key, JSON.stringify(record));\n}\nplayer.sendMessage(\"已打卡 \" + record.count + \" 天\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

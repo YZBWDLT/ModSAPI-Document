@@ -1,0 +1,5 @@
+{
+const bag = player.getComponent("minecraft:inventory")?.container;
+const held = bag?.getItem(player.selectedSlotIndex);
+player.sendMessage(held ? held.typeId + " × " + held.amount : "当前没有手持物品");
+}

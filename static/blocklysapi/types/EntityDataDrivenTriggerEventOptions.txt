@@ -1,0 +1,11 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityDataDrivenTriggerEventOptions
+[get] EntityDataDrivenTriggerEventOptions.entities: Entity[]  实体数据驱动触发事件选项：读取实体
+[set] EntityDataDrivenTriggerEventOptions.entities = Entity[]  实体数据驱动触发事件选项：设置实体
+[get] EntityDataDrivenTriggerEventOptions.entityTypes: string[]  实体数据驱动触发事件选项：读取实体类型
+[set] EntityDataDrivenTriggerEventOptions.entityTypes = string[]  实体数据驱动触发事件选项：设置实体类型
+[get] EntityDataDrivenTriggerEventOptions.eventTypes: string[]  实体数据驱动触发事件选项：读取事件类型
+[set] EntityDataDrivenTriggerEventOptions.eventTypes = string[]  实体数据驱动触发事件选项：设置事件类型

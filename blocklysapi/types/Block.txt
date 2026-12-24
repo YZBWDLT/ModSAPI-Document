@@ -1,0 +1,44 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## Block
+[type] Block  方块
+[call] Block.above(steps?: number): Block | undefined  方块：上方
+[call] Block.below(steps?: number): Block | undefined  方块：下方
+[call] Block.bottomCenter(): Vector3  方块：底部中心
+[call] Block.canBeDestroyedByLiquidSpread(liquidType: LiquidType): boolean  方块：是否会被液体冲毁
+[call] Block.canContainLiquid(liquidType: LiquidType): boolean  方块：是否可以含液体
+[call] Block.center(): Vector3  方块：中心
+[get] Block.dimension: Dimension  方块：读取维度
+[call] Block.east(steps?: number): Block | undefined  方块：东
+[call] Block.getComponent(componentId: T): BlockComponentReturnType<T> | undefined  方块：获取组件
+[call] Block.getItemStack(amount?: number, withData?: boolean): ItemStack | undefined  方块：获取物品堆
+[call] Block.getLightLevel(): number  方块：获取光照等级
+[call] Block.getRedstonePower(): number | undefined  方块：获取红石能量
+[call] Block.getSkyLightLevel(): number  方块：获取天空光照等级
+[call] Block.getTags(): string[]  方块：获取全部标签
+[call] Block.hasTag(tag: string): boolean  方块：是否具有标签
+[get] Block.isAir: boolean  方块：读取是否空气
+[get] Block.isLiquid: boolean  方块：读取是否液体
+[call] Block.isLiquidBlocking(liquidType: LiquidType): boolean  方块：是否阻挡液体
+[get] Block.isValid: boolean  方块：读取是否有效
+[get] Block.isWaterlogged: boolean  方块：读取是否含水
+[call] Block.liquidCanFlowFromDirection(liquidType: LiquidType, flowDirection: Direction): boolean  方块：液体能否从指定方向流入
+[call] Block.liquidSpreadCausesSpawn(liquidType: LiquidType): boolean  方块：是否被液体冲毁并掉落物品
+[get] Block.localizationKey: string  方块：读取本地化键
+[get] Block.location: Vector3  方块：读取位置
+[call] Block.matches(blockName: string, states?: Record<string, boolean | number | string>): boolean  方块：匹配
+[call] Block.north(steps?: number): Block | undefined  方块：北
+[call] Block.offset(offset: Vector3): Block | undefined  方块：偏移
+[get] Block.permutation: BlockPermutation  方块：读取状态组合
+[call] Block.setPermutation(permutation: BlockPermutation): void  方块：设置状态组合
+[call] Block.setType(blockType: BlockType | string): void  方块：设置类型
+[call] Block.setWaterlogged(isWaterlogged: boolean): void  方块：设置含水
+[call] Block.south(steps?: number): Block | undefined  方块：南
+[get] Block.type: BlockType  方块：读取类型
+[get] Block.typeId: string  方块：读取类型标识符
+[call] Block.west(steps?: number): Block | undefined  方块：西
+[get] Block.x: number  方块：读取横坐标
+[get] Block.y: number  方块：读取高度
+[get] Block.z: number  方块：读取纵坐标

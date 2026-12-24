@@ -1,0 +1,10 @@
+{
+  "title": "内置下拉选择与开关",
+  "source": "{\nconst choice = Observable.create(\"stone\");\nconst enabled = Observable.create(true);\nconst form = Form.create(\"控件示例\", {}, \"oreui\");\nform.dropdown(\"选择物品\", [{label: \"石头\", value: \"stone\"}, {label: \"泥土\", value: \"dirt\"}], choice);\nform.toggle(\"启用\", enabled);\nform.button(\"查看选择\", () => console.log(choice.getValue(), enabled.getValue()));\nform.show(player);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

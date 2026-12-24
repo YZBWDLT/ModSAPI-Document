@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## JigsawStructurePlaceOptions
+[object] JigsawStructurePlaceOptions = { ignoreStartHeight?: boolean, includeEntities?: boolean, keepJigsaws?: boolean, liquidSettings?: LiquidSettings }  构造拼图结构放置选项
+[get] JigsawStructurePlaceOptions.ignoreStartHeight: boolean  拼图结构放置选项：读取忽略开始高度
+[set] JigsawStructurePlaceOptions.ignoreStartHeight = boolean  拼图结构放置选项：设置忽略开始高度
+[get] JigsawStructurePlaceOptions.includeEntities: boolean  拼图结构放置选项：读取包含实体
+[set] JigsawStructurePlaceOptions.includeEntities = boolean  拼图结构放置选项：设置包含实体
+[get] JigsawStructurePlaceOptions.keepJigsaws: boolean  拼图结构放置选项：读取保留拼图
+[set] JigsawStructurePlaceOptions.keepJigsaws = boolean  拼图结构放置选项：设置保留拼图
+[get] JigsawStructurePlaceOptions.liquidSettings: LiquidSettings  拼图结构放置选项：读取液体设置
+[set] JigsawStructurePlaceOptions.liquidSettings = LiquidSettings  拼图结构放置选项：设置液体设置

@@ -1,0 +1,23 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemEnchantableComponent
+[call] ItemEnchantableComponent.addEnchantment(enchantment: Enchantment): void  物品可附魔组件：添加附魔
+[call] ItemEnchantableComponent.addEnchantments(enchantments: Enchantment[]): void  物品可附魔组件：批量添加附魔
+[call] ItemEnchantableComponent.canAddEnchantment(enchantment: Enchantment): boolean  物品可附魔组件：可否添加附魔
+[static get] ItemEnchantableComponent.componentId: any  物品可附魔组件：读取组件标识符
+[call] ItemEnchantableComponent.getEnchantment(enchantmentType: EnchantmentType | string): Enchantment | undefined  物品可附魔组件：获取附魔
+[call] ItemEnchantableComponent.getEnchantments(): Enchantment[]  物品可附魔组件：获取全部附魔
+[call] ItemEnchantableComponent.hasEnchantment(enchantmentType: EnchantmentType | string): boolean  物品可附魔组件：是否具有附魔
+[call] ItemEnchantableComponent.removeAllEnchantments(): void  物品可附魔组件：移除全部附魔
+[call] ItemEnchantableComponent.removeEnchantment(enchantmentType: EnchantmentType | string): void  物品可附魔组件：移除附魔
+[get] ItemEnchantableComponent.slots: EnchantmentSlot[]  物品可附魔组件：读取槽位
+
+## ItemComponent
+[type] ItemComponent  物品组件
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

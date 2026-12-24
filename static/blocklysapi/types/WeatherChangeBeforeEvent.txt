@@ -1,0 +1,13 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## WeatherChangeBeforeEvent
+[type] WeatherChangeBeforeEvent  天气变化之前事件
+[get] WeatherChangeBeforeEvent.cancel: boolean  天气变化之前事件：读取取消
+[set] WeatherChangeBeforeEvent.cancel = boolean  天气变化之前事件：设置取消
+[get] WeatherChangeBeforeEvent.duration: number  天气变化之前事件：读取持续时间
+[set] WeatherChangeBeforeEvent.duration = number  天气变化之前事件：设置持续时间
+[get] WeatherChangeBeforeEvent.newWeather: WeatherType  天气变化之前事件：读取新建天气
+[set] WeatherChangeBeforeEvent.newWeather = WeatherType  天气变化之前事件：设置新建天气
+[get] WeatherChangeBeforeEvent.previousWeather: WeatherType  天气变化之前事件：读取上一个天气

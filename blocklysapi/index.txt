@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 文档入口（全部为 UTF-8）
+https://modsapi.nekoawa.com/docs/blocklysapi/intro/
+BlocklySAPI 游戏内编程 https://modsapi.nekoawa.com/blocklysapi/intro.txt
+运行、事件和存档 https://modsapi.nekoawa.com/blocklysapi/scripting.txt
+FormUI React 与 OreUI https://modsapi.nekoawa.com/blocklysapi/interface.txt
+@minecraft/server (2492) https://modsapi.nekoawa.com/blocklysapi/server.txt
+@minecraft/server-ui (67) https://modsapi.nekoawa.com/blocklysapi/server-ui.txt
+@minecraft/math (159) https://modsapi.nekoawa.com/blocklysapi/math.txt
+FormUI (246) https://modsapi.nekoawa.com/blocklysapi/formui.txt
+react (60) https://modsapi.nekoawa.com/blocklysapi/react.txt
+@oreui-web/react (527) https://modsapi.nekoawa.com/blocklysapi/oreui.txt
+BlocklySAPI (30) https://modsapi.nekoawa.com/blocklysapi/runtime.txt
+JavaScript (12) https://modsapi.nekoawa.com/blocklysapi/javascript.txt
+服务器按类型查询（含继承成员） https://modsapi.nekoawa.com/blocklysapi/types.txt
+示例与可导入 JSON https://modsapi.nekoawa.com/blocklysapi/examples.txt
+API 声明许可 https://modsapi.nekoawa.com/blocklysapi/SAPI-LICENSE.txt

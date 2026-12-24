@@ -1,0 +1,10 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityInitializationCause
+[enum] EntityInitializationCause.Born: EntityInitializationCause  实体初始化原因：出生
+[enum] EntityInitializationCause.Event: EntityInitializationCause  实体初始化原因：事件
+[enum] EntityInitializationCause.Loaded: EntityInitializationCause  实体初始化原因：已载入
+[enum] EntityInitializationCause.Spawned: EntityInitializationCause  实体初始化原因：已生成
+[enum] EntityInitializationCause.Transformed: EntityInitializationCause  实体初始化原因：已变形

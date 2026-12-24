@@ -1,0 +1,10 @@
+{
+  "title": "显示按钮表单",
+  "source": "{\nconsole.log(\"请关闭编辑器，三秒后打开表单\");\nawait mc.wait(60);\nconst form = new ActionFormData().title(\"选择操作\").body(\"请选择一个按钮\");\nform.button(\"打招呼\").button(\"查看坐标\");\nconst result = await form.show(player);\nif (!result.canceled) {\n    player.sendMessage(result.selection === 0 ? \"你好！\" : JSON.stringify(player.location));\n}\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

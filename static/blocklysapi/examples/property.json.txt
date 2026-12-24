@@ -1,0 +1,10 @@
+{
+  "title": "保存世界自定义数据",
+  "source": "{\nconst key = \"my_script:count\";\nconst oldValue = world.getDynamicProperty(key);\nconst nextValue = typeof oldValue === \"number\" ? oldValue + 1 : 1;\nworld.setDynamicProperty(key, nextValue);\nconsole.log(\"累计次数\", nextValue);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

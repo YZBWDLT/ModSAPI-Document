@@ -1,0 +1,36 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## Dimension
+[type] Dimension  维度
+[call] Dimension.containsBlock(volume: BlockVolumeBase, filter: BlockFilter, allowUnloadedChunks?: boolean): boolean  维度：包含方块
+[call] Dimension.createExplosion(location: Vector3, radius: number, explosionOptions?: ExplosionOptions): boolean  维度：创建爆炸
+[call] Dimension.fillBlocks(volume: BlockVolumeBase, block: BlockPermutation | BlockType | string, options?: BlockFillOptions): ListBlockVolume  维度：填充方块
+[call] Dimension.getBiome(location: Vector3): BiomeType  维度：获取生物群系
+[call] Dimension.getBlock(location: Vector3): Block | undefined  维度：获取方块
+[call] Dimension.getBlockAbove(location: Vector3, options?: BlockRaycastOptions): Block | undefined  维度：获取上方方块
+[call] Dimension.getBlockBelow(location: Vector3, options?: BlockRaycastOptions): Block | undefined  维度：获取下方方块
+[call] Dimension.getBlockFromRay(location: Vector3, direction: Vector3, options?: BlockRaycastOptions): BlockRaycastHit | undefined  维度：检测射线指向的方块
+[call] Dimension.getBlocks(volume: BlockVolumeBase, filter: BlockFilter, allowUnloadedChunks?: boolean): ListBlockVolume  维度：获取区域内的方块
+[call] Dimension.getEntities(options?: EntityQueryOptions): Entity[]  维度：查找实体
+[call] Dimension.getEntitiesAtBlockLocation(location: Vector3): Entity[]  维度：获取指定方块位置的实体
+[call] Dimension.getEntitiesFromRay(location: Vector3, direction: Vector3, options?: EntityRaycastOptions): EntityRaycastHit[]  维度：检测射线上的实体
+[call] Dimension.getLightLevel(location: Vector3): number  维度：获取光照等级
+[call] Dimension.getPlayers(options?: EntityQueryOptions): Player[]  维度：查找玩家
+[call] Dimension.getSkyLightLevel(location: Vector3): number  维度：获取天空光照等级
+[call] Dimension.getTopmostBlock(locationXZ: VectorXZ, minHeight?: number): Block | undefined  维度：获取最顶部方块
+[get] Dimension.heightRange: NumberRange  维度：读取高度范围
+[get] Dimension.id: string  维度：读取标识符
+[call] Dimension.isChunkLoaded(location: Vector3): boolean  维度：区块是否已加载
+[get] Dimension.localizationKey: string  维度：读取本地化键
+[call] Dimension.placeFeature(featureName: string, location: Vector3, shouldThrow?: boolean): boolean  维度：放置特征
+[call] Dimension.placeFeatureRule(featureRuleName: string, location: Vector3): boolean  维度：放置特征规则
+[call] Dimension.playSound(soundId: string, location: Vector3, soundOptions?: WorldSoundOptions): void  维度：播放声音
+[call] Dimension.runCommand(commandString: string): CommandResult  维度：执行命令
+[call] Dimension.setBlockPermutation(location: Vector3, permutation: BlockPermutation): void  维度：设置方块状态组合
+[call] Dimension.setBlockType(location: Vector3, blockType: BlockType | string): void  维度：设置方块类型
+[call] Dimension.setWeather(weatherType: WeatherType, duration?: number): void  维度：设置天气
+[call] Dimension.spawnEntity(identifier: EntityType | string, location: Vector3, options?: SpawnEntityOptions): Entity  维度：生成实体
+[call] Dimension.spawnItem(itemStack: ItemStack, location: Vector3): Entity  维度：生成物品
+[call] Dimension.spawnParticle(effectName: string, location: Vector3, molangVariables?: MolangVariableMap): void  维度：生成粒子

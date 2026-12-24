@@ -1,0 +1,10 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## FeedItemEffect
+[type] FeedItemEffect  喂食物品效果
+[get] FeedItemEffect.amplifier: number  喂食物品效果：读取等级
+[get] FeedItemEffect.chance: number  喂食物品效果：读取概率
+[get] FeedItemEffect.duration: number  喂食物品效果：读取持续时间
+[get] FeedItemEffect.name: string  喂食物品效果：读取名称

@@ -1,0 +1,16 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## WorldBeforeEvents
+[type] WorldBeforeEvents  世界之前事件
+[event] world.beforeEvents.effectAdd.subscribe((event: EffectAddBeforeEvent) => void)  当效果添加之前
+[event] world.beforeEvents.entityRemove.subscribe((event: EntityRemoveBeforeEvent) => void)  当实体移除之前
+[event] world.beforeEvents.explosion.subscribe((event: ExplosionBeforeEvent) => void)  当爆炸之前
+[event] world.beforeEvents.itemUse.subscribe((event: ItemUseBeforeEvent) => void)  当使用物品之前
+[event] world.beforeEvents.playerBreakBlock.subscribe((event: PlayerBreakBlockBeforeEvent) => void)  当玩家破坏方块之前
+[event] world.beforeEvents.playerGameModeChange.subscribe((event: PlayerGameModeChangeBeforeEvent) => void)  当玩家游戏模式变化之前
+[event] world.beforeEvents.playerInteractWithBlock.subscribe((event: PlayerInteractWithBlockBeforeEvent) => void)  当玩家交互带有方块之前
+[event] world.beforeEvents.playerInteractWithEntity.subscribe((event: PlayerInteractWithEntityBeforeEvent) => void)  当玩家交互带有实体之前
+[event] world.beforeEvents.playerLeave.subscribe((event: PlayerLeaveBeforeEvent) => void)  当玩家离开之前
+[event] world.beforeEvents.weatherChange.subscribe((event: WeatherChangeBeforeEvent) => void)  当天气变化之前

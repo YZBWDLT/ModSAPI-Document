@@ -1,0 +1,112 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## Player
+[type] Player  玩家
+[call] Player.addExperience(amount: number): number  玩家：添加经验
+[call] Player.addLevels(amount: number): number  玩家：添加等级
+[get] Player.camera: Camera  玩家：读取摄像机
+[call] Player.clearPropertyOverridesForEntity(targetEntity: Entity | string): void  玩家：清除实体的全部属性覆盖
+[get] Player.clientSystemInfo: ClientSystemInfo  玩家：读取客户端调度器信息
+[get] Player.commandPermissionLevel: CommandPermissionLevel  玩家：读取命令权限等级
+[set] Player.commandPermissionLevel = CommandPermissionLevel  玩家：设置命令权限等级
+[call] Player.getControlScheme(): ControlScheme  玩家：获取控制方案
+[call] Player.getGameMode(): GameMode  玩家：获取游戏模式
+[call] Player.getItemCooldown(cooldownCategory: string): number  玩家：获取物品冷却
+[call] Player.getSpawnPoint(): DimensionLocation | undefined  玩家：获取重生点
+[call] Player.getTotalXp(): number  玩家：获取总经验
+[get] Player.graphicsMode: GraphicsMode  玩家：读取图形模式
+[get] Player.inputInfo: InputInfo  玩家：读取输入信息
+[get] Player.inputPermissions: PlayerInputPermissions  玩家：读取输入权限
+[get] Player.isEmoting: boolean  玩家：读取是否表情动作中
+[get] Player.isFlying: boolean  玩家：读取是否飞行
+[get] Player.isGliding: boolean  玩家：读取是否滑翔
+[get] Player.isJumping: boolean  玩家：读取是否跳跃
+[get] Player.level: number  玩家：读取等级
+[get] Player.name: string  玩家：读取名称
+[get] Player.onScreenDisplay: ScreenDisplay  玩家：读取屏幕显示
+[get] Player.playerPermissionLevel: PlayerPermissionLevel  玩家：读取玩家权限等级
+[call] Player.playMusic(trackId: string, musicOptions?: MusicOptions): void  玩家：播放音乐
+[call] Player.playSound(soundId: string, soundOptions?: PlayerSoundOptions): void  玩家：播放声音
+[call] Player.queueMusic(trackId: string, musicOptions?: MusicOptions): void  玩家：将音乐加入播放队列
+[call] Player.removePropertyOverrideForEntity(targetEntity: Entity, identifier: string): void  玩家：移除实体的属性覆盖
+[call] Player.resetLevel(): void  玩家：重置等级
+[get] Player.selectedSlotIndex: number  玩家：读取选中槽位下标
+[set] Player.selectedSlotIndex = number  玩家：设置选中槽位下标
+[call] Player.sendMessage(message: (RawMessage | string)[] | RawMessage | string): void  玩家：发送聊天消息
+[call] Player.setControlScheme(controlScheme?: ControlScheme): void  玩家：设置控制方案
+[call] Player.setGameMode(gameMode?: GameMode): void  玩家：设置游戏模式
+[call] Player.setPropertyOverrideForEntity(targetEntity: Entity, identifier: string, value: boolean | number | string): void  玩家：覆盖实体属性
+[call] Player.setSpawnPoint(spawnPoint?: DimensionLocation): void  玩家：设置重生点
+[call] Player.spawnParticle(effectName: string, location: Vector3, molangVariables?: MolangVariableMap): void  玩家：生成粒子
+[call] Player.startItemCooldown(cooldownCategory: string, tickDuration: number): void  玩家：开始物品冷却
+[call] Player.stopMusic(): void  玩家：停止音乐
+[get] Player.totalXpNeededForNextLevel: number  玩家：读取总计经验所需用于下一项等级
+[get] Player.xpEarnedAtCurrentLevel: number  玩家：读取经验获得位于当前等级
+
+## Entity
+[type] Entity  实体
+[call] Entity.addEffect(effectType: EffectType | string, duration: number, options?: EntityEffectOptions): Effect | undefined  实体：添加效果
+[call] Entity.addTag(tag: string): boolean  实体：添加标签
+[call] Entity.applyDamage(amount: number, options?: EntityApplyDamageByProjectileOptions | EntityApplyDamageOptions): boolean  实体：应用伤害
+[call] Entity.applyImpulse(vector: Vector3): void  实体：应用冲量
+[call] Entity.applyKnockback(horizontalForce: VectorXZ, verticalStrength: number): void  实体：应用击退
+[call] Entity.clearDynamicProperties(): void  实体：清除动态属性
+[call] Entity.clearVelocity(): void  实体：清除速度
+[get] Entity.dimension: Dimension  实体：读取维度
+[call] Entity.extinguishFire(useEffects?: boolean): boolean  实体：熄灭火焰
+[call] Entity.getAABB(): AABB  实体：获取轴对齐包围盒
+[call] Entity.getAllBlocksStandingOn(options?: GetBlocksStandingOnOptions): Block[]  实体：获取脚下所有方块
+[call] Entity.getBlockFromViewDirection(options?: BlockRaycastOptions): BlockRaycastHit | undefined  实体：检测视线指向的方块
+[call] Entity.getBlockStandingOn(options?: GetBlocksStandingOnOptions): Block | undefined  实体：获取脚下方块
+[call] Entity.getComponent(componentId: T): EntityComponentReturnType<T> | undefined  实体：获取组件
+[call] Entity.getComponents(): EntityComponent[]  实体：获取全部组件
+[call] Entity.getDynamicProperty(identifier: string): boolean | number | string | Vector3 | undefined  实体：获取动态属性
+[call] Entity.getDynamicPropertyIds(): string[]  实体：获取动态属性标识符列表
+[call] Entity.getDynamicPropertyTotalByteCount(): number  实体：获取动态属性总字节数
+[call] Entity.getEffect(effectType: EffectType | string): Effect | undefined  实体：获取效果
+[call] Entity.getEffects(): Effect[]  实体：获取全部效果
+[call] Entity.getEntitiesFromViewDirection(options?: EntityRaycastOptions): EntityRaycastHit[]  实体：检测视线上的实体
+[call] Entity.getHeadLocation(): Vector3  实体：获取头部位置
+[call] Entity.getProperty(identifier: string): boolean | number | string | undefined  实体：获取属性
+[call] Entity.getRotation(): Vector2  实体：获取朝向角度
+[call] Entity.getTags(): string[]  实体：获取全部标签
+[call] Entity.getVelocity(): Vector3  实体：获取速度
+[call] Entity.getViewDirection(): Vector3  实体：获取视线方向
+[call] Entity.hasComponent(componentId: string): boolean  实体：是否具有组件
+[call] Entity.hasTag(tag: string): boolean  实体：是否具有标签
+[get] Entity.id: string  实体：读取标识符
+[get] Entity.isClimbing: boolean  实体：读取是否攀爬
+[get] Entity.isFalling: boolean  实体：读取是否下落
+[get] Entity.isInWater: boolean  实体：读取是否在水中
+[get] Entity.isOnGround: boolean  实体：读取是否着地
+[get] Entity.isSleeping: boolean  实体：读取是否睡眠
+[get] Entity.isSneaking: boolean  实体：读取是否潜行
+[set] Entity.isSneaking = boolean  实体：设置是否潜行
+[get] Entity.isSprinting: boolean  实体：读取是否疾跑
+[get] Entity.isSwimming: boolean  实体：读取是否游泳
+[get] Entity.isValid: boolean  实体：读取是否有效
+[call] Entity.kill(): boolean  实体：杀死
+[get] Entity.localizationKey: string  实体：读取本地化键
+[get] Entity.location: Vector3  实体：读取位置
+[call] Entity.lookAt(targetLocation: Vector3): void  实体：看向指定位置
+[call] Entity.matches(options: EntityQueryOptions): boolean  实体：匹配
+[get] Entity.nameTag: string  实体：读取显示名称
+[set] Entity.nameTag = string  实体：设置显示名称
+[call] Entity.playAnimation(animationName: string, options?: PlayAnimationOptions): void  实体：播放动画
+[call] Entity.remove(): void  实体：移除
+[call] Entity.removeEffect(effectType: EffectType | string): boolean  实体：移除效果
+[call] Entity.removeTag(tag: string): boolean  实体：移除标签
+[call] Entity.resetProperty(identifier: string): boolean | number | string  实体：重置属性
+[call] Entity.runCommand(commandString: string): CommandResult  实体：执行命令
+[get] Entity.scoreboardIdentity: ScoreboardIdentity  实体：读取记分板身份
+[call] Entity.setDynamicProperties(values: Record<string, boolean | number | string | Vector3 | undefined>): void  实体：批量设置动态属性
+[call] Entity.setDynamicProperty(identifier: string, value?: boolean | number | string | Vector3): void  实体：设置动态属性
+[call] Entity.setOnFire(seconds: number, useEffects?: boolean): boolean  实体：点燃
+[call] Entity.setProperty(identifier: string, value: boolean | number | string): void  实体：设置属性
+[call] Entity.setRotation(rotation: Vector2): void  实体：设置朝向角度
+[call] Entity.teleport(location: Vector3, teleportOptions?: TeleportOptions): void  实体：传送
+[call] Entity.triggerEvent(eventName: string): void  实体：触发事件
+[call] Entity.tryTeleport(location: Vector3, teleportOptions?: TeleportOptions): boolean  实体：尝试传送
+[get] Entity.typeId: string  实体：读取类型标识符

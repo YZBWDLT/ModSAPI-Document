@@ -1,0 +1,10 @@
+{
+  "title": "个人挖掘计数",
+  "source": "{\nconst signal = world.afterEvents.playerBreakBlock;\nlet mined = 0;\nconst count = signal.subscribe(event => {\n    if (event.player.id !== player.id) return;\n    player.onScreenDisplay.setActionBar(\"开采进度 \" + (++mined) + \" / 10\");\n    if (mined >= 10) signal.unsubscribe(count);\n});\nplayer.sendMessage(\"开始挖掘十个方块吧！\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

@@ -1,0 +1,28 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityRideableComponent
+[call] EntityRideableComponent.addRider(rider: Entity): boolean  实体可骑乘组件：添加骑乘者
+[static get] EntityRideableComponent.componentId: any  实体可骑乘组件：读取组件标识符
+[get] EntityRideableComponent.controllingSeat: number  实体可骑乘组件：读取控制座位
+[get] EntityRideableComponent.crouchingSkipInteract: boolean  实体可骑乘组件：读取潜行跳过交互
+[call] EntityRideableComponent.ejectRider(rider: Entity): void  实体可骑乘组件：让指定骑乘者下坐骑
+[call] EntityRideableComponent.ejectRiders(): void  实体可骑乘组件：让所有骑乘者下坐骑
+[call] EntityRideableComponent.getFamilyTypes(): string[]  实体可骑乘组件：获取族类型
+[call] EntityRideableComponent.getRiders(): Entity[]  实体可骑乘组件：获取骑乘者
+[call] EntityRideableComponent.getSeats(): Seat[]  实体可骑乘组件：获取座位
+[get] EntityRideableComponent.interactText: string  实体可骑乘组件：读取交互文本
+[get] EntityRideableComponent.passengerMaxWidth: number  实体可骑乘组件：读取乘客最大宽度
+[get] EntityRideableComponent.pullInEntities: boolean  实体可骑乘组件：读取拉动进入实体
+[get] EntityRideableComponent.riderCanInteract: boolean  实体可骑乘组件：读取骑乘者可否交互
+[get] EntityRideableComponent.seatCount: number  实体可骑乘组件：读取座位数量
+
+## EntityComponent
+[type] EntityComponent  实体组件
+[get] EntityComponent.entity: Entity  实体组件：读取实体
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

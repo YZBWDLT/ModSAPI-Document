@@ -1,0 +1,10 @@
+{
+  "title": "查找附近实体",
+  "source": "{\nconst nearby = player.dimension.getEntities({location: player.location, maxDistance: 10});\nconsole.log(\"附近实体数量\", nearby.length);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

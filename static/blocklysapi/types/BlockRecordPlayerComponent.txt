@@ -1,0 +1,21 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockRecordPlayerComponent
+[static get] BlockRecordPlayerComponent.componentId: any  方块记录玩家组件：读取组件标识符
+[call] BlockRecordPlayerComponent.ejectRecord(): void  方块记录玩家组件：弹出唱片
+[call] BlockRecordPlayerComponent.getRecord(): ItemStack | undefined  方块记录玩家组件：获取唱片
+[call] BlockRecordPlayerComponent.isPlaying(): boolean  方块记录玩家组件：是否播放中
+[call] BlockRecordPlayerComponent.pauseRecord(): void  方块记录玩家组件：暂停唱片
+[call] BlockRecordPlayerComponent.playRecord(): void  方块记录玩家组件：播放唱片
+[call] BlockRecordPlayerComponent.setRecord(recordItemType?: ItemType | string, startPlaying?: boolean): void  方块记录玩家组件：设置唱片
+
+## BlockComponent
+[type] BlockComponent  方块组件
+[get] BlockComponent.block: Block  方块组件：读取方块
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## Scoreboard
+[type] Scoreboard  记分板
+[call] Scoreboard.addObjective(objectiveId: string, displayName?: string): ScoreboardObjective  记分板：添加目标
+[call] Scoreboard.clearObjectiveAtDisplaySlot(displaySlotId: DisplaySlotId): ScoreboardObjective | undefined  记分板：清除显示槽位中的目标
+[call] Scoreboard.getObjective(objectiveId: string): ScoreboardObjective | undefined  记分板：获取目标
+[call] Scoreboard.getObjectiveAtDisplaySlot(displaySlotId: DisplaySlotId): ScoreboardObjectiveDisplayOptions | undefined  记分板：获取显示槽位中的目标
+[call] Scoreboard.getObjectives(): ScoreboardObjective[]  记分板：获取全部目标
+[call] Scoreboard.getParticipants(): ScoreboardIdentity[]  记分板：获取全部参与者
+[call] Scoreboard.removeObjective(objectiveId: ScoreboardObjective | string): boolean  记分板：移除目标
+[call] Scoreboard.setObjectiveAtDisplaySlot(displaySlotId: DisplaySlotId, objectiveDisplaySetting: ScoreboardObjectiveDisplayOptions): ScoreboardObjective | undefined  记分板：设置显示槽位中的目标

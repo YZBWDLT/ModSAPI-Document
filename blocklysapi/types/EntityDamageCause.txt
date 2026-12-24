@@ -1,0 +1,42 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityDamageCause
+[enum] EntityDamageCause.anvil: EntityDamageCause  实体伤害原因：铁砧
+[enum] EntityDamageCause.blockExplosion: EntityDamageCause  实体伤害原因：方块爆炸
+[enum] EntityDamageCause.campfire: EntityDamageCause  实体伤害原因：营火
+[enum] EntityDamageCause.charging: EntityDamageCause  实体伤害原因：蓄力
+[enum] EntityDamageCause.contact: EntityDamageCause  实体伤害原因：接触
+[enum] EntityDamageCause.dehydration: EntityDamageCause  实体伤害原因：脱水
+[enum] EntityDamageCause.drowning: EntityDamageCause  实体伤害原因：溺水
+[enum] EntityDamageCause.entityAttack: EntityDamageCause  实体伤害原因：实体攻击
+[enum] EntityDamageCause.entityExplosion: EntityDamageCause  实体伤害原因：实体爆炸
+[enum] EntityDamageCause.fall: EntityDamageCause  实体伤害原因：摔落
+[enum] EntityDamageCause.fallingBlock: EntityDamageCause  实体伤害原因：下落方块
+[enum] EntityDamageCause.fire: EntityDamageCause  实体伤害原因：火焰
+[enum] EntityDamageCause.fireTick: EntityDamageCause  实体伤害原因：火焰游戏刻
+[enum] EntityDamageCause.fireworks: EntityDamageCause  实体伤害原因：烟花
+[enum] EntityDamageCause.flyIntoWall: EntityDamageCause  实体伤害原因：飞行进入墙
+[enum] EntityDamageCause.freezing: EntityDamageCause  实体伤害原因：冰冻
+[enum] EntityDamageCause.lava: EntityDamageCause  实体伤害原因：熔岩
+[enum] EntityDamageCause.lightning: EntityDamageCause  实体伤害原因：闪电
+[enum] EntityDamageCause.maceSmash: EntityDamageCause  实体伤害原因：重锤猛击
+[enum] EntityDamageCause.magic: EntityDamageCause  实体伤害原因：魔法
+[enum] EntityDamageCause.magma: EntityDamageCause  实体伤害原因：岩浆
+[enum] EntityDamageCause.none: EntityDamageCause  实体伤害原因：无
+[enum] EntityDamageCause.override: EntityDamageCause  实体伤害原因：覆盖
+[enum] EntityDamageCause.piston: EntityDamageCause  实体伤害原因：活塞
+[enum] EntityDamageCause.projectile: EntityDamageCause  实体伤害原因：投射物
+[enum] EntityDamageCause.ramAttack: EntityDamageCause  实体伤害原因：撞击攻击
+[enum] EntityDamageCause.selfDestruct: EntityDamageCause  实体伤害原因：自身毁灭
+[enum] EntityDamageCause.sonicBoom: EntityDamageCause  实体伤害原因：音波悬臂
+[enum] EntityDamageCause.soulCampfire: EntityDamageCause  实体伤害原因：灵魂营火
+[enum] EntityDamageCause.stalactite: EntityDamageCause  实体伤害原因：钟乳石
+[enum] EntityDamageCause.stalagmite: EntityDamageCause  实体伤害原因：石笋
+[enum] EntityDamageCause.starve: EntityDamageCause  实体伤害原因：饥饿
+[enum] EntityDamageCause.suffocation: EntityDamageCause  实体伤害原因：窒息
+[enum] EntityDamageCause.temperature: EntityDamageCause  实体伤害原因：温度
+[enum] EntityDamageCause.thorns: EntityDamageCause  实体伤害原因：荆棘
+[enum] EntityDamageCause.void: EntityDamageCause  实体伤害原因：无返回值
+[enum] EntityDamageCause.wither: EntityDamageCause  实体伤害原因：凋零

@@ -4,6 +4,8 @@ sidebar_position: 1
 
 # 快速开始
 
+在游戏内写 JavaScript 或 JSX？请前往 [BlocklySAPI 游戏内编程](/docs/blocklysapi/intro/)，查看接口签名和可直接导入的项目。
+
 通过以下步骤，让您快速使用ModSAPI开发模组。
 
 :::note

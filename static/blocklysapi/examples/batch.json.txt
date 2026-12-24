@@ -1,0 +1,10 @@
+{
+  "title": "分批处理列表",
+  "source": "{\nconst entities = player.dimension.getEntities();\nfor (let i = 0; i < entities.length; i++) {\n    console.log(entities[i].typeId);\n    if ((i + 1) % 10 === 0) await mc.wait(1);\n}\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

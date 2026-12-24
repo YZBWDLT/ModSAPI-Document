@@ -1,0 +1,25 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EnchantmentSlot
+[enum] EnchantmentSlot.ArmorFeet: EnchantmentSlot  附魔槽位：护甲脚部
+[enum] EnchantmentSlot.ArmorHead: EnchantmentSlot  附魔槽位：护甲头部
+[enum] EnchantmentSlot.ArmorLegs: EnchantmentSlot  附魔槽位：护甲腿部
+[enum] EnchantmentSlot.ArmorTorso: EnchantmentSlot  附魔槽位：护甲躯干
+[enum] EnchantmentSlot.Axe: EnchantmentSlot  附魔槽位：斧
+[enum] EnchantmentSlot.Bow: EnchantmentSlot  附魔槽位：弓
+[enum] EnchantmentSlot.CarrotStick: EnchantmentSlot  附魔槽位：胡萝卜棍
+[enum] EnchantmentSlot.CosmeticHead: EnchantmentSlot  附魔槽位：外观头部
+[enum] EnchantmentSlot.Crossbow: EnchantmentSlot  附魔槽位：弩
+[enum] EnchantmentSlot.Elytra: EnchantmentSlot  附魔槽位：鞘翅
+[enum] EnchantmentSlot.FishingRod: EnchantmentSlot  附魔槽位：钓鱼竿
+[enum] EnchantmentSlot.Flintsteel: EnchantmentSlot  附魔槽位：打火石
+[enum] EnchantmentSlot.Hoe: EnchantmentSlot  附魔槽位：锄
+[enum] EnchantmentSlot.MeleeSpear: EnchantmentSlot  附魔槽位：近战矛
+[enum] EnchantmentSlot.Pickaxe: EnchantmentSlot  附魔槽位：镐
+[enum] EnchantmentSlot.Shears: EnchantmentSlot  附魔槽位：剪刀
+[enum] EnchantmentSlot.Shield: EnchantmentSlot  附魔槽位：盾牌
+[enum] EnchantmentSlot.Shovel: EnchantmentSlot  附魔槽位：锹
+[enum] EnchantmentSlot.Spear: EnchantmentSlot  附魔槽位：矛
+[enum] EnchantmentSlot.Sword: EnchantmentSlot  附魔槽位：剑

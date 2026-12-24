@@ -1,0 +1,7 @@
+{
+const key = "my_script:count";
+const oldValue = world.getDynamicProperty(key);
+const nextValue = typeof oldValue === "number" ? oldValue + 1 : 1;
+world.setDynamicProperty(key, nextValue);
+console.log("累计次数", nextValue);
+}

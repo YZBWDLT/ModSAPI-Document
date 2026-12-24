@@ -1,0 +1,10 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemStartUseOnAfterEvent
+[type] ItemStartUseOnAfterEvent  物品开始使用在之后事件
+[get] ItemStartUseOnAfterEvent.block: Block  物品开始使用在之后事件：读取方块
+[get] ItemStartUseOnAfterEvent.blockFace: Direction  物品开始使用在之后事件：读取方块面
+[get] ItemStartUseOnAfterEvent.itemStack: ItemStack  物品开始使用在之后事件：读取物品堆叠
+[get] ItemStartUseOnAfterEvent.source: Player  物品开始使用在之后事件：读取来源

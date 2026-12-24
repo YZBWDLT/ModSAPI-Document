@@ -1,0 +1,17 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## System
+[type] System  调度器
+[call] System.clearJob(jobId: number): void  调度器：取消分帧任务
+[call] System.clearRun(runId: number): void  调度器：取消定时任务
+[get] System.currentTick: number  调度器：读取当前游戏刻
+[get] System.isEditorWorld: boolean  调度器：读取是否编辑器世界
+[call] System.run(callback: () => void): number  调度器：下一游戏刻执行
+[call] System.runInterval(callback: () => void, tickInterval?: number): number  调度器：定时重复执行
+[call] System.runJob(generator: Generator<void, void, void>): number  调度器：运行分帧任务
+[call] System.runTimeout(callback: () => void, tickDelay?: number): number  调度器：延迟执行
+[call] System.sendScriptEvent(id: string, message: string): void  调度器：发送脚本事件
+[get] System.serverSystemInfo: SystemInfo  调度器：读取服务端调度器信息
+[call] System.waitTicks(ticks: number): Promise<void>  调度器：等待游戏刻

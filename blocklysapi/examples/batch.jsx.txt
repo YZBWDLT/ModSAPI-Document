@@ -1,0 +1,7 @@
+{
+const entities = player.dimension.getEntities();
+for (let i = 0; i < entities.length; i++) {
+    console.log(entities[i].typeId);
+    if ((i + 1) % 10 === 0) await mc.wait(1);
+}
+}

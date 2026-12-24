@@ -1,0 +1,22 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockSignComponent
+[static get] BlockSignComponent.componentId: any  方块告示牌组件：读取组件标识符
+[call] BlockSignComponent.getRawText(side?: SignSide): RawText | undefined  方块告示牌组件：获取原始文本
+[call] BlockSignComponent.getText(side?: SignSide): string | undefined  方块告示牌组件：获取文本
+[call] BlockSignComponent.getTextDyeColor(side?: SignSide): DyeColor | undefined  方块告示牌组件：获取文本染料颜色
+[get] BlockSignComponent.isWaxed: boolean  方块告示牌组件：读取是否涂蜡
+[call] BlockSignComponent.setText(message: RawMessage | string, side?: SignSide): void  方块告示牌组件：设置文本
+[call] BlockSignComponent.setTextDyeColor(color?: DyeColor, side?: SignSide): void  方块告示牌组件：设置文本染料颜色
+[call] BlockSignComponent.setWaxed(waxed: boolean): void  方块告示牌组件：设置涂蜡
+
+## BlockComponent
+[type] BlockComponent  方块组件
+[get] BlockComponent.block: Block  方块组件：读取方块
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

@@ -1,0 +1,19 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## InventoryItemEventOptions
+[get] InventoryItemEventOptions.allowedSlots: number[]  物品栏物品事件选项：读取允许的槽位
+[set] InventoryItemEventOptions.allowedSlots = number[]  物品栏物品事件选项：设置允许的槽位
+[get] InventoryItemEventOptions.excludeItems: string[]  物品栏物品事件选项：读取排除物品
+[set] InventoryItemEventOptions.excludeItems = string[]  物品栏物品事件选项：设置排除物品
+[get] InventoryItemEventOptions.excludeTags: string[]  物品栏物品事件选项：读取排除标签
+[set] InventoryItemEventOptions.excludeTags = string[]  物品栏物品事件选项：设置排除标签
+[get] InventoryItemEventOptions.ignoreQuantityChange: boolean  物品栏物品事件选项：读取忽略数量变化
+[set] InventoryItemEventOptions.ignoreQuantityChange = boolean  物品栏物品事件选项：设置忽略数量变化
+[get] InventoryItemEventOptions.includeItems: string[]  物品栏物品事件选项：读取包含物品
+[set] InventoryItemEventOptions.includeItems = string[]  物品栏物品事件选项：设置包含物品
+[get] InventoryItemEventOptions.includeTags: string[]  物品栏物品事件选项：读取包含标签
+[set] InventoryItemEventOptions.includeTags = string[]  物品栏物品事件选项：设置包含标签
+[get] InventoryItemEventOptions.inventoryType: PlayerInventoryType  物品栏物品事件选项：读取物品栏类型
+[set] InventoryItemEventOptions.inventoryType = PlayerInventoryType  物品栏物品事件选项：设置物品栏类型

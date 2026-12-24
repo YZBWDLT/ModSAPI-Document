@@ -1,0 +1,14 @@
+{
+function Greeting() {
+    const [visible, setVisible] = React.useState(false);
+    return <OreUI.Modal open>
+        <header>旅行卡片</header>
+        <p>{visible ? player.dimension.id : "你好，" + player.name}</p>
+        <OreUI.Button onClick={() => setVisible(v => !v)}>
+            {visible ? "返回问候" : "查看维度"}
+        </OreUI.Button>
+        <OreUI.Button color="secondary" onClick={() => root.unmount()}>关闭</OreUI.Button>
+    </OreUI.Modal>;
+}
+const root = React.show(<Greeting />);
+}

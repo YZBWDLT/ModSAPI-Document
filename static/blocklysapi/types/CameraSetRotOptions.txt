@@ -1,0 +1,12 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## CameraSetRotOptions
+[object] CameraSetRotOptions = { easeOptions?: EaseOptions, location?: Vector3, rotation: Vector2 }  构造摄像机设置旋转选项
+[get] CameraSetRotOptions.easeOptions: EaseOptions  摄像机设置旋转选项：读取缓动选项
+[set] CameraSetRotOptions.easeOptions = EaseOptions  摄像机设置旋转选项：设置缓动选项
+[get] CameraSetRotOptions.location: Vector3  摄像机设置旋转选项：读取位置
+[set] CameraSetRotOptions.location = Vector3  摄像机设置旋转选项：设置位置
+[get] CameraSetRotOptions.rotation: Vector2  摄像机设置旋转选项：读取旋转
+[set] CameraSetRotOptions.rotation = Vector2  摄像机设置旋转选项：设置旋转

@@ -1,0 +1,12 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## PlayerGameModeChangeBeforeEvent
+[type] PlayerGameModeChangeBeforeEvent  玩家游戏模式变化之前事件
+[get] PlayerGameModeChangeBeforeEvent.cancel: boolean  玩家游戏模式变化之前事件：读取取消
+[set] PlayerGameModeChangeBeforeEvent.cancel = boolean  玩家游戏模式变化之前事件：设置取消
+[get] PlayerGameModeChangeBeforeEvent.fromGameMode: GameMode  玩家游戏模式变化之前事件：读取来自游戏模式
+[get] PlayerGameModeChangeBeforeEvent.player: Player  玩家游戏模式变化之前事件：读取玩家
+[get] PlayerGameModeChangeBeforeEvent.toGameMode: GameMode  玩家游戏模式变化之前事件：读取到游戏模式
+[set] PlayerGameModeChangeBeforeEvent.toGameMode = GameMode  玩家游戏模式变化之前事件：设置到游戏模式

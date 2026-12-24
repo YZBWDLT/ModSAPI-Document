@@ -1,0 +1,36 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityQueryPropertyOptions
+[object] EntityQueryPropertyOptions = { exclude?: boolean, propertyId: string, value?: | boolean
+        | string
+        | EqualsComparison
+        | GreaterThanComparison
+        | GreaterThanOrEqualsComparison
+        | LessThanComparison
+        | LessThanOrEqualsComparison
+        | NotEqualsComparison
+        | RangeComparison }  构造实体查询属性选项
+[get] EntityQueryPropertyOptions.exclude: boolean  实体查询属性选项：读取排除
+[set] EntityQueryPropertyOptions.exclude = boolean  实体查询属性选项：设置排除
+[get] EntityQueryPropertyOptions.propertyId: string  实体查询属性选项：读取属性标识符
+[set] EntityQueryPropertyOptions.propertyId = string  实体查询属性选项：设置属性标识符
+[get] EntityQueryPropertyOptions.value: | boolean
+        | string
+        | EqualsComparison
+        | GreaterThanComparison
+        | GreaterThanOrEqualsComparison
+        | LessThanComparison
+        | LessThanOrEqualsComparison
+        | NotEqualsComparison
+        | RangeComparison  实体查询属性选项：读取值
+[set] EntityQueryPropertyOptions.value = | boolean
+        | string
+        | EqualsComparison
+        | GreaterThanComparison
+        | GreaterThanOrEqualsComparison
+        | LessThanComparison
+        | LessThanOrEqualsComparison
+        | NotEqualsComparison
+        | RangeComparison  实体查询属性选项：设置值

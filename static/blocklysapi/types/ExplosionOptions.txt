@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ExplosionOptions
+[object] ExplosionOptions = { allowUnderwater?: boolean, breaksBlocks?: boolean, causesFire?: boolean, source?: Entity }  构造爆炸选项
+[get] ExplosionOptions.allowUnderwater: boolean  爆炸选项：读取允许水下
+[set] ExplosionOptions.allowUnderwater = boolean  爆炸选项：设置允许水下
+[get] ExplosionOptions.breaksBlocks: boolean  爆炸选项：读取破坏方块
+[set] ExplosionOptions.breaksBlocks = boolean  爆炸选项：设置破坏方块
+[get] ExplosionOptions.causesFire: boolean  爆炸选项：读取原因火焰
+[set] ExplosionOptions.causesFire = boolean  爆炸选项：设置原因火焰
+[get] ExplosionOptions.source: Entity  爆炸选项：读取来源
+[set] ExplosionOptions.source = Entity  爆炸选项：设置来源

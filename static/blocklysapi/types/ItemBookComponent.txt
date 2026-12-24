@@ -1,0 +1,27 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemBookComponent
+[get] ItemBookComponent.author: string  物品书组件：读取作者
+[static get] ItemBookComponent.componentId: any  物品书组件：读取组件标识符
+[get] ItemBookComponent.contents: (string | undefined)[]  物品书组件：读取内容
+[call] ItemBookComponent.getPageContent(pageIndex: number): string | undefined  物品书组件：获取页内容
+[call] ItemBookComponent.getRawPageContent(pageIndex: number): RawMessage | undefined  物品书组件：获取原始页内容
+[call] ItemBookComponent.insertPage(pageIndex: number, content: (RawMessage | string)[] | RawMessage | string): void  物品书组件：插入页
+[get] ItemBookComponent.isSigned: boolean  物品书组件：读取是否有符号
+[get] ItemBookComponent.pageCount: number  物品书组件：读取页数量
+[get] ItemBookComponent.rawContents: (RawMessage | undefined)[]  物品书组件：读取原始内容
+[call] ItemBookComponent.removePage(pageIndex: number): void  物品书组件：移除页
+[call] ItemBookComponent.setContents(contents: ((RawMessage | string)[] | RawMessage | string)[]): void  物品书组件：设置内容
+[call] ItemBookComponent.setPageContent(pageIndex: number, content: (RawMessage | string)[] | RawMessage | string): void  物品书组件：设置页内容
+[call] ItemBookComponent.signBook(title: string, author: string): void  物品书组件：为书署名
+[get] ItemBookComponent.title: string  物品书组件：读取标题
+
+## ItemComponent
+[type] ItemComponent  物品组件
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

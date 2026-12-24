@@ -1,0 +1,23 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockFluidContainerComponent
+[call] BlockFluidContainerComponent.addDye(dye: ItemType): void  方块流体容器组件：添加染料
+[static get] BlockFluidContainerComponent.componentId: any  方块流体容器组件：读取组件标识符
+[get] BlockFluidContainerComponent.fillLevel: number  方块流体容器组件：读取填充等级
+[set] BlockFluidContainerComponent.fillLevel = number  方块流体容器组件：设置填充等级
+[get] BlockFluidContainerComponent.fluidColor: RGBA  方块流体容器组件：读取流体颜色
+[set] BlockFluidContainerComponent.fluidColor = RGBA  方块流体容器组件：设置流体颜色
+[call] BlockFluidContainerComponent.getFluidType(): FluidType  方块流体容器组件：获取流体类型
+[call] BlockFluidContainerComponent.setFluidType(fluidType: FluidType): void  方块流体容器组件：设置流体类型
+[call] BlockFluidContainerComponent.setPotion(itemStack: ItemStack): void  方块流体容器组件：设置药水
+
+## BlockComponent
+[type] BlockComponent  方块组件
+[get] BlockComponent.block: Block  方块组件：读取方块
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

@@ -1,0 +1,4 @@
+{
+const found = world.getPlayers({name: "玩家名字"});
+if (found.length > 0) found[0].sendMessage("找到你了");
+}

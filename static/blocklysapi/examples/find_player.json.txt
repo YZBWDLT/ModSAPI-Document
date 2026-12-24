@@ -1,0 +1,10 @@
+{
+  "title": "按名字查找玩家",
+  "source": "{\nconst found = world.getPlayers({name: \"玩家名字\"});\nif (found.length > 0) found[0].sendMessage(\"找到你了\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

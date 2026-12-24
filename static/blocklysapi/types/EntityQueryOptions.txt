@@ -1,0 +1,57 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityQueryOptions
+[object] EntityQueryOptions = { excludeFamilies?: string[], excludeGameModes?: GameMode[], excludeNames?: string[], excludeTags?: string[], excludeTypes?: string[], families?: string[], gameMode?: GameMode, maxHorizontalRotation?: number, maxLevel?: number, maxVerticalRotation?: number, minHorizontalRotation?: number, minLevel?: number, minVerticalRotation?: number, name?: string, propertyOptions?: EntityQueryPropertyOptions[], scoreOptions?: EntityQueryScoreOptions[], tags?: string[], type?: string, closest?: number, farthest?: number, location?: Vector3, maxDistance?: number, minDistance?: number, volume?: Vector3 }  构造实体查询选项
+[get] EntityQueryOptions.closest: number  实体查询选项：读取最近
+[set] EntityQueryOptions.closest = number  实体查询选项：设置最近
+[get] EntityQueryOptions.farthest: number  实体查询选项：读取最远
+[set] EntityQueryOptions.farthest = number  实体查询选项：设置最远
+[get] EntityQueryOptions.location: Vector3  实体查询选项：读取位置
+[set] EntityQueryOptions.location = Vector3  实体查询选项：设置位置
+[get] EntityQueryOptions.maxDistance: number  实体查询选项：读取最大距离
+[set] EntityQueryOptions.maxDistance = number  实体查询选项：设置最大距离
+[get] EntityQueryOptions.minDistance: number  实体查询选项：读取最小距离
+[set] EntityQueryOptions.minDistance = number  实体查询选项：设置最小距离
+[get] EntityQueryOptions.volume: Vector3  实体查询选项：读取音量
+[set] EntityQueryOptions.volume = Vector3  实体查询选项：设置音量
+
+## EntityFilter
+[object] EntityFilter = { excludeFamilies?: string[], excludeGameModes?: GameMode[], excludeNames?: string[], excludeTags?: string[], excludeTypes?: string[], families?: string[], gameMode?: GameMode, maxHorizontalRotation?: number, maxLevel?: number, maxVerticalRotation?: number, minHorizontalRotation?: number, minLevel?: number, minVerticalRotation?: number, name?: string, propertyOptions?: EntityQueryPropertyOptions[], scoreOptions?: EntityQueryScoreOptions[], tags?: string[], type?: string }  构造实体筛选
+[get] EntityFilter.excludeFamilies: string[]  实体筛选：读取排除族
+[set] EntityFilter.excludeFamilies = string[]  实体筛选：设置排除族
+[get] EntityFilter.excludeGameModes: GameMode[]  实体筛选：读取排除游戏模式
+[set] EntityFilter.excludeGameModes = GameMode[]  实体筛选：设置排除游戏模式
+[get] EntityFilter.excludeNames: string[]  实体筛选：读取排除名称
+[set] EntityFilter.excludeNames = string[]  实体筛选：设置排除名称
+[get] EntityFilter.excludeTags: string[]  实体筛选：读取排除标签
+[set] EntityFilter.excludeTags = string[]  实体筛选：设置排除标签
+[get] EntityFilter.excludeTypes: string[]  实体筛选：读取排除类型
+[set] EntityFilter.excludeTypes = string[]  实体筛选：设置排除类型
+[get] EntityFilter.families: string[]  实体筛选：读取族
+[set] EntityFilter.families = string[]  实体筛选：设置族
+[get] EntityFilter.gameMode: GameMode  实体筛选：读取游戏模式
+[set] EntityFilter.gameMode = GameMode  实体筛选：设置游戏模式
+[get] EntityFilter.maxHorizontalRotation: number  实体筛选：读取最大水平转角
+[set] EntityFilter.maxHorizontalRotation = number  实体筛选：设置最大水平转角
+[get] EntityFilter.maxLevel: number  实体筛选：读取最大等级
+[set] EntityFilter.maxLevel = number  实体筛选：设置最大等级
+[get] EntityFilter.maxVerticalRotation: number  实体筛选：读取最大垂直转角
+[set] EntityFilter.maxVerticalRotation = number  实体筛选：设置最大垂直转角
+[get] EntityFilter.minHorizontalRotation: number  实体筛选：读取最小水平转角
+[set] EntityFilter.minHorizontalRotation = number  实体筛选：设置最小水平转角
+[get] EntityFilter.minLevel: number  实体筛选：读取最小等级
+[set] EntityFilter.minLevel = number  实体筛选：设置最小等级
+[get] EntityFilter.minVerticalRotation: number  实体筛选：读取最小垂直转角
+[set] EntityFilter.minVerticalRotation = number  实体筛选：设置最小垂直转角
+[get] EntityFilter.name: string  实体筛选：读取名称
+[set] EntityFilter.name = string  实体筛选：设置名称
+[get] EntityFilter.propertyOptions: EntityQueryPropertyOptions[]  实体筛选：读取属性选项
+[set] EntityFilter.propertyOptions = EntityQueryPropertyOptions[]  实体筛选：设置属性选项
+[get] EntityFilter.scoreOptions: EntityQueryScoreOptions[]  实体筛选：读取分数选项
+[set] EntityFilter.scoreOptions = EntityQueryScoreOptions[]  实体筛选：设置分数选项
+[get] EntityFilter.tags: string[]  实体筛选：读取标签
+[set] EntityFilter.tags = string[]  实体筛选：设置标签
+[get] EntityFilter.type: string  实体筛选：读取类型
+[set] EntityFilter.type = string  实体筛选：设置类型

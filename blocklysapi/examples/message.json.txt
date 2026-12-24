@@ -1,0 +1,10 @@
+{
+  "title": "给自己发送消息",
+  "source": "{\nplayer.sendMessage(\"你好，世界！\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

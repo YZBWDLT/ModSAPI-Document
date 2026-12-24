@@ -1,0 +1,5 @@
+{
+const key = "demo:color";
+await localStorage.setItem(key, "绿色");
+console.log(await localStorage.getItem(key));
+}

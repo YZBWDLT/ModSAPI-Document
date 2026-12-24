@@ -1,0 +1,37 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EasingType
+[enum] EasingType.InBack: EasingType  缓动类型：进入背部
+[enum] EasingType.InBounce: EasingType  缓动类型：进入弹跳
+[enum] EasingType.InCirc: EasingType  缓动类型：进入圆形
+[enum] EasingType.InCubic: EasingType  缓动类型：进入三次
+[enum] EasingType.InElastic: EasingType  缓动类型：进入弹性
+[enum] EasingType.InExpo: EasingType  缓动类型：进入指数
+[enum] EasingType.InOutBack: EasingType  缓动类型：进入退出背部
+[enum] EasingType.InOutBounce: EasingType  缓动类型：进入退出弹跳
+[enum] EasingType.InOutCirc: EasingType  缓动类型：进入退出圆形
+[enum] EasingType.InOutCubic: EasingType  缓动类型：进入退出三次
+[enum] EasingType.InOutElastic: EasingType  缓动类型：进入退出弹性
+[enum] EasingType.InOutExpo: EasingType  缓动类型：进入退出指数
+[enum] EasingType.InOutQuad: EasingType  缓动类型：进入退出二次
+[enum] EasingType.InOutQuart: EasingType  缓动类型：进入退出四次
+[enum] EasingType.InOutQuint: EasingType  缓动类型：进入退出五次
+[enum] EasingType.InOutSine: EasingType  缓动类型：进入退出正弦
+[enum] EasingType.InQuad: EasingType  缓动类型：进入二次
+[enum] EasingType.InQuart: EasingType  缓动类型：进入四次
+[enum] EasingType.InQuint: EasingType  缓动类型：进入五次
+[enum] EasingType.InSine: EasingType  缓动类型：进入正弦
+[enum] EasingType.Linear: EasingType  缓动类型：线性
+[enum] EasingType.OutBack: EasingType  缓动类型：退出背部
+[enum] EasingType.OutBounce: EasingType  缓动类型：退出弹跳
+[enum] EasingType.OutCirc: EasingType  缓动类型：退出圆形
+[enum] EasingType.OutCubic: EasingType  缓动类型：退出三次
+[enum] EasingType.OutElastic: EasingType  缓动类型：退出弹性
+[enum] EasingType.OutExpo: EasingType  缓动类型：退出指数
+[enum] EasingType.OutQuad: EasingType  缓动类型：退出二次
+[enum] EasingType.OutQuart: EasingType  缓动类型：退出四次
+[enum] EasingType.OutQuint: EasingType  缓动类型：退出五次
+[enum] EasingType.OutSine: EasingType  缓动类型：退出正弦
+[enum] EasingType.Spring: EasingType  缓动类型：弹簧

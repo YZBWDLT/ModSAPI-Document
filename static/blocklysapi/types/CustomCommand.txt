@@ -1,0 +1,18 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## CustomCommand
+[object] CustomCommand = { cheatsRequired?: boolean, description: string, mandatoryParameters?: CustomCommandParameter[], name: string, optionalParameters?: CustomCommandParameter[], permissionLevel: CommandPermissionLevel }  构造自定义命令
+[get] CustomCommand.cheatsRequired: boolean  自定义命令：读取作弊必需
+[set] CustomCommand.cheatsRequired = boolean  自定义命令：设置作弊必需
+[get] CustomCommand.description: string  自定义命令：读取描述
+[set] CustomCommand.description = string  自定义命令：设置描述
+[get] CustomCommand.mandatoryParameters: CustomCommandParameter[]  自定义命令：读取必填参数
+[set] CustomCommand.mandatoryParameters = CustomCommandParameter[]  自定义命令：设置必填参数
+[get] CustomCommand.name: string  自定义命令：读取名称
+[set] CustomCommand.name = string  自定义命令：设置名称
+[get] CustomCommand.optionalParameters: CustomCommandParameter[]  自定义命令：读取可选参数
+[set] CustomCommand.optionalParameters = CustomCommandParameter[]  自定义命令：设置可选参数
+[get] CustomCommand.permissionLevel: CommandPermissionLevel  自定义命令：读取权限等级
+[set] CustomCommand.permissionLevel = CommandPermissionLevel  自定义命令：设置权限等级

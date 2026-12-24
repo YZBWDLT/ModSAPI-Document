@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityQueryScoreOptions
+[object] EntityQueryScoreOptions = { exclude?: boolean, maxScore?: number, minScore?: number, objective?: string }  构造实体分数筛选选项
+[get] EntityQueryScoreOptions.exclude: boolean  实体分数筛选选项：读取排除
+[set] EntityQueryScoreOptions.exclude = boolean  实体分数筛选选项：设置排除
+[get] EntityQueryScoreOptions.maxScore: number  实体分数筛选选项：读取最大分数
+[set] EntityQueryScoreOptions.maxScore = number  实体分数筛选选项：设置最大分数
+[get] EntityQueryScoreOptions.minScore: number  实体分数筛选选项：读取最小分数
+[set] EntityQueryScoreOptions.minScore = number  实体分数筛选选项：设置最小分数
+[get] EntityQueryScoreOptions.objective: string  实体分数筛选选项：读取目标
+[set] EntityQueryScoreOptions.objective = string  实体分数筛选选项：设置目标

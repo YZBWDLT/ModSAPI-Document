@@ -1,0 +1,10 @@
+{
+  "title": "表单动画与交互",
+  "source": "{\nconst css = `\n@keyframes enter {\n    from { opacity: 0; transform: translateY(8px); }\n    to { opacity: 1; transform: translateY(0px); }\n}\n.ore-modal { animation: enter 240ms ease-out; }\n`;\nfunction Counter() {\n    const [count, setCount] = useState(0);\n    const [fast, setFast] = useState(false);\n    return <OreUI.Modal open>\n        <header>补给计数</header>\n        <OreUI.Switch checked={fast} onChange={e => setFast(e.target.checked)}>每次加十</OreUI.Switch>\n        <OreUI.Button onClick={() => setCount(n => n + (fast ? 10 : 1))}>已备 {count} 份</OreUI.Button>\n        <OreUI.Button color=\"secondary\" onClick={() => setCount(0)}>清零</OreUI.Button>\n        <OreUI.Button onClick={() => app.unmount()}>关闭</OreUI.Button>\n    </OreUI.Modal>;\n}\nconst app = React.show(<Counter />, css);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

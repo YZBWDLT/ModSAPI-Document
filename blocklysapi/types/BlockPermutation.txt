@@ -1,0 +1,18 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockPermutation
+[call] BlockPermutation.canBeDestroyedByLiquidSpread(liquidType: LiquidType): boolean  方块状态组合：是否会被液体冲毁
+[call] BlockPermutation.canContainLiquid(liquidType: LiquidType): boolean  方块状态组合：是否可以含液体
+[call] BlockPermutation.getAllStates(): Record<string, boolean | number | string>  方块状态组合：获取全部状态
+[call] BlockPermutation.getItemStack(amount?: number): ItemStack | undefined  方块状态组合：获取物品堆
+[call] BlockPermutation.getState(stateName: T): BlockStateSuperset[T] | undefined  方块状态组合：获取状态
+[call] BlockPermutation.getTags(): string[]  方块状态组合：获取全部标签
+[call] BlockPermutation.hasTag(tag: string): boolean  方块状态组合：是否具有标签
+[call] BlockPermutation.isLiquidBlocking(liquidType: LiquidType): boolean  方块状态组合：是否阻挡液体
+[call] BlockPermutation.liquidSpreadCausesSpawn(liquidType: LiquidType): boolean  方块状态组合：是否被液体冲毁并掉落物品
+[call] BlockPermutation.matches(blockName: T, states?: BlockStateArg<T>): boolean  方块状态组合：匹配
+[static call] BlockPermutation.resolve(blockName: T, states?: BlockStateArg<T>): BlockPermutation  方块状态组合：解析
+[get] BlockPermutation.type: BlockType  方块状态组合：读取类型
+[call] BlockPermutation.withState(name: T, value: BlockStateSuperset[T]): BlockPermutation  方块状态组合：带有状态

@@ -1,0 +1,10 @@
+{
+  "title": "有限次数的定时任务",
+  "source": "{\nlet count = 0;\nconst task = mc.interval(() => {\n    count++;\n    player.onScreenDisplay.setActionBar(\"计时：\" + count);\n    if (count >= 5) system.clearRun(task);\n}, 20);\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

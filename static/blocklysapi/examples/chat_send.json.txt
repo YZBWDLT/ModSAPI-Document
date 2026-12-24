@@ -1,0 +1,10 @@
+{
+  "title": "监听公开聊天",
+  "source": "{\nworld.afterEvents.chatSend.subscribe(({ sender, message }) => {\n    console.log(sender.name, message);\n});\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

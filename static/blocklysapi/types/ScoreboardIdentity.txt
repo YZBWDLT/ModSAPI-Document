@@ -1,0 +1,11 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ScoreboardIdentity
+[type] ScoreboardIdentity  记分板身份
+[get] ScoreboardIdentity.displayName: string  记分板身份：读取显示名称
+[call] ScoreboardIdentity.getEntity(): Entity | undefined  记分板身份：获取实体
+[get] ScoreboardIdentity.id: number  记分板身份：读取标识符
+[get] ScoreboardIdentity.isValid: boolean  记分板身份：读取是否有效
+[get] ScoreboardIdentity.type: ScoreboardIdentityType  记分板身份：读取类型

@@ -1,0 +1,13 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## PlayerInteractWithBlockAfterEvent
+[type] PlayerInteractWithBlockAfterEvent  玩家交互带有方块之后事件
+[get] PlayerInteractWithBlockAfterEvent.beforeItemStack: ItemStack  玩家交互带有方块之后事件：读取之前物品堆叠
+[get] PlayerInteractWithBlockAfterEvent.block: Block  玩家交互带有方块之后事件：读取方块
+[get] PlayerInteractWithBlockAfterEvent.blockFace: Direction  玩家交互带有方块之后事件：读取方块面
+[get] PlayerInteractWithBlockAfterEvent.faceLocation: Vector3  玩家交互带有方块之后事件：读取面位置
+[get] PlayerInteractWithBlockAfterEvent.isFirstEvent: boolean  玩家交互带有方块之后事件：读取是否第一项事件
+[get] PlayerInteractWithBlockAfterEvent.itemStack: ItemStack  玩家交互带有方块之后事件：读取物品堆叠
+[get] PlayerInteractWithBlockAfterEvent.player: Player  玩家交互带有方块之后事件：读取玩家

@@ -1,0 +1,10 @@
+{
+  "title": "保护钻石块",
+  "source": "{\nmc.on(\"world.beforeEvents.playerBreakBlock\", event => {\n    if (event.block.typeId === \"minecraft:diamond_block\") {\n        event.cancel = true;\n        const actor = event.player;\n        mc.timeout(() => actor.sendMessage(\"这个方块受到保护\"), 1);\n    }\n});\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

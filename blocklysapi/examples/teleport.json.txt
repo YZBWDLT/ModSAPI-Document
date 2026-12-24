@@ -1,0 +1,10 @@
+{
+  "title": "传送到指定坐标",
+  "source": "{\nplayer.teleport({x: 0, y: 80, z: 0}, {dimension: player.dimension});\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

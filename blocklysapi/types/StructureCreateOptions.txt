@@ -1,0 +1,12 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## StructureCreateOptions
+[object] StructureCreateOptions = { includeBlocks?: boolean, includeEntities?: boolean, saveMode?: StructureSaveMode }  构造结构创建选项
+[get] StructureCreateOptions.includeBlocks: boolean  结构创建选项：读取包含方块
+[set] StructureCreateOptions.includeBlocks = boolean  结构创建选项：设置包含方块
+[get] StructureCreateOptions.includeEntities: boolean  结构创建选项：读取包含实体
+[set] StructureCreateOptions.includeEntities = boolean  结构创建选项：设置包含实体
+[get] StructureCreateOptions.saveMode: StructureSaveMode  结构创建选项：读取保存模式
+[set] StructureCreateOptions.saveMode = StructureSaveMode  结构创建选项：设置保存模式

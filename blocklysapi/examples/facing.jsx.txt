@@ -1,0 +1,7 @@
+{
+const hit = player.getBlockFromViewDirection({maxDistance: 8});
+if (hit) {
+    const b = hit.block;
+    player.sendMessage(b.typeId + "  " + [b.x, b.y, b.z].join(" "));
+} else player.sendMessage("请对准八格内的方块");
+}

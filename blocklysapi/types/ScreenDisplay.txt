@@ -1,0 +1,15 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ScreenDisplay
+[type] ScreenDisplay  屏幕显示
+[call] ScreenDisplay.getHiddenHudElements(): HudElement[]  屏幕显示：获取隐藏抬头显示元素
+[call] ScreenDisplay.hideAllExcept(hudElements?: HudElement[]): void  屏幕显示：只显示指定界面元素
+[call] ScreenDisplay.isForcedHidden(hudElement: HudElement): boolean  屏幕显示：是否强制隐藏
+[get] ScreenDisplay.isValid: boolean  屏幕显示：读取是否有效
+[call] ScreenDisplay.resetHudElementsVisibility(): void  屏幕显示：重置抬头显示元素可见性
+[call] ScreenDisplay.setActionBar(text: (RawMessage | string)[] | RawMessage | string): void  屏幕显示：显示快捷栏提示
+[call] ScreenDisplay.setHudVisibility(visible: HudVisibility, hudElements?: HudElement[]): void  屏幕显示：设置抬头显示可见性
+[call] ScreenDisplay.setTitle(title: (RawMessage | string)[] | RawMessage | string, options?: TitleDisplayOptions): void  屏幕显示：设置标题
+[call] ScreenDisplay.updateSubtitle(subtitle: (RawMessage | string)[] | RawMessage | string): void  屏幕显示：更新副标题

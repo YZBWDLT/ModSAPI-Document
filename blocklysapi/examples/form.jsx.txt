@@ -1,0 +1,10 @@
+{
+console.log("请关闭编辑器，三秒后打开表单");
+await mc.wait(60);
+const form = new ActionFormData().title("选择操作").body("请选择一个按钮");
+form.button("打招呼").button("查看坐标");
+const result = await form.show(player);
+if (!result.canceled) {
+    player.sendMessage(result.selection === 0 ? "你好！" : JSON.stringify(player.location));
+}
+}

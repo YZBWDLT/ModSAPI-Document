@@ -1,0 +1,13 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## MoonPhase
+[enum] MoonPhase.FirstQuarter: MoonPhase  月亮阶段：第一项四分之一
+[enum] MoonPhase.FullMoon: MoonPhase  月亮阶段：完整月亮
+[enum] MoonPhase.LastQuarter: MoonPhase  月亮阶段：最后四分之一
+[enum] MoonPhase.NewMoon: MoonPhase  月亮阶段：新建月亮
+[enum] MoonPhase.WaningCrescent: MoonPhase  月亮阶段：亏蛾眉月
+[enum] MoonPhase.WaningGibbous: MoonPhase  月亮阶段：亏凸月
+[enum] MoonPhase.WaxingCrescent: MoonPhase  月亮阶段：盈蛾眉月
+[enum] MoonPhase.WaxingGibbous: MoonPhase  月亮阶段：盈凸月

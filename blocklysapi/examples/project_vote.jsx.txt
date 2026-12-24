@@ -1,0 +1,255 @@
+{
+const {Button} = OreUI;
+const KEY = "bs_demo:council_v1";
+const topics = [
+    ["下一座公共建筑建什么？", "车站", "交易所", "农场", "图书馆"],
+    ["今天组队去哪里？", "海底神殿", "林地府邸", "下界要塞", "末地城"],
+    ["本周举办哪项活动？", "跑酷赛", "建筑赛", "钓鱼赛", "寻宝赛"],
+    ["下一段道路怎么铺？", "石砖路", "木栈道", "冰道", "铁路"],
+    ["今晚是否一起跳过夜晚？", "一起睡", "继续探险"],
+    ["集合点选在哪里？", "出生点", "村庄", "传送门"]
+];
+const times = [30,60,180,300,900,1800];
+const css = `
+.vote { --ore-size-unit:1px; --ore-size-pixel:.5px; position:absolute; left:50%; top:50%; width:384px;
+  height:228px; transform:translate(-50%,-50%); background:#48494a; border:2px solid #1e1e1f; color:white; font-size:11px; }
+.vote .bar { display:flex; align-items:center; gap:5px; height:31px; padding:0 8px; }
+.vote .head { background:#e6e8eb; color:#1e1e1f; border-bottom:2px solid #8c8d90; font-size:14px; }
+.vote .grow { flex:1; }
+.vote .ore-button { min-width:0; min-height:0; padding:0 6px; font-size:11px; height:24px; }
+.vote .box { height:132px; background:#313233; margin:0 8px; }
+.vote .option { height:33px; }
+.vote .name { width:80px; }
+.vote .number { width:73px; text-align:right; }
+.vote .track { background:#1e1e1f; height:8px; }
+.vote .accent { color:#a0e081; }
+.vote .muted { color:#d0d1d4; font-size:10px; }
+.vote .foot { height:32px; font-size:10px; }
+@media (max-width:394px),(max-height:240px) { .vote { transform:translate(-50%,-50%) scale(.78); } }
+@media (max-width:310px),(max-height:190px) { .vote { transform:translate(-50%,-50%) scale(.62); } }
+`;
+
+function save(data) {
+    world.setDynamicProperty(KEY, JSON.stringify(data));
+}
+
+function totals(poll) {
+    const counts = poll.options.map(() => 0);
+    for (const vote of poll.ballots) counts[vote.pick]++;
+    return counts;
+}
+
+// 归档只留汇总，不再保存投票人。没有玩家在线时，下次打开也会按原截止时间结算。
+function archive(data, when) {
+    const poll = data.active;
+    data.history.unshift({
+        id:poll.id, author:poll.author, title:poll.title, options:poll.options,
+        scores:totals(poll), end:when
+    });
+    data.history = data.history.slice(0,8);
+    data.active = null;
+    save(data);
+}
+
+function read() {
+    const raw = world.getDynamicProperty(KEY);
+    if (raw !== undefined && typeof raw !== "string") throw Error("投票记录类型异常，已保留原数据");
+    const data = typeof raw === "string" ? JSON.parse(raw) : {serial:0,active:null,history:[]};
+    if (!Number.isInteger(data.serial) || !Array.isArray(data.history))
+        throw new Error("议事厅存档格式有误，未覆盖原始数据");
+    if (data.active && Date.now() >= data.active.end) archive(data, data.active.end);
+    return data;
+}
+
+function duration(seconds) {
+    if (seconds < 60) return seconds + " 秒";
+    return Math.floor(seconds/60) + " 分 " + seconds%60 + " 秒";
+}
+
+function result(poll) {
+    const high = Math.max(...poll.scores);
+    if (!high) return "无人投票";
+    const top = poll.options.filter((item,i) => poll.scores[i] === high);
+    return (top.length === 1 ? "胜出 " : "并列 ") + top.join("、");
+}
+
+let data = read(), past = false, index = 0, topic = 0, time = 1;
+let notice = "", confirm = 0, included = topics[0].slice(1);
+let page, timer;
+
+// 新结果会插到历史首位。用议题编号保留正在阅读的那一条。
+function replaceData(next) {
+    const old = past && data.history[index];
+    if (old) {
+        const current = next.history.findIndex(poll => poll.id === old.id);
+        index = current >= 0 ? current : Math.max(0, next.history.length-1);
+    }
+    data = next;
+}
+
+function refresh(msg = "") {
+    const old = data.active?.id;
+    replaceData(read());
+    if (old && old !== data.active?.id) {
+        confirm = 0;
+        if (!past) {
+            past = !data.active;
+            index = 0;
+            msg = data.active ? "有新议题，已刷新" : "投票已结束";
+        }
+    }
+    notice = msg;
+    page.render(<Council />);
+}
+
+function post() {
+    const draft = topics[topic];
+    if (included.length < 2) return refresh("至少保留两项");
+    const next = read();
+    if (next.active) return refresh("已有玩家发起了新议题");
+    next.active = {
+        id:++next.serial, host:player.id, author:player.name, title:draft[0],
+        options:draft.slice(1).filter(item => included.includes(item)),
+        end:Date.now() + times[time]*1000, ballots:[]
+    };
+    save(next);
+    refresh("已发起，其他玩家运行同一槽位即可投票");
+}
+
+// 每次提交都读取最新记录，不跨异步调用保留写入快照。运行玩家的 ID 决定票的归属。
+function ballot(id, pick) {
+    const next = read(), live = next.active;
+    if (!live || live.id !== id || Date.now() >= live.end) return refresh("本轮已截止");
+    if (!Number.isInteger(pick) || pick < -1 || pick >= live.options.length) return;
+    const mine = live.ballots.findIndex(b => b.who === player.id);
+    if (mine >= 0) live.ballots.splice(mine,1);
+    if (pick >= 0) {
+        if (live.ballots.length >= 192) return refresh("已达到本轮投票人数上限");
+        live.ballots.push({who:player.id,pick});
+    }
+    save(next);
+    confirm = 0;
+    refresh(pick < 0 ? "已撤票" : "已选 " + live.options[pick] + " · 截止前可改票");
+}
+
+function finish(id) {
+    const next = read(), live = next.active;
+    if (!live || live.id !== id || live.host !== player.id) return refresh("无法提前结束该议题");
+    if (confirm !== id) {
+        confirm = id;
+        return refresh("再点一次确认提前截止");
+    }
+    archive(next, Date.now());
+    confirm = 0;
+    refresh("已提前截止");
+}
+
+function move(delta) {
+    index = Math.max(0, Math.min(data.history.length-1, index+delta));
+    refresh();
+}
+
+function Draft() {
+    const choices = topics[topic];
+    function changeTopic() {
+        topic = (topic + 1) % topics.length;
+        included = topics[topic].slice(1);
+        refresh();
+    }
+    function toggle(name) {
+        if (included.includes(name)) {
+            if (included.length <= 2) return refresh("至少保留两项");
+            included = included.filter(n => n !== name);
+        } else included.push(name);
+        refresh();
+    }
+    return <div>
+        <div className="bar">
+            <span className="grow">{choices[0]}</span>
+            <Button color="secondary" onClick={changeTopic}>换议题 {topic+1}/{topics.length}</Button>
+        </div>
+        <div className="box">
+            {choices.slice(1).map(name => <div key={name} className="bar option">
+                <span className="grow">{name}</span>
+                <Button color={included.includes(name) ? "primary" : "secondary"}
+                    onClick={() => toggle(name)}>{included.includes(name) ? "已加入" : "已移除"}</Button>
+            </div>)}
+        </div>
+        <div className="bar foot">
+            <Button color="secondary" onClick={() => {time = (time+1)%times.length; refresh();}}>
+                限时 {duration(times[time])}
+            </Button>
+            <span className="grow">{notice || "点击右侧按钮调整选项"}</span>
+            <Button onClick={post}>发起</Button>
+        </div>
+    </div>;
+}
+
+function Poll({poll, history}) {
+    const scores = history ? poll.scores : totals(poll);
+    const total = scores.reduce((a,b) => a+b,0);
+    const mine = !history && poll.ballots.find(b => b.who === player.id);
+    const remaining = Math.max(0, Math.ceil((poll.end-Date.now())/1000));
+    return <div>
+        <div className="bar">
+            <span className="grow">{poll.title}</span>
+            <span className="muted">{total} 票</span>
+            <span className="accent">{history ? "已结束" : duration(remaining)}</span>
+        </div>
+        <div className="box">
+            {poll.options.map((name,i) => {
+                const percent = total ? Math.round(100*scores[i]/total) : 0;
+                const chosen = mine && mine.pick === i;
+                return <div key={name} className="bar option">
+                    <span className="name">{name}</span>
+                    <div className="grow track"><div style={{width:percent+"%", height:8, background:chosen ? "#a0e081" : "#6cc349"}} /></div>
+                    <span className="number">{scores[i]} 票 · {percent}%</span>
+                    {!history && <Button color={chosen ? "primary" : "secondary"}
+                        onClick={() => ballot(poll.id, chosen ? -1 : i)}>{chosen ? "撤票" : "选择"}</Button>}
+                </div>;
+            })}
+        </div>
+        {history ? <div className="bar foot">
+            <span className="grow accent">{result(poll)}</span>
+            <Button color="secondary" onClick={() => move(-1)} disabled={!index}>上一条</Button>
+            <span>{index+1}/{data.history.length}</span>
+            <Button color="secondary" onClick={() => move(1)} disabled={index+1 >= data.history.length}>下一条</Button>
+        </div> : <div className="bar foot">
+            <span className="grow">{notice || "每人一票，截止前可以更改"}</span>
+            {poll.host === player.id && <Button color="destructive" onClick={() => finish(poll.id)}>
+                {confirm === poll.id ? "确认截止" : "提前截止"}
+            </Button>}
+        </div>}
+    </div>;
+}
+
+function Council() {
+    const poll = past ? data.history[index] : data.active;
+    return <div className="vote">
+        <div className="bar head">
+            <span className="grow">{past ? "历史结果" : "营地议事厅"}</span>
+            {poll && <span style={{fontSize:10}}>发起人 {Array.from(poll.author).slice(0,10).join("")}</span>}
+            <Button color="secondary" disabled={!past && !data.history.length}
+                onClick={() => {past=!past; index=0; confirm=0; refresh();}}>{past ? "当前" : "历史"}</Button>
+            <Button color="secondary" onClick={() => page.close()}>关闭</Button>
+        </div>
+        {poll ? <Poll key={(past ? "history-" : "live-")+poll.id} poll={poll} history={past} /> : <Draft />}
+    </div>;
+}
+
+page = React.show(<Council />, css, {onClose:() => system.clearRun(timer)});
+timer = system.runInterval(() => {
+    const updated = read();
+    if ((data.active && !past) || data.serial !== updated.serial || data.active?.id !== updated.active?.id) {
+        const ended = data.active && !updated.active && !past;
+        replaceData(updated);
+        if (ended) {
+            past = true;
+            index = 0;
+            confirm = 0;
+            notice = "";
+        }
+        page.render(<Council />);
+    }
+},20);
+}

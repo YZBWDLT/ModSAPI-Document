@@ -1,0 +1,11 @@
+{
+const bag = player.getComponent("minecraft:inventory")?.container;
+if (bag) {
+    let count = 0;
+    for (let slot = 0; slot < bag.size; slot++) {
+        const stack = bag.getItem(slot);
+        if (stack?.typeId === "minecraft:bread") count += stack.amount;
+    }
+    player.sendMessage("还剩 " + count + " 个面包");
+}
+}

@@ -1,0 +1,10 @@
+{
+  "title": "识别手持物品",
+  "source": "{\nconst bag = player.getComponent(\"minecraft:inventory\")?.container;\nconst held = bag?.getItem(player.selectedSlotIndex);\nplayer.sendMessage(held ? held.typeId + \" × \" + held.amount : \"当前没有手持物品\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

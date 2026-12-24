@@ -1,0 +1,9 @@
+{
+const choice = Observable.create("stone");
+const enabled = Observable.create(true);
+const form = Form.create("控件示例", {}, "oreui");
+form.dropdown("选择物品", [{label: "石头", value: "stone"}, {label: "泥土", value: "dirt"}], choice);
+form.toggle("启用", enabled);
+form.button("查看选择", () => console.log(choice.getValue(), enabled.getValue()));
+form.show(player);
+}

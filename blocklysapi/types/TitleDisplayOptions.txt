@@ -1,0 +1,14 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## TitleDisplayOptions
+[object] TitleDisplayOptions = { fadeInDuration: number, fadeOutDuration: number, stayDuration: number, subtitle?: (RawMessage | string)[] | RawMessage | string }  构造标题显示选项
+[get] TitleDisplayOptions.fadeInDuration: number  标题显示选项：读取淡入淡出进入持续时间
+[set] TitleDisplayOptions.fadeInDuration = number  标题显示选项：设置淡入淡出进入持续时间
+[get] TitleDisplayOptions.fadeOutDuration: number  标题显示选项：读取淡入淡出退出持续时间
+[set] TitleDisplayOptions.fadeOutDuration = number  标题显示选项：设置淡入淡出退出持续时间
+[get] TitleDisplayOptions.stayDuration: number  标题显示选项：读取保持持续时间
+[set] TitleDisplayOptions.stayDuration = number  标题显示选项：设置保持持续时间
+[get] TitleDisplayOptions.subtitle: (RawMessage | string)[] | RawMessage | string  标题显示选项：读取副标题
+[set] TitleDisplayOptions.subtitle = (RawMessage | string)[] | RawMessage | string  标题显示选项：设置副标题

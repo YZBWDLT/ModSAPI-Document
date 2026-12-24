@@ -1,0 +1,10 @@
+{
+  "title": "获取第一个在线玩家",
+  "source": "{\nconst players = world.getAllPlayers();\nif (players.length > 0) {\n    players[0].sendMessage(\"你好，第一个玩家！\");\n} else {\n    console.log(\"当前没有在线玩家\");\n}\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

@@ -1,0 +1,4 @@
+{
+const next = Vector3Utils.add(player.location, {y: 3});
+console.log("上方位置", next, "距离", Vector3Utils.distance(player.location, next));
+}

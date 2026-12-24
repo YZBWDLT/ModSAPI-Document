@@ -1,0 +1,44 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityProjectileComponent
+[get] EntityProjectileComponent.airInertia: number  实体投射物组件：读取空气惯性
+[set] EntityProjectileComponent.airInertia = number  实体投射物组件：设置空气惯性
+[get] EntityProjectileComponent.catchFireOnHurt: boolean  实体投射物组件：读取捕获火焰在受伤
+[set] EntityProjectileComponent.catchFireOnHurt = boolean  实体投射物组件：设置捕获火焰在受伤
+[static get] EntityProjectileComponent.componentId: any  实体投射物组件：读取组件标识符
+[get] EntityProjectileComponent.critParticlesOnProjectileHurt: boolean  实体投射物组件：读取暴击粒子在投射物受伤
+[set] EntityProjectileComponent.critParticlesOnProjectileHurt = boolean  实体投射物组件：设置暴击粒子在投射物受伤
+[get] EntityProjectileComponent.destroyOnProjectileHurt: boolean  实体投射物组件：读取摧毁在投射物受伤
+[set] EntityProjectileComponent.destroyOnProjectileHurt = boolean  实体投射物组件：设置摧毁在投射物受伤
+[get] EntityProjectileComponent.gravity: number  实体投射物组件：读取重力
+[set] EntityProjectileComponent.gravity = number  实体投射物组件：设置重力
+[get] EntityProjectileComponent.hitEntitySound: string  实体投射物组件：读取命中实体声音
+[set] EntityProjectileComponent.hitEntitySound = string  实体投射物组件：设置命中实体声音
+[get] EntityProjectileComponent.hitGroundSound: string  实体投射物组件：读取命中地面声音
+[set] EntityProjectileComponent.hitGroundSound = string  实体投射物组件：设置命中地面声音
+[get] EntityProjectileComponent.hitParticle: string  实体投射物组件：读取命中粒子
+[set] EntityProjectileComponent.hitParticle = string  实体投射物组件：设置命中粒子
+[get] EntityProjectileComponent.lightningStrikeOnHit: boolean  实体投射物组件：读取闪电打击在命中
+[set] EntityProjectileComponent.lightningStrikeOnHit = boolean  实体投射物组件：设置闪电打击在命中
+[get] EntityProjectileComponent.liquidInertia: number  实体投射物组件：读取液体惯性
+[set] EntityProjectileComponent.liquidInertia = number  实体投射物组件：设置液体惯性
+[get] EntityProjectileComponent.onFireTime: number  实体投射物组件：读取在火焰时间
+[set] EntityProjectileComponent.onFireTime = number  实体投射物组件：设置在火焰时间
+[get] EntityProjectileComponent.owner: Entity  实体投射物组件：读取所属对象
+[set] EntityProjectileComponent.owner = Entity  实体投射物组件：设置所属对象
+[call] EntityProjectileComponent.shoot(velocity: Vector3, options?: ProjectileShootOptions): void  实体投射物组件：发射
+[get] EntityProjectileComponent.shouldBounceOnHit: boolean  实体投射物组件：读取是否应弹跳在命中
+[set] EntityProjectileComponent.shouldBounceOnHit = boolean  实体投射物组件：设置是否应弹跳在命中
+[get] EntityProjectileComponent.stopOnHit: boolean  实体投射物组件：读取停止在命中
+[set] EntityProjectileComponent.stopOnHit = boolean  实体投射物组件：设置停止在命中
+
+## EntityComponent
+[type] EntityComponent  实体组件
+[get] EntityComponent.entity: Entity  实体组件：读取实体
+
+## Component
+[type] Component  组件
+[get] Component.isValid: boolean  组件：读取是否有效
+[get] Component.typeId: string  组件：读取类型标识符

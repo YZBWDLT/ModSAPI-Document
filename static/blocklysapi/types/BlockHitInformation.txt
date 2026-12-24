@@ -1,0 +1,12 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockHitInformation
+[object] BlockHitInformation = { block: Block, face: Direction, faceLocation: Vector3 }  构造方块命中信息
+[get] BlockHitInformation.block: Block  方块命中信息：读取方块
+[set] BlockHitInformation.block = Block  方块命中信息：设置方块
+[get] BlockHitInformation.face: Direction  方块命中信息：读取面
+[set] BlockHitInformation.face = Direction  方块命中信息：设置面
+[get] BlockHitInformation.faceLocation: Vector3  方块命中信息：读取面位置
+[set] BlockHitInformation.faceLocation = Vector3  方块命中信息：设置面位置

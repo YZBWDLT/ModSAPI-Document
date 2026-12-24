@@ -1,0 +1,53 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## WorldAfterEvents
+[type] WorldAfterEvents  世界之后事件
+[event] world.afterEvents.blockExplode.subscribe((event: BlockExplodeAfterEvent) => void)  当方块爆炸之后
+[event] world.afterEvents.buttonPush.subscribe((event: ButtonPushAfterEvent) => void)  当按钮推动之后
+[event] world.afterEvents.dataDrivenEntityTrigger.subscribe((event: DataDrivenEntityTriggerAfterEvent) => void)  当数据驱动实体触发之后
+[event] world.afterEvents.effectAdd.subscribe((event: EffectAddAfterEvent) => void)  当效果添加之后
+[event] world.afterEvents.entityDie.subscribe((event: EntityDieAfterEvent) => void)  当实体死亡之后
+[event] world.afterEvents.entityHealthChanged.subscribe((event: EntityHealthChangedAfterEvent) => void)  当实体生命值已变化之后
+[event] world.afterEvents.entityHitBlock.subscribe((event: EntityHitBlockAfterEvent) => void)  当实体命中方块之后
+[event] world.afterEvents.entityHitEntity.subscribe((event: EntityHitEntityAfterEvent) => void)  当实体命中实体之后
+[event] world.afterEvents.entityHurt.subscribe((event: EntityHurtAfterEvent) => void)  当实体受伤之后
+[event] world.afterEvents.entityLoad.subscribe((event: EntityLoadAfterEvent) => void)  当实体载入之后
+[event] world.afterEvents.entityRemove.subscribe((event: EntityRemoveAfterEvent) => void)  当实体移除之后
+[event] world.afterEvents.entitySpawn.subscribe((event: EntitySpawnAfterEvent) => void)  当实体生成之后
+[event] world.afterEvents.explosion.subscribe((event: ExplosionAfterEvent) => void)  当爆炸之后
+[event] world.afterEvents.gameRuleChange.subscribe((event: GameRuleChangeAfterEvent) => void)  当游戏规则变化之后
+[event] world.afterEvents.itemCompleteUse.subscribe((event: ItemCompleteUseAfterEvent) => void)  当物品完成使用之后
+[event] world.afterEvents.itemReleaseUse.subscribe((event: ItemReleaseUseAfterEvent) => void)  当物品释放使用之后
+[event] world.afterEvents.itemStartUse.subscribe((event: ItemStartUseAfterEvent) => void)  当物品开始使用之后
+[event] world.afterEvents.itemStartUseOn.subscribe((event: ItemStartUseOnAfterEvent) => void)  当物品开始使用在之后
+[event] world.afterEvents.itemStopUse.subscribe((event: ItemStopUseAfterEvent) => void)  当物品停止使用之后
+[event] world.afterEvents.itemStopUseOn.subscribe((event: ItemStopUseOnAfterEvent) => void)  当物品停止使用在之后
+[event] world.afterEvents.itemUse.subscribe((event: ItemUseAfterEvent) => void)  当使用物品之后
+[event] world.afterEvents.leverAction.subscribe((event: LeverActionAfterEvent) => void)  当拉杆操作之后
+[event] world.afterEvents.pistonActivate.subscribe((event: PistonActivateAfterEvent) => void)  当活塞激活之后
+[event] world.afterEvents.playerBreakBlock.subscribe((event: PlayerBreakBlockAfterEvent) => void)  当玩家破坏方块之后
+[event] world.afterEvents.playerButtonInput.subscribe((event: PlayerButtonInputAfterEvent) => void)  当玩家按钮输入之后
+[event] world.afterEvents.playerDimensionChange.subscribe((event: PlayerDimensionChangeAfterEvent) => void)  当玩家维度变化之后
+[event] world.afterEvents.playerEmote.subscribe((event: PlayerEmoteAfterEvent) => void)  当玩家表情动作之后
+[event] world.afterEvents.playerGameModeChange.subscribe((event: PlayerGameModeChangeAfterEvent) => void)  当玩家游戏模式变化之后
+[event] world.afterEvents.playerHotbarSelectedSlotChange.subscribe((event: PlayerHotbarSelectedSlotChangeAfterEvent) => void)  当玩家快捷栏已选槽位变化之后
+[event] world.afterEvents.playerInputModeChange.subscribe((event: PlayerInputModeChangeAfterEvent) => void)  当玩家输入模式变化之后
+[event] world.afterEvents.playerInputPermissionCategoryChange.subscribe((event: PlayerInputPermissionCategoryChangeAfterEvent) => void)  当玩家输入权限分类变化之后
+[event] world.afterEvents.playerInteractWithBlock.subscribe((event: PlayerInteractWithBlockAfterEvent) => void)  当玩家交互带有方块之后
+[event] world.afterEvents.playerInteractWithEntity.subscribe((event: PlayerInteractWithEntityAfterEvent) => void)  当玩家交互带有实体之后
+[event] world.afterEvents.playerInventoryItemChange.subscribe((event: PlayerInventoryItemChangeAfterEvent) => void)  当玩家物品栏物品变化之后
+[event] world.afterEvents.playerJoin.subscribe((event: PlayerJoinAfterEvent) => void)  当玩家加入之后
+[event] world.afterEvents.playerLeave.subscribe((event: PlayerLeaveAfterEvent) => void)  当玩家离开之后
+[event] world.afterEvents.playerPlaceBlock.subscribe((event: PlayerPlaceBlockAfterEvent) => void)  当玩家放置方块之后
+[event] world.afterEvents.playerSpawn.subscribe((event: PlayerSpawnAfterEvent) => void)  当玩家生成之后
+[event] world.afterEvents.pressurePlatePop.subscribe((event: PressurePlatePopAfterEvent) => void)  当压力板弹出之后
+[event] world.afterEvents.pressurePlatePush.subscribe((event: PressurePlatePushAfterEvent) => void)  当压力板推动之后
+[event] world.afterEvents.projectileHitBlock.subscribe((event: ProjectileHitBlockAfterEvent) => void)  当投射物命中方块之后
+[event] world.afterEvents.projectileHitEntity.subscribe((event: ProjectileHitEntityAfterEvent) => void)  当投射物命中实体之后
+[event] world.afterEvents.targetBlockHit.subscribe((event: TargetBlockHitAfterEvent) => void)  当目标方块命中之后
+[event] world.afterEvents.tripWireTrip.subscribe((event: TripWireTripAfterEvent) => void)  当绊线导线绊线之后
+[event] world.afterEvents.weatherChange.subscribe((event: WeatherChangeAfterEvent) => void)  当天气变化之后
+[event] world.afterEvents.worldLoad.subscribe((event: WorldLoadAfterEvent) => void)  当世界载入之后
+[event] world.afterEvents.chatSend.subscribe((event: ChatSendAfterEvent) => void)  当玩家发送公开聊天后

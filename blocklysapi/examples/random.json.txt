@@ -1,0 +1,10 @@
+{
+  "title": "生成随机整数",
+  "source": "{\nconsole.log(\"点数\", mc.randomInt(1, 6));\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

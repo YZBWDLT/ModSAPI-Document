@@ -1,0 +1,159 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+react
+
+## 类 · Component
+[static get] React.Component: any  组件基类
+
+## 类 · PureComponent
+[static get] React.PureComponent: any  纯组件基类
+
+## 类 · ReactRoot
+[call] ReactRoot.close(): void  关闭组件窗口
+[get] ReactRoot.mounted: boolean  窗口是否已挂载
+[get] ReactRoot.ready: Promise<void>  等待窗口就绪
+[call] ReactRoot.render(element: any): ReactRoot  更新组件窗口
+[call] ReactRoot.unmount(): void  卸载组件窗口
+
+## 函数 · cache
+[static call] React.cache(fn: any): any  缓存函数
+
+## 函数 · cacheSignal
+[static call] React.cacheSignal(): any  读取缓存信号
+
+## 函数 · cloneElement
+[static call] React.cloneElement(element: any, props?: any, children?: any): any  复制元素
+
+## 函数 · createContext
+[static call] React.createContext(defaultValue: any): any  创建上下文
+
+## 函数 · createElement
+[function] createElement(type: any, props?: any, element?: any): any  创建组件节点
+[static call] React.createElement(type: any, props?: any, element?: any): any  创建组件节点
+
+## 函数 · createRef
+[static call] React.createRef(): any  创建引用
+
+## 函数 · createRoot
+[function] createRoot(options?: any): ReactRoot  创建组件窗口
+[static call] React.createRoot(options?: any): ReactRoot  创建组件窗口
+
+## 函数 · forwardRef
+[static call] React.forwardRef(render: any): any  转发引用
+
+## 函数 · html
+[static call] React.html(source: string, handlers?: any): any  创建网页片段
+
+## 函数 · isValidElement
+[static call] React.isValidElement(value: any): any  判断是否为元素
+
+## 函数 · lazy
+[static call] React.lazy(load: any): any  延迟加载组件
+
+## 函数 · memo
+[static call] React.memo(component: any, compare?: any): any  缓存组件
+
+## 函数 · render
+[static call] React.render(element: any, options?: any): ReactRoot  显示组件界面
+
+## 函数 · renderApp
+[function] renderApp(element: any, options?: any): ReactRoot  显示组件界面
+
+## 函数 · show
+[static call] React.show(element: any, css?: string, options?: any): ReactRoot  显示样式和动画界面
+
+## 函数 · startTransition
+[static call] React.startTransition(action: any): any  启动过渡
+
+## 变量 · Children
+[static get] React.Children: any  子节点工具
+
+## 变量 · version
+[static get] React.version: any  版本号
+
+## 组件 · Activity
+[static get] React.Activity: any  活动区域
+
+## 组件 · Fragment
+[static get] React.Fragment: any  片段
+
+## 组件 · Profiler
+[static get] React.Profiler: any  性能分析器
+
+## 组件 · StrictMode
+[static get] React.StrictMode: any  严格模式
+
+## 组件 · Suspense
+[static get] React.Suspense: any  等待边界
+
+## Hook · unstable_useCacheRefresh
+[static call] React.unstable_useCacheRefresh(): any  获取刷新缓存函数
+
+## Hook · use
+[static call] React.use(resource: any): any  读取资源
+
+## Hook · useActionState
+[static call] React.useActionState(action: any, initialState: any, permalink?: any): any  管理操作状态
+
+## Hook · useCallback
+[function] useCallback(fn: () => any, deps?: any[]): any  缓存回调函数
+[static call] React.useCallback(fn: () => any, deps?: any[]): any  缓存回调函数
+
+## Hook · useContext
+[static call] React.useContext(context: any): any  读取上下文
+
+## Hook · useDebugValue
+[static call] React.useDebugValue(value: any, format?: any): any  显示调试值
+
+## Hook · useDeferredValue
+[static call] React.useDeferredValue(value: any, initialValue?: any): any  延迟更新值
+
+## Hook · useEffect
+[function] useEffect(fn: () => any, deps?: any[]): void  管理组件副作用
+[static call] React.useEffect(fn: () => any, deps?: any[]): void  管理组件副作用
+
+## Hook · useEffectEvent
+[static call] React.useEffectEvent(callback: any): any  创建副作用事件
+
+## Hook · useId
+[static call] React.useId(): any  生成稳定标识
+
+## Hook · useImperativeHandle
+[static call] React.useImperativeHandle(ref: any, createHandle: any, deps?: any): any  自定义引用
+
+## Hook · useInsertionEffect
+[static call] React.useInsertionEffect(effect: any, deps?: any): any  注册插入副作用
+
+## Hook · useLayoutEffect
+[static call] React.useLayoutEffect(effect: any, deps?: any): any  注册布局副作用
+
+## Hook · useMemo
+[function] useMemo(fn: () => any, deps?: any[]): any  缓存计算结果
+[static call] React.useMemo(fn: () => any, deps?: any[]): any  缓存计算结果
+
+## Hook · useObservable
+[function] useObservable(source: Observable): any  订阅表单变量
+[static call] React.useObservable(source: Observable): any  订阅表单变量
+
+## Hook · useOptimistic
+[static call] React.useOptimistic(state: any, reducer?: any): any  管理乐观更新
+
+## Hook · useReducer
+[function] useReducer(fn: () => any, initial: any): any[]  按操作更新状态
+[static call] React.useReducer(fn: () => any, initial: any): any[]  按操作更新状态
+
+## Hook · useRef
+[function] useRef(initial?: any): any  保存组件引用
+[static call] React.useRef(initial?: any): any  保存组件引用
+
+## Hook · useState
+[function] useState(initial: any): any[]  保存组件状态
+[static call] React.useState(initial: any): any[]  保存组件状态
+
+## Hook · useSyncExternalStore
+[static call] React.useSyncExternalStore(subscribe: any, getSnapshot: any, getServerSnapshot?: any): any  订阅外部数据
+
+## Hook · useTransition
+[static call] React.useTransition(): any  管理过渡状态

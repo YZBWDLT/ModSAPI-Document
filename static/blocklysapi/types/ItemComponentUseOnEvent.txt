@@ -1,0 +1,15 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## ItemComponentUseOnEvent
+[type] ItemComponentUseOnEvent  物品组件使用在事件
+[get] ItemComponentUseOnEvent.source: Entity  物品组件使用在事件：读取来源
+[get] ItemComponentUseOnEvent.usedOnBlockPermutation: BlockPermutation  物品组件使用在事件：读取已使用在方块状态组合
+
+## ItemUseOnEvent
+[type] ItemUseOnEvent  物品使用在事件
+[get] ItemUseOnEvent.block: Block  物品使用在事件：读取方块
+[get] ItemUseOnEvent.blockFace: Direction  物品使用在事件：读取方块面
+[get] ItemUseOnEvent.faceLocation: Vector3  物品使用在事件：读取面位置
+[get] ItemUseOnEvent.itemStack: ItemStack  物品使用在事件：读取物品堆叠

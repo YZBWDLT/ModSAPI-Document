@@ -1,0 +1,42 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## GameRule
+[enum] GameRule.CommandBlockOutput: GameRule  游戏规则：命令方块输出
+[enum] GameRule.CommandBlocksEnabled: GameRule  游戏规则：命令方块已启用
+[enum] GameRule.DoDayLightCycle: GameRule  游戏规则：启用天光照循环
+[enum] GameRule.DoEntityDrops: GameRule  游戏规则：启用实体掉落物
+[enum] GameRule.DoFireTick: GameRule  游戏规则：启用火焰游戏刻
+[enum] GameRule.DoImmediateRespawn: GameRule  游戏规则：启用立即重生
+[enum] GameRule.DoInsomnia: GameRule  游戏规则：启用失眠
+[enum] GameRule.DoLimitedCrafting: GameRule  游戏规则：启用有限合成
+[enum] GameRule.DoMobLoot: GameRule  游戏规则：启用生物战利品
+[enum] GameRule.DoMobSpawning: GameRule  游戏规则：启用生物生成
+[enum] GameRule.DoTileDrops: GameRule  游戏规则：启用方块掉落物
+[enum] GameRule.DoWeatherCycle: GameRule  游戏规则：启用天气循环
+[enum] GameRule.DrowningDamage: GameRule  游戏规则：溺水伤害
+[enum] GameRule.FallDamage: GameRule  游戏规则：摔落伤害
+[enum] GameRule.FireDamage: GameRule  游戏规则：火焰伤害
+[enum] GameRule.FreezeDamage: GameRule  游戏规则：冻结伤害
+[enum] GameRule.FunctionCommandLimit: GameRule  游戏规则：函数命令限制
+[enum] GameRule.KeepInventory: GameRule  游戏规则：保留物品栏
+[enum] GameRule.MaxCommandChainLength: GameRule  游戏规则：最大命令连锁长度
+[enum] GameRule.MobGriefing: GameRule  游戏规则：生物破坏环境
+[enum] GameRule.NaturalRegeneration: GameRule  游戏规则：自然再生
+[enum] GameRule.PlayersSleepingPercentage: GameRule  游戏规则：玩家睡眠百分比
+[enum] GameRule.ProjectilesCanBreakBlocks: GameRule  游戏规则：投射物可否破坏方块
+[enum] GameRule.Pvp: GameRule  游戏规则：玩家互相伤害
+[enum] GameRule.RandomTickSpeed: GameRule  游戏规则：随机游戏刻速度
+[enum] GameRule.RecipesUnlock: GameRule  游戏规则：配方解锁
+[enum] GameRule.RespawnBlocksExplode: GameRule  游戏规则：重生方块爆炸
+[enum] GameRule.SendCommandFeedback: GameRule  游戏规则：发送命令反馈
+[enum] GameRule.ShowBorderEffect: GameRule  游戏规则：显示边界效果
+[enum] GameRule.ShowCoordinates: GameRule  游戏规则：显示坐标
+[enum] GameRule.ShowDaysPlayed: GameRule  游戏规则：显示天已游玩
+[enum] GameRule.ShowDeathMessages: GameRule  游戏规则：显示死亡消息
+[enum] GameRule.ShowRecipeMessages: GameRule  游戏规则：显示配方消息
+[enum] GameRule.ShowTags: GameRule  游戏规则：显示标签
+[enum] GameRule.SpawnRadius: GameRule  游戏规则：生成半径
+[enum] GameRule.TntExplodes: GameRule  游戏规则：炸药爆炸
+[enum] GameRule.TntExplosionDropDecay: GameRule  游戏规则：炸药爆炸掉落衰减

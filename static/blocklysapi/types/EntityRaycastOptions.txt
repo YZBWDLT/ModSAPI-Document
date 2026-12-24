@@ -1,0 +1,53 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## EntityRaycastOptions
+[object] EntityRaycastOptions = { excludeFamilies?: string[], excludeGameModes?: GameMode[], excludeNames?: string[], excludeTags?: string[], excludeTypes?: string[], families?: string[], gameMode?: GameMode, maxHorizontalRotation?: number, maxLevel?: number, maxVerticalRotation?: number, minHorizontalRotation?: number, minLevel?: number, minVerticalRotation?: number, name?: string, propertyOptions?: EntityQueryPropertyOptions[], scoreOptions?: EntityQueryScoreOptions[], tags?: string[], type?: string, ignoreBlockCollision?: boolean, includeLiquidBlocks?: boolean, includePassableBlocks?: boolean, maxDistance?: number }  构造实体射线检测选项
+[get] EntityRaycastOptions.ignoreBlockCollision: boolean  实体射线检测选项：读取忽略方块碰撞
+[set] EntityRaycastOptions.ignoreBlockCollision = boolean  实体射线检测选项：设置忽略方块碰撞
+[get] EntityRaycastOptions.includeLiquidBlocks: boolean  实体射线检测选项：读取包含液体方块
+[set] EntityRaycastOptions.includeLiquidBlocks = boolean  实体射线检测选项：设置包含液体方块
+[get] EntityRaycastOptions.includePassableBlocks: boolean  实体射线检测选项：读取包含可穿过方块
+[set] EntityRaycastOptions.includePassableBlocks = boolean  实体射线检测选项：设置包含可穿过方块
+[get] EntityRaycastOptions.maxDistance: number  实体射线检测选项：读取最大距离
+[set] EntityRaycastOptions.maxDistance = number  实体射线检测选项：设置最大距离
+
+## EntityFilter
+[object] EntityFilter = { excludeFamilies?: string[], excludeGameModes?: GameMode[], excludeNames?: string[], excludeTags?: string[], excludeTypes?: string[], families?: string[], gameMode?: GameMode, maxHorizontalRotation?: number, maxLevel?: number, maxVerticalRotation?: number, minHorizontalRotation?: number, minLevel?: number, minVerticalRotation?: number, name?: string, propertyOptions?: EntityQueryPropertyOptions[], scoreOptions?: EntityQueryScoreOptions[], tags?: string[], type?: string }  构造实体筛选
+[get] EntityFilter.excludeFamilies: string[]  实体筛选：读取排除族
+[set] EntityFilter.excludeFamilies = string[]  实体筛选：设置排除族
+[get] EntityFilter.excludeGameModes: GameMode[]  实体筛选：读取排除游戏模式
+[set] EntityFilter.excludeGameModes = GameMode[]  实体筛选：设置排除游戏模式
+[get] EntityFilter.excludeNames: string[]  实体筛选：读取排除名称
+[set] EntityFilter.excludeNames = string[]  实体筛选：设置排除名称
+[get] EntityFilter.excludeTags: string[]  实体筛选：读取排除标签
+[set] EntityFilter.excludeTags = string[]  实体筛选：设置排除标签
+[get] EntityFilter.excludeTypes: string[]  实体筛选：读取排除类型
+[set] EntityFilter.excludeTypes = string[]  实体筛选：设置排除类型
+[get] EntityFilter.families: string[]  实体筛选：读取族
+[set] EntityFilter.families = string[]  实体筛选：设置族
+[get] EntityFilter.gameMode: GameMode  实体筛选：读取游戏模式
+[set] EntityFilter.gameMode = GameMode  实体筛选：设置游戏模式
+[get] EntityFilter.maxHorizontalRotation: number  实体筛选：读取最大水平转角
+[set] EntityFilter.maxHorizontalRotation = number  实体筛选：设置最大水平转角
+[get] EntityFilter.maxLevel: number  实体筛选：读取最大等级
+[set] EntityFilter.maxLevel = number  实体筛选：设置最大等级
+[get] EntityFilter.maxVerticalRotation: number  实体筛选：读取最大垂直转角
+[set] EntityFilter.maxVerticalRotation = number  实体筛选：设置最大垂直转角
+[get] EntityFilter.minHorizontalRotation: number  实体筛选：读取最小水平转角
+[set] EntityFilter.minHorizontalRotation = number  实体筛选：设置最小水平转角
+[get] EntityFilter.minLevel: number  实体筛选：读取最小等级
+[set] EntityFilter.minLevel = number  实体筛选：设置最小等级
+[get] EntityFilter.minVerticalRotation: number  实体筛选：读取最小垂直转角
+[set] EntityFilter.minVerticalRotation = number  实体筛选：设置最小垂直转角
+[get] EntityFilter.name: string  实体筛选：读取名称
+[set] EntityFilter.name = string  实体筛选：设置名称
+[get] EntityFilter.propertyOptions: EntityQueryPropertyOptions[]  实体筛选：读取属性选项
+[set] EntityFilter.propertyOptions = EntityQueryPropertyOptions[]  实体筛选：设置属性选项
+[get] EntityFilter.scoreOptions: EntityQueryScoreOptions[]  实体筛选：读取分数选项
+[set] EntityFilter.scoreOptions = EntityQueryScoreOptions[]  实体筛选：设置分数选项
+[get] EntityFilter.tags: string[]  实体筛选：读取标签
+[set] EntityFilter.tags = string[]  实体筛选：设置标签
+[get] EntityFilter.type: string  实体筛选：读取类型
+[set] EntityFilter.type = string  实体筛选：设置类型

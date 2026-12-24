@@ -1,0 +1,3 @@
+{
+player.teleport({x: 0, y: 80, z: 0}, {dimension: player.dimension});
+}

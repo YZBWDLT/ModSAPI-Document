@@ -1,0 +1,26 @@
+BlocklySAPI 0.1.0 · 网易基岩版 1.21.130 · 游戏内编辑器
+签名只说明类型。源码用 JS/JSX，不写类型标注。问号代表可省略。实例成员必须在对象上调用。
+以下为编辑器索引，包含类型、枚举、属性和重载。按运行场景核对权限、对象与客户端支持。
+
+## BlockCustomComponent
+[object] BlockCustomComponent = { beforeOnPlayerPlace?: (arg0: BlockComponentPlayerPlaceBeforeEvent, arg1: CustomComponentParameters) => void, onBreak?: (arg0: BlockComponentBlockBreakEvent, arg1: CustomComponentParameters) => void, onEntityFallOn?: (arg0: BlockComponentEntityFallOnEvent, arg1: CustomComponentParameters) => void, onPlace?: (arg0: BlockComponentOnPlaceEvent, arg1: CustomComponentParameters) => void, onPlayerBreak?: (arg0: BlockComponentPlayerBreakEvent, arg1: CustomComponentParameters) => void, onPlayerInteract?: (arg0: BlockComponentPlayerInteractEvent, arg1: CustomComponentParameters) => void, onRandomTick?: (arg0: BlockComponentRandomTickEvent, arg1: CustomComponentParameters) => void, onStepOff?: (arg0: BlockComponentStepOffEvent, arg1: CustomComponentParameters) => void, onStepOn?: (arg0: BlockComponentStepOnEvent, arg1: CustomComponentParameters) => void, onTick?: (arg0: BlockComponentTickEvent, arg1: CustomComponentParameters) => void }  构造方块自定义组件
+[get] BlockCustomComponent.beforeOnPlayerPlace: (arg0: BlockComponentPlayerPlaceBeforeEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取之前在玩家放置
+[set] BlockCustomComponent.beforeOnPlayerPlace = (arg0: BlockComponentPlayerPlaceBeforeEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置之前在玩家放置
+[get] BlockCustomComponent.onBreak: (arg0: BlockComponentBlockBreakEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在破坏
+[set] BlockCustomComponent.onBreak = (arg0: BlockComponentBlockBreakEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在破坏
+[get] BlockCustomComponent.onEntityFallOn: (arg0: BlockComponentEntityFallOnEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在实体摔落在
+[set] BlockCustomComponent.onEntityFallOn = (arg0: BlockComponentEntityFallOnEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在实体摔落在
+[get] BlockCustomComponent.onPlace: (arg0: BlockComponentOnPlaceEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在放置
+[set] BlockCustomComponent.onPlace = (arg0: BlockComponentOnPlaceEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在放置
+[get] BlockCustomComponent.onPlayerBreak: (arg0: BlockComponentPlayerBreakEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在玩家破坏
+[set] BlockCustomComponent.onPlayerBreak = (arg0: BlockComponentPlayerBreakEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在玩家破坏
+[get] BlockCustomComponent.onPlayerInteract: (arg0: BlockComponentPlayerInteractEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在玩家交互
+[set] BlockCustomComponent.onPlayerInteract = (arg0: BlockComponentPlayerInteractEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在玩家交互
+[get] BlockCustomComponent.onRandomTick: (arg0: BlockComponentRandomTickEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在随机游戏刻
+[set] BlockCustomComponent.onRandomTick = (arg0: BlockComponentRandomTickEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在随机游戏刻
+[get] BlockCustomComponent.onStepOff: (arg0: BlockComponentStepOffEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在步长关闭
+[set] BlockCustomComponent.onStepOff = (arg0: BlockComponentStepOffEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在步长关闭
+[get] BlockCustomComponent.onStepOn: (arg0: BlockComponentStepOnEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在步长在
+[set] BlockCustomComponent.onStepOn = (arg0: BlockComponentStepOnEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在步长在
+[get] BlockCustomComponent.onTick: (arg0: BlockComponentTickEvent, arg1: CustomComponentParameters) => void  方块自定义组件：读取在游戏刻
+[set] BlockCustomComponent.onTick = (arg0: BlockComponentTickEvent, arg1: CustomComponentParameters) => void  方块自定义组件：设置在游戏刻

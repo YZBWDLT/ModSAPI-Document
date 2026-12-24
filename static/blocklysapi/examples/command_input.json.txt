@@ -1,0 +1,10 @@
+{
+  "title": "指令传话",
+  "source": "{\nconst note = input().trim();\nplayer.sendMessage(note || \"你好，\" + player.name + \"！\");\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}

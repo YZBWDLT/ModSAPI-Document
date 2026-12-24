@@ -1,0 +1,10 @@
+{
+  "title": "背包面包计数",
+  "source": "{\nconst bag = player.getComponent(\"minecraft:inventory\")?.container;\nif (bag) {\n    let count = 0;\n    for (let slot = 0; slot < bag.size; slot++) {\n        const stack = bag.getItem(slot);\n        if (stack?.typeId === \"minecraft:bread\") count += stack.amount;\n    }\n    player.sendMessage(\"还剩 \" + count + \" 个面包\");\n}\n}\n",
+  "workspace": {
+    "schema": 1,
+    "counter": 0,
+    "nodes": {}
+  },
+  "mode": "js"
+}
