@@ -1,17 +1,35 @@
 ---
-title: 界面模块
+title: FormUI
+sidebar_label: FormUI
+sidebar_position: 1
 ---
 
-# 界面模块
+# FormUI
 
-界面功能已整合到 ModSAPI.ui。通过 [client.ui](../../packs/client/apis/manager.md#ui) 或 [system.ui](../../packs/server/reference/System.md#ui) 使用现有运行时，不需要额外注册系统。
+FormUI 是网易《我的世界》ModSDK 的 Python 界面库。它包含行为包、资源包和开发时使用的编译工具。可以单独接入模组，不需要安装 ModSAPI。
 
-[完整教程与示例](../../packs/guides/managed-ui.md) · [界面模块全部类型](../../packs/ui/intro.md)
+[源码仓库](https://github.com/jincarrot/FormUI) · [快速接入](quickstart.md) · [示例工程](examples.md) · [许可协议](https://github.com/jincarrot/FormUI/blob/main/LICENSE)
 
-```python
-from ModSAPI.ui import Form, Observable, Control, Theme
-```
+## 选择开发方式
 
-服务端显示表单时传入 [Player](../../packs/server/apis/player.md) 对象；客户端省略目标时使用本地玩家。关闭结果通过 player 属性取得包装对象。
+| 你的界面 | 从这里开始 |
+| --- | --- |
+| 客户端设置、服务端菜单、玩家间同步的表单 | [Form 与 Observable](api-design.md) |
+| 背包、筛选列表、网格布局或自定义控件 | [ListView](listview.md) · [主题和网格](themes-grid.md) · [组合控件](group-controls.md) |
+| 组件状态、自绘文字、物品、CSS 布局、动画和着色器 | [FormUI React](react.md) |
+| 减少进入页面时逐个创建控件的开销 | [预编译 React 组件](react-compiled.md) · [预编译表单](compiled-forms.md) |
+| 已有 JSX、TSX 和 CSS | [用 Skill 移植到 Python](skill-usage.md) · [JSX 转换库](jsx.md) |
 
-[Form](../../packs/ui/reference/Form.md) · [Observable](../../packs/ui/reference/Observable.md) · [Control](../../packs/ui/reference/Control.md) · [Theme](../../packs/ui/reference/Theme.md)
+## 开发与发布
+
+开发过程中可以直接通过 `React.show()` 查看组件。发布时推荐预编译。工具在桌面 Python 中载入同一个组件，按指定的尺寸和交互状态统计所需控件，把模板写入 JSON UI，并转换本地图片。游戏端继续使用原 Python 文件处理状态、布局、动画和事件。屏幕尺寸变化、文本换行和新增数据仍可触发动态补建。
+
+FormUI React 实现了常用的 HTML、CSS 和组件接口。涉及浏览器专用行为或第三方组件的 JavaScript 逻辑时，先核对[样式和交互支持范围](react.md)，再决定哪些部分需要移植。
+
+## 与 ModSAPI.ui 的关系
+
+本站同时收录了 ModSAPI 内置的界面模块。已有 `client.ui`、`system.ui` 或 `from ModSAPI.ui import Form` 的项目，请参阅 [ModSAPI.ui 接口](../../packs/ui/intro.md)和[界面管理教程](../../packs/guides/managed-ui.md)。本节以下页面采用独立库的导入路径和玩家参数。
+
+## 许可
+
+允许在免费或收费作品中嵌入 FormUI。允许修改及免费再分发，禁止售卖库本身、修改版或变相付费分发。欢迎自愿署名。第三方字体等资源遵循各自许可。

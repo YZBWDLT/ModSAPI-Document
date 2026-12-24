@@ -1,0 +1,21 @@
+{
+    "ui_defs": [
+        "ui/samples.json",
+        "ui/formui_generated/fui_generated_examples/item_list.json",
+        "ui/formui_generated/fui_generated_examples/attack.json",
+        "ui/formui_generated/react/fui_showcase.json"
+    ],
+    "materials": {
+        "fui_showcase_aurora:fui_react_label": {
+            "samplerStates": [
+                {
+                    "samplerIndex": 0,
+                    "textureWrap": "Clamp",
+                    "textureFilter": "Bilinear"
+                }
+            ],
+            "vertexShader": "shaders/glsl/fui_showcase_aurora.vertex",
+            "fragmentShader": "shaders/glsl/fui_showcase_aurora.fragment"
+        }
+    }
+}

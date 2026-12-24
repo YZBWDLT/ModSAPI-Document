@@ -5,6 +5,8 @@ title: 界面与主题表单
 
 # 界面与主题表单
 
+单独使用 FormUI 库的项目，请查看 [FormUI 独立库文档](../../extra_lib/FormUI/intro.md)和[示例工程](../../extra_lib/FormUI/examples.md)。
+
 入口：[client.ui](../client/apis/manager.md#ui)、[system.ui](../server/reference/System.md#ui) 和 ModSAPI.ui。视图、控件、主题、状态和组合表单共用现有运行时。
 
 [视图与生命周期](../guides/managed-ui.md) · [布局与控件](../guides/ui-layout-and-widgets.md) · [选择控件与小地图](../guides/ui-choices-and-minimap.md) · [模型与图片](../guides/ui-models-and-images.md) · [原生抬头显示与原版界面](../guides/ui-native-hud-and-screens.md) · [组合表单](../guides/themed-forms.md) · [动画与跟随界面](../guides/ui-animation-and-hud.md) · [自定义模板](../guides/ui-custom-controls.md)
