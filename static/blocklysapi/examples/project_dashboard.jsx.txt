@@ -3,32 +3,62 @@ const KEY = "bs_demo:tide_hud_v1";
 const defaultPrefs = {right:false, position:true, warnings:true, fast:false};
 let root;
 const css = `
-.tide, .tide-settings { font-size:10px; color:#e5fcff; background:rgba(11,26,42,.94);
-  border:1px solid #427888; border-radius:7px; box-sizing:border-box; }
-.tide { width:148px; height:77px; padding:4px 7px; }
-.tide .rail { display:flex; align-items:center; gap:4px; height:16px; }
-.tide .track { width:70px; height:4px; background:#314b60; }
-.tide .unit { width:24px; color:#90c4cf; }
-.tide .value { font-size:9px; }
-.tide .loc { color:#a7c4dc; font-size:9px; }
-.tide .alert { color:#ff957e; }
-.tide-settings { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
-  width:324px; height:188px; padding:10px; background:#101f35; }
-.tide-settings .strip { height:25px; display:flex; align-items:center; gap:5px; }
-.tide-settings .title { font-size:14px; color:#85f3d5; }
-.tide-settings .pair { display:flex; align-items:center; gap:12px; height:96px; }
-.tide .grow, .tide-settings .grow { flex:1; }
-.tide .aqua { color:#85f3d5; }
-.tide-settings .hint { height:17px; font-size:9px; color:#bad8ec; }
-.tide button, .tide-settings button { color:#dff8ff; background:#253e57;
-  border:0; border-radius:4px; height:21px; padding:0 5px; font-size:10px; }
-.tide button { width:26px; height:15px; font-size:9px; padding:0; }
-.tide-settings .option { width:138px; margin-bottom:2px; }
-.tide-settings .enabled { background:#195457; color:#9af6db; }
-.tide-settings .apply { background:#85f3d5; color:#11283b; }
-.tide button:hover, .tide-settings button:hover { background:#3b6584; color:white; }
-.tide button:active, .tide-settings button:active { background:#156370; }
-@media (max-width:335px),(max-height:202px) { .tide-settings { transform:translate(-50%,-50%) scale(.79); } }
+.tide, .tide * { box-sizing:border-box; }
+.tide { color:#f6fbff; font-family:"Noto Sans SC","Microsoft YaHei",sans-serif; font-size:10px; line-height:1.3; }
+.tide img { display:block; flex-shrink:0; pointer-events:none; }
+.tide button { padding:0; display:flex; align-items:center; justify-content:center; color:inherit;
+  background:transparent; border:0; font-family:inherit; font-size:10px; cursor:pointer; transition:background-color .16s; }
+.tide .row { display:flex; align-items:center; }
+.tide .grow { flex:1; }
+.tide .muted { color:#c5d2e1; }
+.tide .fine { font-size:9px; }
+.tide .circle { width:23px; height:23px; background:rgba(232,247,255,.1); border-radius:12px; }
+.tide .circle:hover, .tide .reset:hover, .tide .choice:hover { background:rgba(226,246,255,.19); }
+.tide .rim { position:absolute; left:-1px; top:-1px; width:418px; height:226px; }
+.tide.drawer { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:418px; height:226px; border-radius:20px; background:rgba(12,26,48,.62);
+  border:1px solid rgba(231,250,255,.26); backdrop-filter:blur(10px); padding:0 18px; }
+.tide .top { height:45px; gap:8px; }
+.tide .brand { font-size:16px; font-weight:600; letter-spacing:1px; }
+.tide .brandline { width:1px; height:11px; background:rgba(215,232,255,.32); }
+.tide .body { height:130px; gap:22px; }
+.tide .side { width:174px; }
+.tide .setting { width:174px; height:32px; gap:8px; border-radius:8px; text-align:left; }
+.tide .setting:hover { background:rgba(227,249,255,.07); }
+.tide .setting .name { text-align:left; font-size:11px; }
+.tide .options { background:rgba(3,13,33,.35); border-radius:8px; padding:2px; gap:1px; }
+.tide .choice { width:34px; height:19px; border-radius:6px; font-size:9px; color:#c5d2e1; }
+.tide .current { color:#adffef; background:rgba(123,255,225,.18); font-weight:600; }
+.tide .switch { display:flex; align-items:center; width:26px; height:15px; padding:2px;
+  background:rgba(210,226,249,.26); border-radius:8px; transition:background-color .18s; }
+.tide .knob { width:11px; height:11px; border-radius:6px; background:white; transition:transform .18s; }
+.tide .on { background:#77e6ce; }
+.tide .on .knob { background:#113637; transform:translateX(11px); }
+.tide .foot { height:41px; margin-top:8px; border-top:1px solid rgba(223,245,255,.16); gap:10px; }
+.tide .reset { height:24px; gap:4px; border-radius:9px; color:#e3eff8; padding:0 4px; }
+.tide .apply { width:102px; height:27px; border-radius:14px; gap:7px; font-weight:600; color:#0a3338; background:#86f1db; }
+.tide .apply:hover { background:#b0fff1; }
+.tide .apply:active { background:#63d8c4; }
+.tide .card { position:relative; width:182px; height:126px; background:rgba(10,27,46,.62);
+  border-radius:13px; border:1px solid rgba(201,241,255,.24); }
+.tide .sea { position:absolute; left:0; top:0; width:180px; height:56px; }
+.tide .card-head { position:relative; height:56px; padding:6px 11px 0; }
+.tide .clock { height:26px; line-height:26px; font-size:21px; font-weight:600; }
+.tide .place { height:14px; gap:4px; color:#e2f5ff; font-size:9px; }
+.tide .menu { position:absolute; top:6px; right:6px; width:19px; height:19px; background:rgba(8,24,45,.48); }
+.tide .metric { height:19px; gap:6px; margin:0 10px; }
+.tide .track { height:4px; width:73px; border-radius:2px; background:rgba(217,234,255,.15); }
+.tide .fill { height:4px; border-radius:2px; transition:width .25s; }
+.tide .total { width:36px; text-align:right; font-size:9px; }
+.tide .meta { height:26px; margin:4px 10px 0; gap:5px; border-top:1px solid rgba(220,245,255,.15);
+  color:#e7f4ff; font-size:9px; }
+.tide .axis { color:#97b8cb; font-size:8px; }
+.tide .alert { color:#ffc0ad; }
+.tide.hud { width:182px; height:126px; transform-origin:0 0; transform:scale(.82); }
+.tide.hud .card { backdrop-filter:blur(7px); background:rgba(9,24,44,.71); }
+@media (max-width:437px),(max-height:243px) { .tide.drawer { transform:translate(-50%,-50%) scale(.83); } }
+@media (max-width:363px),(max-height:202px) { .tide.drawer { transform:translate(-50%,-50%) scale(.71); } }
+@media (max-width:310px),(max-height:169px) { .tide.drawer { transform:translate(-50%,-50%) scale(.60); } }
 `;
 
 function settings() {
@@ -67,29 +97,35 @@ function snapshot() {
         const dim = player.dimension.id;
         const place = dim === "minecraft:nether" ? "下界" : dim === "minecraft:the_end" ? "末地" : "主世界";
         const {x,y,z} = player.location;
-        const coords = [x,y,z].map(Math.floor).join(" ");
+        const coords = [x,y,z].map(Math.floor);
+        const bearing = Math.round(yaw/45)*45 + 180;
         const warn = hp && hp[0] <= hp[1]*.3 ? "生命偏低" :
             hunger && hunger[0] <= 6 ? "需要进食" : free === 0 ? "背包已满" : "";
-        return {hp, hunger, free, facing, place, coords, warn, time:clock(), level:player.level};
+        return {hp, hunger, free, facing, bearing, place, coords, warn, time:clock(), level:player.level};
     } catch {
         return null;
     }
 }
 
-function Metric({name, value, color}) {
+const art = "textures/ui/blocklysapi/tide/";
+function Glyph({name, size=13, angle=0}) {
+    return <img src={art+name} style={{width:size, height:size, transform:"rotate("+angle+"deg)"}} />;
+}
+
+function Metric({icon, label, value, color}) {
     const percent = value ? Math.min(100, Math.max(0, Math.round(value[0]*100/value[1]))) : 0;
-    return <div className="rail">
-        <span className="unit">{name}</span>
-        <div className="track"><div style={{width:percent+"%", height:4, background:color}} /></div>
-        <span className="value">{value ? value.join("/") : "—"}</span>
+    return <div className="row metric">
+        <Glyph name={icon} size={11} />
+        <span>{label}</span>
+        <div className="track"><div className="fill" style={{width:percent+"%",background:color}} /></div>
+        <span className="total">{value ? value.join(" / ") : "—"}</span>
     </div>;
 }
 
 function Gauge({prefs, live}) {
     const [data,setData] = useState(snapshot);
     useEffect(() => {
-        if (!live) return;
-        let last = "";
+        let last = JSON.stringify(data);
         const id = system.runInterval(() => {
             const current = snapshot();
             const encoded = JSON.stringify(current);
@@ -99,28 +135,50 @@ function Gauge({prefs, live}) {
             }
         }, prefs.fast ? 10 : 30);
         return () => system.clearRun(id);
-    }, [live, prefs.fast]);
-    if (!data) return <div className="tide">等候玩家数据…</div>;
+    }, [prefs.fast]);
+    if (!data) return <div className="card"><div className="row card-head">等候玩家数据…</div></div>;
     const low = prefs.warnings && data.warn;
-    return <div className="tide">
-        <div className="rail">
-            <span className="aqua">{data.time}</span>
-            <span className={low ? "alert grow" : "grow"}>{low || data.place + " · " + data.facing}</span>
-            {live && <button onClick={configure}>设置</button>}
+    const hour = Number(data.time.slice(0,2));
+    const long = data.coords.join("").length > 15;
+    return <div className="card">
+        <img className="sea" src={art+(hour >= 18 || hour < 6 ? "night" : "day")} />
+        <div className="card-head">
+            <div className="clock">{data.time}</div>
+            <div className="row place">
+                {low ? <span className="alert">{low}</span> : <span>{data.place}</span>}
+                <Glyph name="nav" size={8} angle={data.bearing} />
+                <span>{data.facing}</span>
+            </div>
+            {live && <button className="circle menu" title="设置仪表" onClick={configure}><Glyph name="more" /></button>}
         </div>
-        <Metric name="生命" value={data.hp} color="#ff957e" />
-        <Metric name="饥饿" value={data.hunger} color="#f9cd7b" />
-        <div className="rail loc">{prefs.position ? data.coords + " · " + data.facing :
-            "背包余 " + (data.free ?? "—") + " 格 · 等级 " + data.level}</div>
+        <Metric icon="health" label="生命" value={data.hp} color="#ff94a3" />
+        <Metric icon="food" label="饥饿" value={data.hunger} color="#ffd096" />
+        {prefs.position ? <div className="row meta" style={{gap:long?2:10,fontSize:long?8:9}}>
+            <Glyph name="pin" size={10} />
+            {["X","Y","Z"].map((key,i) => <div className="row" key={key} style={{gap:2}}>
+                <span className="axis">{key}</span><span>{data.coords[i]}</span>
+            </div>)}
+        </div> : <div className="row meta">
+            <Glyph name="bag" size={11} />
+            <span className="grow">{"背包剩余 "+(data.free ?? "—")+" 格"}</span>
+            <span>{"等级 "+data.level}</span>
+        </div>}
     </div>;
 }
 
 function Settings() {
     const [prefs,set] = useState(settings);
     const [error,say] = useState("");
-    function option(id, title) {
-        return <button className={prefs[id] ? "option enabled" : "option"}
-            onClick={() => set(prev => ({...prev, [id]:!prev[id]}))}>{title} · {prefs[id] ? "开" : "关"}</button>;
+    function option(id, icon, label) {
+        return <button className="setting" onClick={() => set(prev => ({...prev,[id]:!prev[id]}))}>
+            <Glyph name={icon} />
+            <span className="grow name">{label}</span>
+            <div className={prefs[id] ? "switch on" : "switch"}><div className="knob" /></div>
+        </button>;
+    }
+    function side(right) {
+        return <button className={prefs.right === right ? "choice current" : "choice"}
+            onClick={() => set(prev => ({...prev,right}))}>{right ? "右侧" : "左侧"}</button>;
     }
     function apply() {
         try {
@@ -131,24 +189,37 @@ function Settings() {
         root.close();
         mountLater(prefs, 5);
     }
-    return <div className="tide-settings">
-        <div className="strip">
-            <span className="title grow">潮汐 · 生存仪表</span>
-            <button onClick={() => root.close()}>关闭仪表</button>
+    return <div className="tide drawer">
+        <img className="rim" src={art+"glass"} />
+        <div className="row top">
+            <Glyph name="mark" size={21} />
+            <span className="brand">潮汐</span>
+            <div className="brandline" />
+            <span className="muted grow">生存仪表</span>
+            <button className="circle" title="关闭仪表" onClick={() => root.close()}><Glyph name="close" size={12} /></button>
         </div>
-        <div className="pair">
+        <div className="row body">
             <Gauge prefs={prefs} live={false} />
-            <div>
-                {option("right","靠右显示")}
-                {option("position","坐标替代背包")}
-                {option("warnings","低值警示")}
-                {option("fast","快速刷新")}
+            <div className="side">
+                <div className="row setting">
+                    <Glyph name="side" />
+                    <span className="grow name">显示位置</span>
+                    <div className="row options">{side(false)}{side(true)}</div>
+                </div>
+                {option("position","pin","显示坐标")}
+                {option("warnings","bell","低值提醒")}
+                {option("fast","fast","快速刷新")}
             </div>
         </div>
-        <div className="hint">{error || "请在 5 秒内回到游戏画面。点击仪表右侧的设置可重新调整。"}</div>
-        <div className="strip">
-            <button onClick={() => set({...defaultPrefs})}>恢复默认</button>
-            <button className="apply grow" onClick={apply}>保存并在 5 秒后显示</button>
+        <div className="row foot">
+            <button className="reset" onClick={() => { set({...defaultPrefs}); say(""); }}>
+                <Glyph name="reset" size={12} /><span>恢复默认</span>
+            </button>
+            <div className="grow" />
+            <span className={error?"fine alert":"fine muted"}>{error || "启用后请在 5 秒内返回游戏"}</span>
+            <button className="apply" onClick={apply}>
+                <span>保存并启用</span><Glyph name="next" size={12} />
+            </button>
         </div>
     </div>;
 }
@@ -168,8 +239,8 @@ function mountLater(prefs, seconds) {
             return;
         }
         system.clearRun(task);
-        root = React.show(<Gauge prefs={prefs} live={true} />, css, {
-            combineUI:true, width:148, height:77, offset:[prefs.right ? "23%" : "-23%", "-23%"]
+        root = React.show(<div className="tide hud"><Gauge prefs={prefs} live={true} /></div>, css, {
+            combineUI:true, width:150, height:104, offset:[prefs.right ? "22%" : "-22%", "-19%"]
         });
     },20);
 }
