@@ -5,9 +5,10 @@ const editor = byId('editor')
 const output = byId('output')
 const files = {...sample}
 let source = 'jsx'
-let view = 'json'
+let view = 'preview'
 let result = null
 let timer
+const preview = createPreview()
 
 function updateLines() {
     const lines = editor.value.split('\n').length
@@ -54,7 +55,15 @@ function highlight(text) {
 }
 
 function renderOutput() {
-    if (!result) return
+    const show = view === 'preview'
+    const active = show && !!result
+    byId('copy').hidden = show
+    byId('restart').hidden = !show
+    byId('restart').disabled = !result
+    byId('preview').hidden = !active
+    output.hidden = active
+    if (!active) preview.collapse()
+    if (!result || show) return
     const name = result.namespace
     if (view === 'python') {
         const hud = byId('hud').checked ? 'True' : 'False'
@@ -93,6 +102,8 @@ function selectView(name) {
 function showError(error) {
     result = null
     output.closest('.pane').classList.add('error')
+    preview.clear()
+    renderOutput()
     output.textContent = error.message
     byId('status').textContent = '转换失败'
     byId('size').textContent = ''
@@ -111,6 +122,7 @@ function convert() {
         byId('status').textContent = '已转换 · ' + result.entry + ' · ' + result.components.length + ' 个组件'
         byId('copy').disabled = byId('save').disabled = false
         output.closest('.pane').classList.remove('error')
+        preview.load(JSON.parse(result.jsonUI.content.controls[0].react_data.text.slice(6)))
         renderOutput()
     } catch (error) {
         showError(error)
@@ -147,6 +159,7 @@ byId('guide').onclick = () => {
     output.scrollIntoView({block: 'nearest'})
 }
 byId('hud').onchange = () => selectView('python')
+byId('restart').onclick = () => preview.reset()
 byId('reset').onclick = () => {
     if ((files.jsx !== sample.jsx || files.css !== sample.css) &&
         !confirm('恢复示例会替换当前 JSX 和 CSS，确定继续吗？')) return
@@ -154,7 +167,8 @@ byId('reset').onclick = () => {
     byId('namespace').value = 'fui_profile'
     byId('hud').checked = false
     selectSource('jsx')
-    selectView('json')
+    selectView('preview')
+    preview.clear()
     convert()
 }
 byId('open').onclick = () => byId('file').click()

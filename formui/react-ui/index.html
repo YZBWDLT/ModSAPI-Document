@@ -3,16 +3,17 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <title>FormUI · JSX 转换器</title>
     <link rel="stylesheet" href="editor.css">
     <script defer src="formui-react.js"></script>
     <script defer src="example/profile.js"></script>
+    <script defer src="stage.js"></script>
     <script defer src="editor.js"></script>
 </head>
 <body>
     <header>
-        <a class="brand" href="/formui/"><img src="/img/formui-pixel.svg" alt="" width="40" height="40">FormUI</a>
+        <a class="brand" href="/formui/"><img src="../../img/formui-pixel.svg" alt="" width="40" height="40">FormUI</a>
         <span class="rule"></span><h1>JSX 转换器</h1>
         <nav><a href="/docs/extra_lib/FormUI/jsx/" target="_blank">使用说明 ↗</a>
             <a class="download" href="formui-react.js" download>下载 JS 库</a></nav>
@@ -41,14 +42,55 @@
                 </div>
                 <div class="foot"><span id="cursor"></span><span id="format">React JSX</span></div>
             </section>
-            <section class="pane result" aria-label="导出结果">
+            <section class="pane result" aria-label="界面预览与导出结果">
                 <div class="tabs">
-                    <button data-view="json" aria-pressed="true">JSON UI</button>
+                    <button data-view="preview" aria-pressed="true">界面预览</button>
+                    <button data-view="json" aria-pressed="false">JSON UI</button>
                     <button data-view="data" aria-pressed="false">组件数据</button>
                     <button data-view="python" aria-pressed="false">接入代码</button>
-                    <span class="spacer"></span><button class="action" id="copy">复制</button>
+                    <span class="spacer"></span>
+                    <button class="action" id="restart" title="保留代码，重新打开界面并重置状态">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v6h6M3 9a7 7 0 1 1 1 5"/></svg>重置<span>状态</span>
+                    </button>
+                    <button class="action" id="copy" hidden>复制</button>
                 </div>
-                <pre id="output" tabindex="0"></pre>
+                <section id="preview" aria-label="交互预览">
+                    <div class="tools" aria-label="预览设置">
+                        <label class="screen">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v11H2zM10 14v3m-4 0h8"/></svg>
+                            <select id="viewport" aria-label="预览尺寸">
+                                <option value="432x243">432 × 243</option>
+                                <option value="512x288">512 × 288</option>
+                                <option value="640x360">640 × 360</option>
+                                <option value="800x600">800 × 600</option>
+                                <option value="360x640">360 × 640</option>
+                                <option value="auto">跟随窗口</option>
+                            </select>
+                        </label>
+                        <span class="spacer"></span>
+                        <button id="zoomOut" title="缩小" aria-label="缩小"><svg viewBox="0 0 20 20"><path d="M3 10h14"/></svg></button>
+                        <button id="fit" title="适应窗口" aria-label="适应窗口">适应</button>
+                        <button id="zoomIn" title="放大" aria-label="放大"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14"/></svg></button>
+                        <span class="divider"></span>
+                        <button id="backdrop" title="切换预览背景" aria-label="切换预览背景">
+                            <svg viewBox="0 0 20 20"><path d="M2 2h16v16H2z"/><path fill="currentColor" stroke="none" d="M2 2h8v8H2zM10 10h8v8h-8z"/></svg>
+                        </button>
+                        <button id="expand" title="展开预览" aria-label="展开预览" aria-pressed="false">
+                            <svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>
+                        </button>
+                    </div>
+                    <div id="canvas">
+                        <div id="screen">
+                            <iframe id="frame" title="FormUI 界面预览" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                        </div>
+                        <div id="notice">
+                            <span id="reason" role="status">正在加载预览…</span>
+                            <button id="reopen" hidden>重新打开</button>
+                        </div>
+                    </div>
+                    <div class="hint" id="hint">浏览器预览 · 实际效果以游戏为准</div>
+                </section>
+                <pre id="output" tabindex="0" hidden></pre>
                 <div class="foot"><span role="status" id="status"></span><span id="size"></span></div>
             </section>
         </section>

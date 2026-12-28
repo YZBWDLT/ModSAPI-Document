@@ -1,4 +1,4 @@
-@font-face {font-family:Ten;src:url('/fonts/Minecraft-Ten.otf') format('opentype');font-display:swap}
+@font-face {font-family:Ten;src:url('../../fonts/Minecraft-Ten.otf') format('opentype');font-display:swap}
 * {box-sizing:border-box}
 :root {
   --line:#191a1b;
@@ -82,4 +82,88 @@ code {font-size:14px;color:#fff;overflow-wrap:anywhere}
   .name input {flex:1;min-width:0}
   .toolbar button {padding-inline:8px;font-size:12px}
   #numbers {width:36px;padding-right:7px}
+}
+
+[hidden] {display:none!important}
+.result {grid-template-columns:minmax(0,1fr)}
+#restart,.tools,.screen,#notice {display:flex;align-items:center}
+#restart svg {margin-right:6px}
+#restart svg,.tools svg {width:17px;height:17px;flex-shrink:0}
+#preview {
+  display:grid;min-height:0;grid-template-rows:42px minmax(0,1fr) 30px;background:#202124;
+}
+#preview.expanded {position:fixed;inset:0;z-index:5;grid-template-rows:50px minmax(0,1fr) 32px}
+body:has(.expanded) {overflow:hidden}
+.tools {padding:0 12px;gap:3px;background:#303133;border-bottom:2px solid var(--line)}
+.tools button,.screen {height:29px;color:#e6e7e8;font-size:13px}
+.tools button {min-width:29px;display:grid;place-items:center}
+.tools button:hover:enabled,.screen:hover {color:#fff;background:#48494a;box-shadow:inset 0 -2px #171719}
+.tools button:active:enabled {background:#1d1e20;box-shadow:inset 0 2px #111}
+.tools button[aria-pressed=true],#fit.auto {color:var(--accent)}
+#fit {font-variant-numeric:tabular-nums;min-width:52px}
+.screen {gap:6px;padding-left:6px}
+.screen select {
+  appearance:none;background:transparent;color:inherit;font:inherit;border:none;cursor:pointer;
+  height:100%;padding:0 22px 0 0;min-width:100px;
+}
+.screen option {background:#303133;color:#fff}
+.screen::after {content:"";margin:0 10px 4px -20px;width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);pointer-events:none}
+.divider {height:17px;border-left:1px solid #646567;margin:0 6px}
+#canvas {
+  min-width:0;position:relative;overflow:auto;display:grid;place-items:center;
+  grid-template-columns:minmax(max-content,1fr);grid-template-rows:minmax(max-content,1fr);
+  background:radial-gradient(#ffffff19 .9px,transparent 1px) center / 14px 14px,#1a1b1d;
+  scrollbar-color:#6a6b6e #17181a;scrollbar-width:thin;
+}
+#screen {
+  position:relative;overflow:hidden;outline:1px solid #79848e80;
+  background:radial-gradient(ellipse at 85% 105%,#236264 0%,transparent 70%),
+    linear-gradient(145deg,#445679,#252d48 64%,#17253a);
+  box-shadow:0 4px 12px #0005;
+}
+#screen.light {background:#eef1f4}
+#screen.checker {background:conic-gradient(#414346 25%,#333537 0 50%,#414346 0 75%,#333537 0) 0 0/20px 20px}
+#screen.dark {background:#141517}
+#frame {border:0;display:block;transform-origin:0 0;position:absolute;inset:0}
+#notice {position:absolute;inset:0;flex-direction:column;justify-content:center;gap:16px;padding:15px;background:#202123;text-align:center}
+#reason {white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;color:#e0e2e4}
+#notice button {background:#3c8527;box-shadow:inset 0 -4px #1d4d0f,inset 2px 2px #fff3;padding:7px 17px 10px}
+#notice button:hover {outline:2px solid white}
+.hint {font-size:12px;color:#c0c2c5;text-align:center;line-height:30px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 8px}
+@media(max-width:1100px) {
+  .result .tabs {gap:14px;padding:0 12px}
+}
+@media(max-width:540px) {
+  .result .tabs {gap:10px;padding:0 9px}
+  .tools {padding:0 6px;gap:1px}
+  .divider {margin:0 3px}
+  #restart span,.screen svg {display:none}
+  .screen select {min-width:94px}
+  #restart svg {width:14px;margin-right:4px}
+  .foot {white-space:nowrap;overflow:hidden}
+  #status {overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:365px) {
+  #restart svg,.tools .divider {display:none}
+  .result .tabs {gap:7px;padding:0 6px}
+  .tools button {min-width:26px}
+  #fit {min-width:42px}
+  .screen {padding:0}
+}
+@media(max-width:925px) {
+  .result {grid-row:1}
+  .result:has([data-view=preview][aria-pressed=true]) {height:clamp(378px,calc(53vw + 192px),540px)}
+}
+@media(max-width:540px) {
+  .toolbar {padding-block:16px 13px}
+  .toolbar .hud {font-size:12px;gap:3px}
+  .toolbar .hud input {width:16px;height:16px;margin:0 2px}
+  .toolbar button {height:39px;padding-inline:6px}
+  .toolbar .primary {gap:4px}
+  .toolbar .spacer {display:block;flex:1 0 0}
+  .toolbar {gap:7px}
+}
+@media(max-width:365px) {
+  .toolbar .primary svg,.toolbar .spacer {display:none}
+  .toolbar {justify-content:space-between}
 }
