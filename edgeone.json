@@ -1,0 +1,5 @@
+{
+  "installCommand": "echo 'Using prebuilt static files'",
+  "buildCommand": "test -s index.html && test -s modsapi/index.html && test -s blocklysapi/index.html && test -s formui/index.html && test -s projects-index.json",
+  "outputDirectory": "./"
+}
