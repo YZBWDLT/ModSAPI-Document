@@ -1,4 +1,0 @@
-{
-const note = input().trim();
-player.sendMessage(note || "你好，" + player.name + "！");
-}

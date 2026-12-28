@@ -1,5 +1,0 @@
-{
-const {x, y, z} = player.location;
-const pos = [x, y, z].map(Math.floor).join(" ");
-player.onScreenDisplay.setActionBar(player.dimension.id + "  " + pos);
-}

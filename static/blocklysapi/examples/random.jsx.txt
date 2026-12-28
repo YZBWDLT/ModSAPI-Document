@@ -1,3 +1,0 @@
-{
-console.log("点数", mc.randomInt(1, 6));
-}

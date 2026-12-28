@@ -1,5 +1,0 @@
-{
-world.afterEvents.chatSend.subscribe(({ sender, message }) => {
-    console.log(sender.name, message);
-});
-}

@@ -1,3 +1,0 @@
-{
-player.sendMessage("你好，世界！");
-}
