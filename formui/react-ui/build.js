@@ -2,7 +2,8 @@
 
 // 页面初次预览不加载 Python。只在用户选择打包时在独立 Worker 中运行编译器。
 const FormUIBuild = (() => {
-    const base = new URL('runtime/', document.currentScript.src)
+    const loader = document.currentScript
+    const base = new URL('runtime/', loader.src)
     let pending
 
     function load() {
@@ -11,7 +12,10 @@ const FormUIBuild = (() => {
             pending = Promise.all(['worker', 'python', 'stdlib', 'library'].map(key =>
                 new Promise((resolve, reject) => {
                     const script = document.createElement('script')
-                    script.src = new URL(key + '.js', base)
+                    // 官网按文件内容标记版本。独立使用时仍可直接加载同级 runtime 目录。
+                    const url = new URL(key + '.js', base)
+                    if (loader.dataset[key]) url.searchParams.set('v', loader.dataset[key])
+                    script.src = url
                     function done() {
                         script.remove()
                         if (runtime[key]) resolve()

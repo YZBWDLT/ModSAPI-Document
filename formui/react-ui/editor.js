@@ -126,6 +126,9 @@ function convert() {
     try {
         const namespace = byId('namespace').value.trim()
         result = FormUIReact.compile(files.jsx, {namespace, css: files.css})
+        if (!result?.program?.entry || !result.program.components?.[result.program.entry]) {
+            throw new Error('JSX 解析库与编辑器版本不一致，请保留源码后刷新页面。')
+        }
         byId('location').textContent = 'resource/' + uiPath()
         byId('size').textContent = '未预编译'
         byId('status').textContent = '已解析 · ' + result.entry + ' · ' + result.components.length + ' 个组件'

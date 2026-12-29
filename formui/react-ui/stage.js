@@ -86,7 +86,7 @@ function createPreview() {
     }
     let loading
     function boot() {
-        frame.src = 'preview.html'
+        frame.src = frame.dataset.preview || 'preview.html'
         clearTimeout(loading)
         loading = setTimeout(() => {
             if (!ready) notice('预览资源未加载，仍可查看和导出 JSON UI。', '重新加载')
