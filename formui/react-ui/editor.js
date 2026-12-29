@@ -7,6 +7,7 @@ const files = {...sample}
 let source = 'jsx'
 let view = 'preview'
 let result = null
+let packaged = null
 let timer
 const preview = createPreview()
 
@@ -68,9 +69,9 @@ function renderOutput() {
     if (view === 'python') {
         const hud = byId('hud').checked ? 'True' : 'False'
         output.textContent = [
-            '# 将 ' + result.fileName + ' 放入 resource/ui/',
+            packaged ? '# 按 ZIP 内接入说明合入 behavior 和 resource' : '# 将 ' + result.fileName + ' 放入 resource/ui/',
             '# 在 ui/_ui_defs.json 的 ui_defs 数组中加入',
-            '# "' + result.uiDef + '"',
+            '# "' + (packaged ? packaged.report.uiDef : result.uiDef) + '"',
             '',
             'from .FormUI import react as React',
             '',
@@ -85,7 +86,7 @@ function renderOutput() {
         ].join('\n')
     } else {
         const data = result.jsonUI.content.controls[0].react_data.text
-        highlight(JSON.stringify(view === 'json' ? result.jsonUI : JSON.parse(data.slice(6)), null, 2))
+        highlight(JSON.stringify(view === 'json' ? (packaged?.jsonUI || result.jsonUI) : JSON.parse(data.slice(6)), null, 2))
     }
     byId('copy').textContent = '复制'
 }
@@ -100,6 +101,7 @@ function selectView(name) {
 }
 
 function showError(error) {
+    packaged = null
     result = null
     output.closest('.pane').classList.add('error')
     preview.clear()
@@ -108,10 +110,11 @@ function showError(error) {
     byId('status').textContent = '转换失败'
     byId('size').textContent = ''
     byId('location').textContent = 'resource/ui/'
-    byId('save').disabled = byId('copy').disabled = true
+    byId('packOpen').disabled = byId('save').disabled = byId('copy').disabled = true
 }
 
 function convert() {
+    packaged = null
     clearTimeout(timer)
     try {
         const namespace = byId('namespace').value.trim()
@@ -120,7 +123,7 @@ function convert() {
         const bytes = new Blob([JSON.stringify(result.jsonUI, null, 2)]).size
         byId('size').textContent = (bytes / 1024).toFixed(1) + ' KiB'
         byId('status').textContent = '已转换 · ' + result.entry + ' · ' + result.components.length + ' 个组件'
-        byId('copy').disabled = byId('save').disabled = false
+        byId('copy').disabled = byId('packOpen').disabled = byId('save').disabled = false
         output.closest('.pane').classList.remove('error')
         preview.load(JSON.parse(result.jsonUI.content.controls[0].react_data.text.slice(6)))
         renderOutput()
@@ -130,10 +133,11 @@ function convert() {
 }
 
 function changed() {
+    packaged = null
     files[source] = editor.value
     updateLines()
     clearTimeout(timer)
-    byId('save').disabled = byId('copy').disabled = true
+    byId('packOpen').disabled = byId('save').disabled = byId('copy').disabled = true
     timer = setTimeout(convert, 180)
 }
 
@@ -158,7 +162,10 @@ byId('guide').onclick = () => {
     selectView('python')
     output.scrollIntoView({block: 'nearest'})
 }
-byId('hud').onchange = () => selectView('python')
+byId('hud').onchange = () => {
+    if (packaged) convert()
+    selectView('python')
+}
 byId('restart').onclick = () => preview.reset()
 byId('reset').onclick = () => {
     if ((files.jsx !== sample.jsx || files.css !== sample.css) &&

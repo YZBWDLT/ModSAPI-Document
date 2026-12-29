@@ -124,12 +124,30 @@ function createCompiler(parser) {
         'onFocus', 'onBlur', 'onScroll', 'onSubmit', 'onMoveIn', 'onMoveOut', 'onReset',
         'onToggle', 'onBeforeToggle', 'onInvalid', 'onClose', 'onCancel', 'onKeyDown', 'onKeyUp',
         'onPointerDown', 'onPointerMove', 'onPointerUp', 'onPointerCancel', 'onWheel',
-        'onGotPointerCapture', 'onLostPointerCapture'
+        'onGotPointerCapture', 'onLostPointerCapture', 'onDragStart', 'onDrag', 'onDragEnd', 'onDragCancel'
     ])
     const operators = new Set(['+', '-', '*', '/', '%', '===', '!==', '==', '!=',
         '<', '<=', '>', '>=', '&&', '||', '??'])
     const reserved = new Set(['__proto__', 'prototype', 'constructor'])
+    const hookNames = ['useState', 'useRef', 'useEffect', 'useMemo', 'useCallback']
+    const iterators = new Set(['map', 'filter', 'find', 'findIndex', 'some', 'every'])
+    const methods = new Map([
+        ['includes', [1, 2]], ['indexOf', [1, 2]], ['slice', [0, 2]], ['join', [0, 1]],
+        ['startsWith', [1, 1]], ['endsWith', [1, 1]], ['trim', [0, 0]],
+        ['toLowerCase', [0, 0]], ['toUpperCase', [0, 0]], ['toFixed', [0, 1]]
+    ])
+    const builtins = new Map([
+        ['String', [1, 1]], ['Number', [1, 1]], ['Boolean', [1, 1]], ['Array.isArray', [1, 1]],
+        ['Math.floor', [1, 1]], ['Math.ceil', [1, 1]], ['Math.round', [1, 1]],
+        ['Math.abs', [1, 1]], ['Math.max', [1, 128]], ['Math.min', [1, 128]]
+    ])
+    const annotations = new Set(['TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression', 'TSTypeAssertion'])
     const isFunction = node => ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionExpression'].includes(node.type)
+
+    function unwrap(node) {
+        while (node && annotations.has(node.type)) node = node.expression
+        return node
+    }
 
     function fail(node, message) {
         const position = node && node.loc && node.loc.start
@@ -159,16 +177,6 @@ function createCompiler(parser) {
         return node.type === 'MemberExpression' && !node.computed && node.property.name === name
     }
 
-    function blockResult(fn) {
-        if (fn.async || fn.generator) fail(fn, '暂不支持异步函数或生成器')
-        if (fn.body.type !== 'BlockStatement') return fn.body
-        const items = fn.body.body
-        if (items.length !== 1 || items[0].type !== 'ReturnStatement' || !items[0].argument) {
-            fail(fn, '此处的回调应直接返回一个表达式')
-        }
-        return items[0].argument
-    }
-
     function jsxText(value) {
         const lines = value.replace(/\t/g, ' ').split(/\r\n?|\n/)
         return lines.map((line, i) => {
@@ -185,6 +193,7 @@ function createCompiler(parser) {
             this.react = react
             this.locals = new Set()
             this.setters = new Set()
+            this.refs = new Set()
             this.children = new Set()
         }
 
@@ -196,8 +205,42 @@ function createCompiler(parser) {
             return result
         }
 
+        hook(node) {
+            if (!node || node.type !== 'CallExpression') return
+            const fn = node.callee
+            if (fn.type === 'Identifier') return this.hooks.get(fn.name)
+            if (fn.type === 'MemberExpression' && !fn.computed && this.react.has(fn.object.name) &&
+                    hookNames.includes(fn.property.name)) return fn.property.name
+        }
+
+        call(node) {
+            const fn = node.callee
+            const args = node.arguments
+            const expr = arg => this.expression(arg)
+            const memberName = fn.type === 'MemberExpression' && !fn.computed && fn.property.name
+            const name = fn.type === 'Identifier' ? fn.name : memberName && fn.object.name + '.' + memberName
+            if (this.hook(node)) fail(node, 'Hook 只能在组件顶层使用')
+            if (memberName && iterators.has(memberName)) {
+                if (args.length !== 1) fail(node, memberName + ' 需要一个回调')
+                return ['each', memberName, expr(fn.object), expr(args[0])]
+            }
+            if (memberName === 'reduce') {
+                if (!args.length || args.length > 2) fail(node, 'reduce 需要回调和可选初始值')
+                return ['reduce', expr(fn.object), expr(args[0]), args.slice(1).map(expr)]
+            }
+            const builtin = builtins.has(name) && !this.locals.has(name.split('.')[0])
+            const limit = builtin ? builtins.get(name) : methods.get(memberName)
+            if (limit) {
+                if (args.length < limit[0] || args.length > limit[1]) fail(node, '调用参数数量不正确')
+                return builtin ? ['builtin', name, args.map(expr)] : ['method', memberName, expr(fn.object), args.map(expr)]
+            }
+            if (fn.type === 'Identifier' && this.locals.has(fn.name)) return ['invoke', expr(fn), args.map(expr)]
+            fail(node, '不支持的函数调用 ' + (name || fn.type))
+        }
+
         expression(node) {
             if (!node) fail(node, '表达式不能为空')
+            node = unwrap(node)
             const expr = value => this.expression(value)
             switch (node.type) {
                 case 'StringLiteral':
@@ -211,6 +254,7 @@ function createCompiler(parser) {
                 case 'Identifier':
                     if (node.name === 'undefined') return null
                     if (node.name === 'closeUI' && !this.locals.has(node.name)) return ['handler', '', [['close']]]
+                    if (this.setters.has(node.name) && !this.locals.has(node.name)) return ['setter', node.name]
                     if (!this.locals.has(node.name)) fail(node, '未声明的变量 ' + node.name)
                     return ['read', node.name]
                 case 'JSXElement':
@@ -227,6 +271,14 @@ function createCompiler(parser) {
                     return ['text', parts]
                 }
                 case 'ObjectExpression': {
+                    if (node.properties.some(item => item.type === 'SpreadElement' || item.computed)) {
+                        return ['merge', node.properties.map(item => {
+                            if (item.type === 'SpreadElement') return [null, expr(item.argument)]
+                            if (item.type !== 'ObjectProperty') fail(item, '不支持对象方法')
+                            const key = item.computed ? ['text', [expr(item.key)]] : property(item.key)
+                            return [key, expr(item.value)]
+                        })]
+                    }
                     const result = Object.create(null)
                     for (const item of node.properties) {
                         if (item.type !== 'ObjectProperty' || item.computed) fail(item, '对象只支持静态字段')
@@ -235,6 +287,11 @@ function createCompiler(parser) {
                     return ['dict', result]
                 }
                 case 'ArrayExpression':
+                    if (node.elements.some(item => !item)) fail(node, '数组不支持空槽')
+                    if (node.elements.some(item => item.type === 'SpreadElement')) {
+                        return ['concat', node.elements.map(item => item.type === 'SpreadElement'
+                            ? [true, expr(item.argument)] : [false, expr(item)])]
+                    }
                     return ['list', node.elements.map(expr)]
                 case 'MemberExpression':
                 case 'OptionalMemberExpression':
@@ -252,22 +309,8 @@ function createCompiler(parser) {
                 case 'FunctionExpression':
                 case 'FunctionDeclaration':
                     return this.handler(node)
-                case 'CallExpression': {
-                    const args = node.arguments
-                    if (member(node.callee, 'map') && args.length === 1 && isFunction(args[0])) {
-                        const fn = args[0]
-                        const params = fn.params.map(identifier)
-                        if (params.length > 2) fail(fn, 'map 只支持元素和索引两个参数')
-                        const items = expr(node.callee.object)
-                        const content = this.scope(params, () => expr(blockResult(fn)))
-                        return ['map', items, params[0] || '', params[1] || '', content]
-                    }
-                    if (node.callee.type === 'Identifier' && node.callee.name === 'String' && args.length === 1) {
-                        return ['text', [expr(args[0])]]
-                    }
-                    fail(node, '表达式中只支持数组 map 和 String，状态更新请放入事件回调')
-                    break
-                }
+                case 'CallExpression':
+                    return this.call(node)
                 default:
                     fail(node, '暂不支持 ' + node.type)
             }
@@ -275,7 +318,7 @@ function createCompiler(parser) {
 
         element(node) {
             let tag = ''
-            const attrs = Object.create(null)
+            let attrs = Object.create(null)
             if (node.type === 'JSXElement') {
                 const opening = node.openingElement
                 const name = opening.name
@@ -299,8 +342,13 @@ function createCompiler(parser) {
                 } else if (['script', 'iframe', 'object', 'embed', 'link', 'meta'].includes(tag)) {
                     fail(name, '不支持标签 ' + tag)
                 }
+                const spread = opening.attributes.some(attr => attr.type === 'JSXSpreadAttribute')
+                if (spread) attrs = ['merge', []]
                 for (const attr of opening.attributes) {
-                    if (attr.type !== 'JSXAttribute') fail(attr, '请逐项声明属性，暂不支持展开')
+                    if (attr.type === 'JSXSpreadAttribute') {
+                        attrs[1].push([null, this.expression(attr.argument)])
+                        continue
+                    }
                     const key = property(attr.name)
                     if (key === 'dangerouslySetInnerHTML' || key === 'ref') fail(attr, '不支持属性 ' + key)
                     if (/^on[A-Z]/.test(key) && !events.has(key.replace(/Capture$/, '')) && !this.names.has(tag)) {
@@ -309,7 +357,9 @@ function createCompiler(parser) {
                     if (/^on[A-Z]/.test(key) && (!attr.value || attr.value.type !== 'JSXExpressionContainer')) {
                         fail(attr, '事件属性请使用 JSX 回调')
                     }
-                    attrs[key] = attr.value ? this.expression(attr.value) : true
+                    const value = attr.value ? this.expression(attr.value) : true
+                    if (spread) attrs[1].push([key, value])
+                    else attrs[key] = value
                 }
             }
             const children = []
@@ -325,37 +375,125 @@ function createCompiler(parser) {
         }
 
         handler(fn) {
-            if (fn.async || fn.generator || fn.params.length > 1) fail(fn, '事件只接收一个参数')
-            const event = fn.params.length ? identifier(fn.params[0]) : ''
-            return ['handler', event, this.scope([event], () => this.actions(fn.body, event))]
+            if (fn.async || fn.generator) fail(fn, '回调暂不支持异步函数和生成器')
+            const bindings = []
+            fn.params.forEach((param, index) => {
+                if (param.type === 'ObjectPattern') {
+                    for (const item of param.properties) {
+                        if (item.type !== 'ObjectProperty' || item.computed) fail(item, '请使用普通字段解构')
+                        bindings.push([identifier(item.value), index, property(item.key)])
+                    }
+                } else bindings.push([identifier(param), index, null])
+            })
+            const event = fn.params[0]?.type === 'Identifier' ? fn.params[0].name : ''
+            const simple = fn.params.length <= 1 && (!fn.params.length || event)
+            const body = fn.body.type === 'BlockStatement' ? fn.body : {type: 'ReturnStatement', argument: fn.body}
+            const actions = this.scope(bindings.map(item => item[0]), () => this.actions(body, event))
+            return ['handler', simple ? event : bindings, actions]
         }
 
         actions(node, event) {
-            if (node.type === 'BlockStatement') return node.body.flatMap(item => this.actions(item, event))
+            if (node.type === 'BlockStatement') {
+                return this.scope([], () => node.body.flatMap(item => this.actions(item, event)))
+            }
+            if (node.type === 'VariableDeclaration') {
+                return node.declarations.map(item => {
+                    const name = identifier(item.id)
+                    if (!item.init) fail(item, '请提供初始值')
+                    const value = this.expression(item.init)
+                    this.locals.add(name)
+                    return ['let', name, value]
+                })
+            }
             if (node.type === 'ExpressionStatement') return this.actions(node.expression, event)
             if (node.type === 'EmptyStatement') return []
             if (node.type === 'IfStatement') {
                 return [['if', this.expression(node.test), this.actions(node.consequent, event),
                     node.alternate ? this.actions(node.alternate, event) : []]]
             }
-            if (node.type !== 'CallExpression') fail(node, '事件支持设置状态、if、关闭界面及调用已声明的回调')
+            const returning = node.type === 'ReturnStatement'
+            if (returning) {
+                if (!node.argument) return [['return', null]]
+                node = unwrap(node.argument)
+            }
+            const finish = operation => returning ? [operation, ['return', null]] : [operation]
+            if (node.type === 'AssignmentExpression' || node.type === 'UpdateExpression') {
+                const ref = node.left || node.argument
+                if (!member(ref, 'current') || !this.refs.has(ref.object.name)) {
+                    fail(node, '只允许写入 useRef 返回值的 current')
+                }
+                const operator = node.operator
+                if (!['=', '+=', '-=', '*=', '/=', '%=', '++', '--'].includes(operator)) fail(node, '不支持此赋值运算符')
+                const right = node.right ? this.expression(node.right) : 1
+                const value = operator === '=' ? right : ['op', operator[0], this.expression(ref), right]
+                return finish(['writeRef', ref.object.name, value])
+            }
+            if (node.type !== 'CallExpression') {
+                if (returning) return [['return', this.expression(node)]]
+                fail(node, '事件支持声明变量、设置状态、if、关闭界面及调用已声明的回调')
+            }
             const callee = node.callee
             const args = node.arguments
-            if (callee.type === 'Identifier' && this.setters.has(callee.name)) {
+            if (callee.type === 'Identifier' && this.setters.has(callee.name) && !this.locals.has(callee.name)) {
                 if (args.length !== 1) fail(node, '状态设置函数接收一个值')
-                if (!isFunction(args[0])) return [['set', callee.name, this.expression(args[0])]]
-                const fn = args[0]
-                if (fn.params.length !== 1) fail(fn, '函数式更新需要一个旧值参数')
-                const param = identifier(fn.params[0])
-                return [['update', callee.name, param, this.scope([param], () => this.expression(blockResult(fn)))]]
+                const arg = unwrap(args[0])
+                if (!isFunction(arg)) return finish(['set', callee.name, this.expression(arg)])
+                if (arg.params.length > 1) fail(arg, '函数式更新只接收一个旧值参数')
+                return finish(['updater', callee.name, this.handler(arg)])
             }
-            if (callee.type === 'Identifier' && callee.name === 'closeUI' && !args.length) return [['close']]
+            if (callee.type === 'Identifier' && callee.name === 'closeUI' && !args.length) return finish(['close'])
             if (callee.type === 'MemberExpression' && !callee.computed && callee.object.name === event &&
                 ['preventDefault', 'stopPropagation'].includes(callee.property.name) && !args.length) {
-                return [[callee.property.name]]
+                return finish([callee.property.name])
             }
-            if (args.length > 1) fail(node, '回调最多接收一个参数')
-            return [['call', this.expression(callee), args.length ? this.expression(args[0]) : null]]
+            if (this.hook(node)) fail(node, 'Hook 只能在组件顶层使用')
+            const local = callee.type === 'Identifier' && this.locals.has(callee.name)
+            const callback = callee.type === 'MemberExpression' && !callee.computed && /^on[A-Z]/.test(callee.property.name)
+            if (!local && !callback) {
+                if (returning) return [['return', this.expression(node)]]
+                fail(node, '只能调用当前组件声明的回调')
+            }
+            return [[returning ? 'returnCall' : 'callArgs', this.expression(callee), args.map(arg => this.expression(arg))]]
+        }
+
+        dependencies(call) {
+            if (call.arguments.length > 2) fail(call, 'Hook 最多接收两个参数')
+            const item = call.arguments[1]
+            return item ? this.expression(item) : null
+        }
+
+        initialize(declaration) {
+            const value = unwrap(declaration.init)
+            if (!value) fail(declaration, '请提供初始值')
+            const hook = this.hook(value)
+            if (hook === 'useState') {
+                const names = declaration.id
+                if (names.type !== 'ArrayPattern' || names.elements.length !== 2 || value.arguments.length > 1) {
+                    fail(declaration, '请使用 const [value, setValue] = useState(初始值)')
+                }
+                const name = identifier(names.elements[0])
+                const setter = identifier(names.elements[1])
+                const arg = unwrap(value.arguments[0])
+                const initial = arg && isFunction(arg) ? ['invoke', this.handler(arg), []] : arg && this.expression(arg)
+                this.setters.add(setter)
+                this.locals.add(name)
+                return ['state', name, setter, initial ?? null]
+            }
+            const name = identifier(declaration.id)
+            let init
+            if (hook === 'useRef') {
+                if (value.arguments.length > 1) fail(value, 'useRef 最多接收一个初始值')
+                init = ['ref', name, value.arguments.length ? this.expression(value.arguments[0]) : null]
+                this.refs.add(name)
+            } else if (hook === 'useMemo' || hook === 'useCallback') {
+                if (!value.arguments.length) fail(value, hook + ' 需要回调函数')
+                const fn = this.expression(value.arguments[0])
+                init = [hook === 'useMemo' ? 'memo' : 'callback', name, fn, this.dependencies(value)]
+            } else {
+                init = ['let', name, this.expression(value)]
+            }
+            this.locals.add(name)
+            return init
         }
 
         compile(fn, globals) {
@@ -380,6 +518,7 @@ function createCompiler(parser) {
                 fail(fn, '组件最后需要 return JSX')
             }
             const init = []
+            let early = false
             for (const statement of [...globals, ...body]) {
                 if (statement.type === 'FunctionDeclaration') {
                     const name = identifier(statement.id)
@@ -387,30 +526,26 @@ function createCompiler(parser) {
                     this.locals.add(name)
                     continue
                 }
-                if (statement.type === 'EmptyStatement') continue
-                if (statement.type !== 'VariableDeclaration') fail(statement, '组件中支持声明常量、useState 和事件函数')
+                if (['EmptyStatement', 'TSTypeAliasDeclaration', 'TSInterfaceDeclaration'].includes(statement.type)) continue
+                if (statement.type === 'IfStatement' && !statement.alternate) {
+                    const yes = statement.consequent
+                    const ret = yes.type === 'BlockStatement' && yes.body.length === 1 ? yes.body[0] : yes
+                    if (ret.type !== 'ReturnStatement') fail(statement, '组件中的 if 只支持提前返回')
+                    init.push(['early', this.expression(statement.test), ret.argument ? this.expression(ret.argument) : null])
+                    early = true
+                    continue
+                }
+                if (statement.type === 'ExpressionStatement' && this.hook(statement.expression) === 'useEffect') {
+                    if (early) fail(statement, 'Hook 需要放在条件返回之前')
+                    const call = statement.expression
+                    if (!call.arguments.length) fail(call, 'useEffect 需要回调函数')
+                    init.push(['effect', this.expression(call.arguments[0]), this.dependencies(call)])
+                    continue
+                }
+                if (statement.type !== 'VariableDeclaration') fail(statement, '组件顶层支持变量、Hook、条件返回和事件函数')
                 for (const declaration of statement.declarations) {
-                    const value = declaration.init
-                    if (!value) fail(declaration, '请提供初始值')
-                    const call = value.type === 'CallExpression' && value.callee
-                    if (call && ((call.type === 'Identifier' && this.hooks.has(call.name)) ||
-                        (member(call, 'useState') && this.react.has(call.object.name)))) {
-                        const names = declaration.id
-                        if (names.type !== 'ArrayPattern' || names.elements.length !== 2 || value.arguments.length > 1) {
-                            fail(declaration, '请使用 const [value, setValue] = useState(初始值)')
-                        }
-                        const name = identifier(names.elements[0])
-                        const setter = identifier(names.elements[1])
-                        const arg = value.arguments[0]
-                        const initial = arg && isFunction(arg) ? blockResult(arg) : arg
-                        init.push(['state', name, setter, initial ? this.expression(initial) : null])
-                        this.setters.add(setter)
-                        this.locals.add(name)
-                    } else {
-                        const name = identifier(declaration.id)
-                        init.push(['let', name, this.expression(value)])
-                        this.locals.add(name)
-                    }
+                    if (early && this.hook(unwrap(declaration.init))) fail(declaration, 'Hook 需要放在条件返回之前')
+                    init.push(this.initialize(declaration))
                 }
             }
             const result = last.type === 'ReturnStatement' ? last.argument : last
@@ -418,38 +553,65 @@ function createCompiler(parser) {
         }
     }
 
-    function program(source, options) {
-        const ast = parser.parse(source, {sourceType: 'module', plugins: ['jsx']})
-        const hooks = new Set(['useState'])
+    function parseModule(source) {
+        if (typeof source !== 'string' || !source.trim()) fail(null, '请先输入 JSX 或 TSX')
+        try {
+            return parser.parse(source, { sourceType: 'module', plugins: ['jsx', 'typescript'] })
+        } catch (error) {
+            if (error.loc) fail({loc: {start: error.loc}}, error.message)
+            throw error
+        }
+    }
+
+    function compileProgram(source, options = {}) {
+        return compileAst(parseModule(source), options)
+    }
+
+    function compileAst(ast, options = {}) {
+        const module = ast && ast.type === 'File' ? ast.program : ast
+        if (!module || module.type !== 'Program') fail(ast, '需要 Babel File 或 Program 语法树')
+        if (options.css != null && typeof options.css !== 'string') fail(null, 'css 必须是字符串')
+        const hooks = new Map(hookNames.map(name => [name, name]))
         const react = new Set(['React'])
         const components = new Map()
         const globals = []
+        const exportedName = module.body.find(item => item.type === 'ExportDefaultDeclaration')?.declaration?.name
         let main = ''
-        for (const statement of ast.program.body) {
+        for (const statement of module.body) {
             if (statement.type === 'ImportDeclaration') {
+                if (statement.importKind === 'type') continue
                 if (statement.source.value !== 'react') fail(statement, '只支持从 react 导入，样式请放进 CSS 输入框')
                 for (const item of statement.specifiers) {
+                    if (item.importKind === 'type') continue
                     if (item.type !== 'ImportSpecifier' || item.imported.name === 'default') react.add(item.local.name)
-                    else if (item.imported.name === 'useState') hooks.add(item.local.name)
+                    else if (hookNames.includes(item.imported.name)) hooks.set(item.local.name, item.imported.name)
                     else if (item.imported.name !== 'Fragment' || item.local.name !== 'Fragment') {
-                        fail(item, '目前支持 React、Fragment 和 useState')
+                        fail(item, '暂不支持从 React 导入 ' + item.imported.name)
                     }
                 }
                 continue
             }
             const exported = statement.type === 'ExportDefaultDeclaration'
-            const node = exported || statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement
+            if (statement.exportKind === 'type') continue
+            const node = unwrap(exported || statement.type === 'ExportNamedDeclaration' ? statement.declaration : statement)
             if (!node) fail(statement, '请直接导出函数组件')
+            if (['TSTypeAliasDeclaration', 'TSInterfaceDeclaration'].includes(node.type)) continue
             if (exported && node.type === 'Identifier') {
                 main = node.name
             } else if (isFunction(node)) {
                 const name = node.id ? identifier(node.id) : 'App'
+                if (!exported && !/^[A-Z]/.test(name) && options.entry !== name && exportedName !== name) {
+                    globals.push(node)
+                    continue
+                }
                 components.set(name, node)
                 if (exported) main = name
             } else if (node.type === 'VariableDeclaration') {
                 for (const item of node.declarations) {
                     const name = identifier(item.id)
-                    if (item.init && isFunction(item.init) && /^[A-Z]/.test(name)) components.set(name, item.init)
+                    const value = unwrap(item.init)
+                    if (value && isFunction(value) && (/^[A-Z]/.test(name) ||
+                            exportedName === name || options.entry === name)) components.set(name, value)
                     else globals.push({type: 'VariableDeclaration', declarations: [item]})
                 }
             } else if (node.type === 'ExpressionStatement' && ['JSXElement', 'JSXFragment'].includes(node.expression.type)) {
@@ -457,6 +619,13 @@ function createCompiler(parser) {
                 components.set('App', {params: [], body: node.expression})
             } else if (node.type !== 'EmptyStatement') {
                 fail(node, '顶层只接受 React 导入、常量、函数组件或一段 JSX')
+            }
+        }
+        if (!components.size) {
+            const first = globals.find(item => item.type === 'FunctionDeclaration')
+            if (first) {
+                components.set(identifier(first.id), first)
+                globals.splice(globals.indexOf(first), 1)
             }
         }
         const entry = options.entry || main || (components.has('App') ? 'App' : components.keys().next().value)
@@ -526,7 +695,7 @@ function createCompiler(parser) {
         const tree = source && typeof source === 'object'
         if (!tree && (typeof source !== 'string' || !source.trim())) fail(null, '请先输入 JSX 或元素树')
         if (options.css != null && typeof options.css !== 'string') fail(null, 'css 必须是字符串')
-        const data = tree ? treeProgram(source, options) : program(source, options)
+        const data = tree ? treeProgram(source, options) : compileProgram(source, options)
         // 避免颜色码、文本绑定和本地化改变载荷。JSON 解码后还原原字符。
         const payload = JSON.stringify(data).replace(/[^\x20-\x7e]|[$#%]/g,
             ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
@@ -593,7 +762,7 @@ function createCompiler(parser) {
         return visit(root)
     }
 
-    return Object.freeze({compile, toJSONUI, stringify, capture})
+    return Object.freeze({parseModule, compileProgram, compileAst, compile, toJSONUI, stringify, capture})
 }
 
 const parser = (function (exports) {

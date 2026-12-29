@@ -3,13 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src blob:; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <title>FormUI · JSX 转换器</title>
     <link rel="stylesheet" href="editor.css">
     <script defer src="formui-react.js"></script>
     <script defer src="example/profile.js"></script>
     <script defer src="stage.js"></script>
+    <script defer src="asset-input.js"></script>
+    <script defer src="build.js"></script>
     <script defer src="editor.js"></script>
+    <script defer src="package.js"></script>
 </head>
 <body>
     <header>
@@ -25,8 +28,9 @@
             <span class="spacer"></span>
             <input id="file" type="file" accept=".jsx,.js,.css,.txt" hidden>
             <button id="open">导入文件</button>
-            <button class="primary" id="save" disabled>
-                <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 JSON UI
+            <button id="save" title="单文件，由游戏运行时创建控件" disabled>仅导出 JSON</button>
+            <button class="primary" id="packOpen" disabled>
+                <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>预编译 ZIP
             </button>
         </section>
         <section class="panes">
@@ -96,8 +100,66 @@
         </section>
         <footer>
             <p>放入 <code id="location"></code>，将路径添加到 <code>ui/_ui_defs.json</code> 的 <code>ui_defs</code>。<button id="guide">查看接入代码 →</button></p>
-            <span class="offline">本地转换 · 无需联网</span>
+            <span class="offline">本地处理 · 源码不上传</span>
         </footer>
     </main>
+    <dialog id="pack" aria-labelledby="packTitle">
+        <div class="pack-title">
+            <h2 id="packTitle">预编译资源包</h2>
+            <button id="dismiss" aria-label="关闭"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M4 4l12 12M4 16 16 4"/></svg></button>
+        </div>
+        <div class="pack-body">
+            <div class="identity"><strong id="packName"></strong><span id="packSize"></span></div>
+            <fieldset id="settings">
+                <p>按预览尺寸生成原生控件，附带资源和配套的 FormUI 运行库。</p>
+                <div class="pack-line">
+                    <label for="fontMode">高清字库</label>
+                    <select id="fontMode">
+                        <option value="auto">自动选择（推荐）</option>
+                        <option value="subset">仅保留采样和补充字符</option>
+                        <option value="full">完整字库</option>
+                        <option value="none">不打包高清字库</option>
+                    </select>
+                </div>
+                <div class="pack-line">
+                    <label for="fontChars">补充字符</label>
+                    <input id="fontChars" placeholder="可选，例如 0123456789" spellcheck="false">
+                </div>
+                <div class="pack-line">
+                    <label for="addAssets">本地素材</label>
+                    <div class="asset-row">
+                        <input id="assets" type="file" accept=".css,.png,.jpg,.jpeg,.svg,.bmp,.webp" multiple hidden>
+                        <input id="folder" type="file" webkitdirectory multiple hidden>
+                        <button id="addAssets">选文件</button>
+                        <button id="addFolder">选目录</button>
+                        <button id="clearAssets" hidden>清空</button>
+                    </div>
+                </div>
+                <p class="muted" id="assetInfo"></p>
+                <details id="sampling">
+                    <summary>交互与动画采样</summary>
+                    <label for="clicks">按顺序点击，每行一个 CSS 选择器</label>
+                    <textarea id="clicks" rows="2" placeholder=".actions button:first-child" spellcheck="false"></textarea>
+                    <label for="times">动画时间点（秒，逗号分隔）</label>
+                    <input id="times" placeholder="0.25, 0.5, 1" spellcheck="false">
+                </details>
+            </fieldset>
+            <div id="summary" hidden>
+                <h3 id="verified"></h3>
+                <div id="parts"></div>
+                <p id="fontsUsed"></p>
+                <p>将 ZIP 中的 behavior 和 resource 合入已有项目，按「接入说明.txt」合并界面登记和材质。多个界面使用同一字库时请统一编译。</p>
+                <p id="warnings"></p>
+            </div>
+            <div role="status" id="packState"></div>
+        </div>
+        <div class="toolbar">
+            <button id="back" hidden>调整参数</button>
+            <span class="spacer"></span>
+            <button id="inspect" hidden>查看 JSON UI</button>
+            <button id="start" class="primary">开始编译</button>
+            <button id="download" class="primary" hidden>下载 ZIP</button>
+        </div>
+    </dialog>
 </body>
 </html>

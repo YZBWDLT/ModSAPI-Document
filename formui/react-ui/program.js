@@ -6,8 +6,9 @@ function createPreviewProgram(data, change, close) {
     const reserved = new Set(['__proto__', 'prototype', 'constructor'])
     const handlers = new WeakMap()
     const elements = new WeakSet()
+    const refs = new WeakSet()
     let previous = new Map()
-    let steps, remaining
+    let steps, remaining, calls
     let closed = false
 
     if (data.version !== 1 || !data.components || !own(data.components, data.entry)) {
@@ -17,10 +18,12 @@ function createPreviewProgram(data, change, close) {
     function resetBudget() {
         steps = 32768
         remaining = 262144
+        calls = 0
     }
 
-    function spend() {
-        if (--steps < 0) throw new Error('界面指令过多，请拆分组件。')
+    function spend(amount = 1) {
+        steps -= amount
+        if (steps < 0) throw new Error('界面指令过多，请拆分组件。')
     }
 
     function text(value) {
@@ -84,6 +87,73 @@ function createPreviewProgram(data, change, close) {
         return {parent, values: Object.create(null), setters: parent.setters}
     }
 
+    function array(value) {
+        if (!Array.isArray(value) || value.length > 2048) throw new Error('需要不超过 2048 项的数组。')
+        return value
+    }
+
+    function numeric(value) {
+        return number(value === null || typeof value === 'string' ? Number(value) : value)
+    }
+
+    function builtin(name, args) {
+        if (args.length === 1) {
+            const value = args[0]
+            switch (name) {
+                case 'String': return text(value)
+                case 'Number': return numeric(value)
+                case 'Boolean': return Boolean(value)
+                case 'Array.isArray': return Array.isArray(value)
+                case 'Math.abs': return Math.abs(numeric(value))
+                case 'Math.floor': return Math.floor(numeric(value))
+                case 'Math.ceil': return Math.ceil(numeric(value))
+                case 'Math.round': return Math.round(numeric(value))
+            }
+        }
+        if (args.length && args.length <= 128) {
+            if (name === 'Math.max') return Math.max(...args.map(numeric))
+            if (name === 'Math.min') return Math.min(...args.map(numeric))
+        }
+        throw new Error('不支持的内置函数或参数数量。')
+    }
+
+    function method(name, value, args) {
+        const string = typeof value === 'string'
+        if (string && !args.length) {
+            if (name === 'trim') return text(value.trim())
+            if (name === 'toLowerCase') return text(value.toLowerCase())
+            if (name === 'toUpperCase') return text(value.toUpperCase())
+        }
+        if (string && args.length === 1) {
+            if (name === 'startsWith') return value.startsWith(text(args[0]))
+            if (name === 'endsWith') return value.endsWith(text(args[0]))
+        }
+        if (Array.isArray(value)) {
+            spend(array(value).length)
+            if (name === 'join' && args.length <= 1) {
+                const separator = args.length ? text(args[0]) : ','
+                remaining -= Math.max(0, value.length - 1) * separator.length
+                if (remaining < 0) throw new Error('界面文本过长。')
+                return value.map(item => item == null ? '' : text(item)).join(separator)
+            }
+        }
+        if (string || Array.isArray(value)) {
+            if (name === 'slice' && args.length <= 2) {
+                const result = value.slice(...args.map(numeric))
+                return string ? text(result) : result
+            }
+            if ((name === 'includes' || name === 'indexOf') && args.length && args.length <= 2) {
+                const index = value.indexOf(string ? text(args[0]) : args[0], args.length === 2 ? numeric(args[1]) : 0)
+                return name === 'includes' ? index !== -1 : index
+            }
+        }
+        if (name === 'toFixed' && args.length <= 1) {
+            const digits = args.length ? Math.trunc(numeric(args[0])) : 0
+            if (digits >= 0 && digits <= 100) return text(number(value).toFixed(digits))
+        }
+        throw new Error('不支持此类型的方法或参数数量。')
+    }
+
     function fields(source, scope, depth) {
         const result = Object.create(null)
         for (const [name, value] of Object.entries(source)) {
@@ -107,15 +177,47 @@ function createPreviewProgram(data, change, close) {
                 }
                 throw new Error('未声明的变量 ' + a)
             case 'at': return field(get(a), get(b))
-            case 'list': return a.map(get)
+            case 'list': return array(a).map(get)
             case 'dict': return fields(a, scope, depth)
+            case 'concat': {
+                const list = []
+                for (const [spread, input] of a) {
+                    const value = get(input)
+                    for (const part of spread ? array(value) : [value]) {
+                        spend()
+                        list.push(part)
+                        array(list)
+                    }
+                }
+                return list
+            }
+            case 'merge': {
+                const result = Object.create(null)
+                for (const [key, input] of a) {
+                    const value = get(input)
+                    if (key !== null) {
+                        const name = get(key)
+                        if (typeof name !== 'string' || reserved.has(name)) throw new Error('无效的属性名。')
+                        result[name] = value
+                    } else if (value != null && !['boolean', 'number'].includes(typeof value)) {
+                        if (typeof value !== 'object' || Array.isArray(value) || elements.has(value)) {
+                            throw new Error('展开属性需要普通对象。')
+                        }
+                        for (const name in value) {
+                            spend()
+                            if (own(value, name) && !reserved.has(name)) result[name] = field(value, name)
+                        }
+                    }
+                }
+                return result
+            }
             case 'text': return a.map(part => text(get(part))).join('')
             case 'cond': return get(a) ? get(b) : get(c)
             case 'unary': {
                 const value = get(b)
                 if (a === '!') return !value
                 if (a === '+' || a === '-') {
-                    const n = number(value === null || typeof value === 'string' ? Number(value) : value)
+                    const n = numeric(value)
                     return a === '-' ? -n : n
                 }
                 throw new Error('无效的一元运算符。')
@@ -127,6 +229,29 @@ function createPreviewProgram(data, change, close) {
                 if (a === '??') return left ?? get(c)
                 return binary(a, left, get(c))
             }
+            case 'builtin': return builtin(a, b.map(get))
+            case 'method': return method(a, get(b), c.map(get))
+            case 'each': {
+                const list = array(get(b))
+                const callback = get(c)
+                if (!['map', 'filter', 'find', 'findIndex', 'some', 'every'].includes(a)) {
+                    throw new Error('不支持的数组操作。')
+                }
+                const result = Array.prototype[a].call(list, (value, index) => invoke(callback, [value, index, list], null, 0))
+                return result === undefined ? null : result
+            }
+            case 'reduce': {
+                const list = array(get(a))
+                const callback = get(b)
+                if (!c.length && !list.length) throw new Error('空数组的 reduce 需要初始值。')
+                let result = c.length ? get(c[0]) : list[0]
+                for (let i = c.length ? 0 : 1; i < list.length; ++i) {
+                    result = invoke(callback, [result, list[i], i, list], null, 0)
+                }
+                return result
+            }
+            case 'invoke': return invoke(get(a), b.map(get), null, 0)
+            case 'setter': return get(['handler', 'value', [['set', a, ['read', 'value']]]])
             case 'map': {
                 const list = get(a)
                 if (!Array.isArray(list) || list.length > 2048) throw new Error('map 需要不超过 2048 项的数组。')
@@ -142,14 +267,19 @@ function createPreviewProgram(data, change, close) {
                     if (closed) return
                     resetBudget()
                     const context = {event, changed: false}
-                    invoke(handler, event, context, 0)
+                    invoke(handler, [event], context, 0)
                     if (!closed && context.changed) change()
                 }
                 handlers.set(handler, {scope, name: a, actions: b})
                 return handler
             }
             case 'node': {
-                const props = fields(b, scope, depth)
+                const props = Array.isArray(b) ? get(b) : fields(b, scope, depth)
+                if (!props || typeof props !== 'object' || Array.isArray(props) || elements.has(props) ||
+                    own(props, 'ref') || own(props, 'dangerouslySetInnerHTML')) throw new Error('不支持此元素属性。')
+                if (Array.isArray(b)) {
+                    for (const name in props) if (name.startsWith('_')) delete props[name]
+                }
                 let children = c.map(get)
                 if (!children.length && own(props, 'children')) {
                     children = Array.isArray(props.children) ? props.children : [props.children]
@@ -165,12 +295,26 @@ function createPreviewProgram(data, change, close) {
     }
 
     // 只有本次预览生成的回调能被调用。子组件转发参数时仍操作同一个事件。
-    function invoke(handler, arg, context, depth) {
+    function invoke(handler, args, context, depth) {
+        spend()
         const fn = handlers.get(handler)
         if (!fn) throw new Error('只能调用组件中声明的回调。')
         const scope = childScope(fn.scope)
-        if (fn.name) scope.values[fn.name] = arg
-        run(fn.actions, scope, context, depth + 1)
+        if (Array.isArray(fn.name)) {
+            for (const [name, index, key] of fn.name) {
+                spend()
+                const arg = field(args, index)
+                scope.values[name] = key === null ? arg : field(arg, key)
+            }
+        } else if (fn.name) scope.values[fn.name] = args.length ? args[0] : null
+        if (calls >= 48) throw new Error('事件回调嵌套过深。')
+        ++calls
+        try {
+            const result = run(fn.actions, scope, context, depth + 1)
+            return result ? result.value : null
+        } finally {
+            --calls
+        }
     }
 
     function run(actions, scope, context, depth) {
@@ -178,13 +322,33 @@ function createPreviewProgram(data, change, close) {
         for (const [kind, a, b, c] of actions) {
             if (closed) return
             spend()
+            if (!context && !['let', 'return', 'if', 'call', 'callArgs', 'returnCall'].includes(kind)) {
+                throw new Error('计算表达式的回调不能修改状态或执行事件。')
+            }
             switch (kind) {
-                case 'if':
-                    run(read(a, scope) ? b : c, scope, context, depth + 1)
+                case 'let':
+                    scope.values[a] = read(b, scope)
                     break
+                case 'return': return {value: read(a, scope)}
+                case 'writeRef': {
+                    const ref = read(['read', a], scope)
+                    if (!refs.has(ref)) throw new Error('只能修改 useRef 的 current。')
+                    ref.current = read(b, scope)
+                    break
+                }
+                case 'if': {
+                    const result = run(read(a, scope) ? b : c, childScope(scope), context, depth + 1)
+                    if (result) return result
+                    break
+                }
                 case 'call':
-                    invoke(read(a, scope), read(b, scope), context, depth)
+                case 'callArgs':
+                case 'returnCall': {
+                    const args = kind === 'call' ? [read(b, scope)] : b.map(item => read(item, scope))
+                    const value = invoke(read(a, scope), args, context, depth)
+                    if (kind === 'returnCall') return {value}
                     break
+                }
                 case 'close':
                     closed = true
                     close()
@@ -196,11 +360,14 @@ function createPreviewProgram(data, change, close) {
                     context.event.stopPropagation()
                     break
                 case 'set':
+                case 'updater':
                 case 'update': {
                     const state = scope.setters.get(a)
                     if (!state) throw new Error('未声明的状态更新函数。')
                     let value
-                    if (kind === 'update') {
+                    if (kind === 'updater') {
+                        value = invoke(read(b, scope), [state.value], null, depth)
+                    } else if (kind === 'update') {
                         const child = childScope(scope)
                         child.values[b] = state.value
                         value = read(c, child)
@@ -229,13 +396,36 @@ function createPreviewProgram(data, change, close) {
         }
         for (const [kind, name, setter, initial] of definition.init) {
             spend()
-            if (kind === 'let') {
+            if (kind === 'early') {
+                if (read(name, scope)) return read(setter, scope)
+            } else if (kind === 'let') {
                 values[name] = read(setter, scope)
             } else if (kind === 'state') {
                 if (!states.has(name)) states.set(name, {value: read(initial, scope)})
                 const state = states.get(name)
                 values[name] = state.value
                 scope.setters.set(setter, state)
+            } else if (kind === 'ref') {
+                if (!states.has(name)) {
+                    const ref = {current: read(setter, scope)}
+                    refs.add(ref)
+                    states.set(name, ref)
+                }
+                values[name] = states.get(name)
+            } else if (kind === 'memo' || kind === 'callback') {
+                const deps = read(initial, scope)
+                const cache = states.get(name)
+                if (deps !== null) spend(array(deps).length)
+                if (!cache || !deps || !cache.deps || deps.length !== cache.deps.length ||
+                    deps.some((item, index) => !Object.is(item, cache.deps[index]))) {
+                    const callback = read(setter, scope)
+                    if (!handlers.has(callback)) throw new Error('需要组件中声明的回调。')
+                    const value = kind === 'memo' ? invoke(callback, [], null, 0) : callback
+                    states.set(name, {value, deps})
+                }
+                values[name] = states.get(name).value
+            } else if (kind === 'effect') {
+                throw new Error('网页预览暂不执行 useEffect，请在游戏内验证副作用。')
             } else {
                 throw new Error('预览暂不支持此组件初始化指令。')
             }
