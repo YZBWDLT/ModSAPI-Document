@@ -1,6 +1,6 @@
 'use strict'
 
-// 预览和游戏读取同一份 FUIR1 数据。只解释转换器输出的指令。
+// 预览和预编译共用组件数据，只解释转换器输出的指令。
 function createPreviewProgram(data, change, close) {
     const own = (value, name) => Object.prototype.hasOwnProperty.call(value, name)
     const reserved = new Set(['__proto__', 'prototype', 'constructor'])

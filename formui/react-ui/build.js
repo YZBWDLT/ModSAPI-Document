@@ -30,9 +30,8 @@ const FormUIBuild = (() => {
 
     async function build(result, settings = {}, progress = () => {}, signal) {
         const {files = [], ...config} = settings
-        const marker = result.jsonUI.content.controls[0].react_data.text
-        if (!marker.startsWith('FUIR1|')) throw new Error('需要 JSX 转换器的组件数据。')
-        const options = {...config, namespace: result.namespace, program: JSON.parse(marker.slice(6))}
+        if (result?.program?.version !== 1) throw new Error('请使用配套的 JSX 转换库重新解析源码。')
+        const options = {...config, namespace: result.namespace, program: result.program}
         signal?.throwIfAborted()
         progress('检查本地图片和样式表…')
         const assets = await prepareAssets(files, 4, signal)

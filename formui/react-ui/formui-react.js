@@ -695,37 +695,9 @@ function createCompiler(parser) {
         const tree = source && typeof source === 'object'
         if (!tree && (typeof source !== 'string' || !source.trim())) fail(null, '请先输入 JSX 或元素树')
         if (options.css != null && typeof options.css !== 'string') fail(null, 'css 必须是字符串')
-        const data = tree ? treeProgram(source, options) : compileProgram(source, options)
-        // 避免颜色码、文本绑定和本地化改变载荷。JSON 解码后还原原字符。
-        const payload = JSON.stringify(data).replace(/[^\x20-\x7e]|[$#%]/g,
-            ch => '\\u' + ch.charCodeAt(0).toString(16).padStart(4, '0'))
-        if (payload.length > 262144) fail(null, '导出内容超过 256 KiB，请拆分组件或缩短样式')
-        const panel = () => [{['panel@' + namespace + '.content']: {}}]
-        const jsonUI = {
-            namespace,
-            content: {
-                type: 'panel', anchor_from: 'top_left', anchor_to: 'top_left', size: ['100%', '100%'],
-                controls: [{react_data: {
-                    type: 'label', anchor_from: 'top_left', anchor_to: 'top_left',
-                    offset: [-100000, -100000], size: [1, 1], visible: false,
-                    localize: false, text: 'FUIR1|' + payload
-                }}]
-            },
-            screen: {type: 'screen', is_showing_menu: true, controls: panel()},
-            hud: {type: 'panel', size: ['100%', '100%'], controls: panel()}
-        }
-        return {
-            namespace, jsonUI, fileName: namespace + '.json', uiDef: 'ui/' + namespace + '.json',
-            entry: data.entry, components: Object.keys(data.components)
-        }
-    }
-
-    function toJSONUI(source, options) {
-        return compile(source, options).jsonUI
-    }
-
-    function stringify(source, options, space = 2) {
-        return JSON.stringify(toJSONUI(source, options), null, space)
+        // 预览和预编译共享同一份组件指令。原生控件由布局采样后统一生成。
+        const program = tree ? treeProgram(source, options) : compileProgram(source, options)
+        return {namespace, program, entry: program.entry, components: Object.keys(program.components)}
     }
 
     // 组件完成渲染后取宿主元素。事件只导出绑定名，不序列化函数或内联脚本。
@@ -762,7 +734,7 @@ function createCompiler(parser) {
         return visit(root)
     }
 
-    return Object.freeze({parseModule, compileProgram, compileAst, compile, toJSONUI, stringify, capture})
+    return Object.freeze({parseModule, compileProgram, compileAst, compile, capture})
 }
 
 const parser = (function (exports) {

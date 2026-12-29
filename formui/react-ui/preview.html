@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JVRnWpBP+FU7a2RVELIVkSHkzqYHO3G7rsbjKuFOeeU=' 'sha256-uN8i7Z89rFD8mU0+j30lfReCjxrTnV3jaLVkLPpmLVw='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Gv6I+IuOTbpLIeBr+jSZMePXL+ga4S+wFR/4XHkQaeA=' 'sha256-uN8i7Z89rFD8mU0+j30lfReCjxrTnV3jaLVkLPpmLVw='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
     <title>FormUI 预览</title>
     <style>
         html,body {width:100%;height:100%;margin:0}
@@ -32,7 +32,7 @@
 </head>
 <body><script>'use strict'
 
-// 预览和游戏读取同一份 FUIR1 数据。只解释转换器输出的指令。
+// 预览和预编译共用组件数据，只解释转换器输出的指令。
 function createPreviewProgram(data, change, close) {
     const own = (value, name) => Object.prototype.hasOwnProperty.call(value, name)
     const reserved = new Set(['__proto__', 'prototype', 'constructor'])

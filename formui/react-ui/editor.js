@@ -55,23 +55,30 @@ function highlight(text) {
     output.replaceChildren(fragment)
 }
 
+function uiPath() {
+    return packaged ? packaged.report.uiDef : 'ui/formui_generated/react/' + result.namespace + '.json'
+}
+
 function renderOutput() {
     const show = view === 'preview'
     const active = show && !!result
-    byId('copy').hidden = show
+    const pending = view === 'json' && !!result && !packaged
+    byId('pending').hidden = !pending
+    byId('copy').hidden = show || pending || !result
     byId('restart').hidden = !show
     byId('restart').disabled = !result
     byId('preview').hidden = !active
-    output.hidden = active
+    output.hidden = active || pending
+    if (pending) output.replaceChildren()
     if (!active) preview.collapse()
-    if (!result || show) return
+    if (!result || show || pending) return
     const name = result.namespace
     if (view === 'python') {
         const hud = byId('hud').checked ? 'True' : 'False'
         output.textContent = [
-            packaged ? '# 按 ZIP 内接入说明合入 behavior 和 resource' : '# 将 ' + result.fileName + ' 放入 resource/ui/',
+            '# 按 ZIP 内接入说明合入 behavior 和 resource',
             '# 在 ui/_ui_defs.json 的 ui_defs 数组中加入',
-            '# "' + (packaged ? packaged.report.uiDef : result.uiDef) + '"',
+            '# "' + uiPath() + '"',
             '',
             'from .FormUI import react as React',
             '',
@@ -85,8 +92,7 @@ function renderOutput() {
             "# React.closeUI('" + name + "')"
         ].join('\n')
     } else {
-        const data = result.jsonUI.content.controls[0].react_data.text
-        highlight(JSON.stringify(view === 'json' ? (packaged?.jsonUI || result.jsonUI) : JSON.parse(data.slice(6)), null, 2))
+        highlight(JSON.stringify(packaged.jsonUI, null, 2))
     }
     byId('copy').textContent = '复制'
 }
@@ -109,23 +115,23 @@ function showError(error) {
     output.textContent = error.message
     byId('status').textContent = '转换失败'
     byId('size').textContent = ''
-    byId('location').textContent = 'resource/ui/'
-    byId('packOpen').disabled = byId('save').disabled = byId('copy').disabled = true
+    byId('location').textContent = ''
+    byId('packOpen').disabled = byId('copy').disabled = true
 }
 
 function convert() {
     packaged = null
+    output.replaceChildren()
     clearTimeout(timer)
     try {
         const namespace = byId('namespace').value.trim()
         result = FormUIReact.compile(files.jsx, {namespace, css: files.css})
-        byId('location').textContent = 'resource/' + result.uiDef
-        const bytes = new Blob([JSON.stringify(result.jsonUI, null, 2)]).size
-        byId('size').textContent = (bytes / 1024).toFixed(1) + ' KiB'
-        byId('status').textContent = '已转换 · ' + result.entry + ' · ' + result.components.length + ' 个组件'
-        byId('copy').disabled = byId('packOpen').disabled = byId('save').disabled = false
+        byId('location').textContent = 'resource/' + uiPath()
+        byId('size').textContent = '未预编译'
+        byId('status').textContent = '已解析 · ' + result.entry + ' · ' + result.components.length + ' 个组件'
+        byId('copy').disabled = byId('packOpen').disabled = false
         output.closest('.pane').classList.remove('error')
-        preview.load(JSON.parse(result.jsonUI.content.controls[0].react_data.text.slice(6)))
+        preview.load(result.program)
         renderOutput()
     } catch (error) {
         showError(error)
@@ -134,10 +140,15 @@ function convert() {
 
 function changed() {
     packaged = null
+    byId('status').textContent = '正在解析…'
+    byId('size').textContent = ''
+    byId('location').textContent = ''
+    if (view !== 'preview') output.replaceChildren()
+    if (view === 'json') renderOutput()
     files[source] = editor.value
     updateLines()
     clearTimeout(timer)
-    byId('packOpen').disabled = byId('save').disabled = byId('copy').disabled = true
+    byId('packOpen').disabled = byId('copy').disabled = true
     timer = setTimeout(convert, 180)
 }
 
@@ -158,6 +169,10 @@ editor.onkeydown = event => {
     }
 }
 byId('namespace').oninput = changed
+byId('compileHere').onclick = () => byId('packOpen').click()
+byId('viewport').addEventListener('change', () => {
+    if (packaged) convert()
+})
 byId('guide').onclick = () => {
     selectView('python')
     output.scrollIntoView({block: 'nearest'})
@@ -206,15 +221,6 @@ byId('copy').onclick = async () => {
         selection.addRange(range)
         byId('copy').textContent = '按 Ctrl+C 复制'
     }
-}
-byId('save').onclick = () => {
-    if (!result) return
-    const file = new Blob([JSON.stringify(result.jsonUI, null, 2) + '\n'], {type: 'application/json'})
-    const link = document.createElement('a')
-    link.href = URL.createObjectURL(file)
-    link.download = result.fileName
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000)
 }
 selectSource('jsx')
 convert()

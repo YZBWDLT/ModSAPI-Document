@@ -19,7 +19,7 @@
         <a class="brand" href="/formui/"><img src="../../img/formui-pixel.svg" alt="" width="40" height="40">FormUI</a>
         <span class="rule"></span><h1>JSX 转换器</h1>
         <nav><a href="/docs/extra_lib/FormUI/jsx/" target="_blank">使用说明 ↗</a>
-            <a class="download" href="formui-react.js" download>下载 JS 库</a></nav>
+            <a class="download" href="formui-react.js" download>下载 JSX 解析库</a></nav>
     </header>
     <main>
         <section class="toolbar" aria-label="导出设置">
@@ -28,7 +28,6 @@
             <span class="spacer"></span>
             <input id="file" type="file" accept=".jsx,.js,.css,.txt" hidden>
             <button id="open">导入文件</button>
-            <button id="save" title="单文件，由游戏运行时创建控件" disabled>仅导出 JSON</button>
             <button class="primary" id="packOpen" disabled>
                 <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>预编译 ZIP
             </button>
@@ -50,7 +49,6 @@
                 <div class="tabs">
                     <button data-view="preview" aria-pressed="true">界面预览</button>
                     <button data-view="json" aria-pressed="false">JSON UI</button>
-                    <button data-view="data" aria-pressed="false">组件数据</button>
                     <button data-view="python" aria-pressed="false">接入代码</button>
                     <span class="spacer"></span>
                     <button class="action" id="restart" title="保留代码，重新打开界面并重置状态">
@@ -94,12 +92,20 @@
                     </div>
                     <div class="hint" id="hint">浏览器预览 · 实际效果以游戏为准</div>
                 </section>
+                <div id="pending" hidden>
+                    <svg width="44" height="44" viewBox="0 0 32 32" aria-hidden="true">
+                        <path d="M5 3h15l7 7v19H5zM19 3v8h8M13 15l-4 4 4 4m6-8 4 4-4 4"/>
+                    </svg>
+                    <strong>还没有生成 JSON UI</strong>
+                    <p>预编译会采样界面布局，生成可复用的原生控件。</p>
+                    <button id="compileHere">预编译 ZIP</button>
+                </div>
                 <pre id="output" tabindex="0" hidden></pre>
                 <div class="foot"><span role="status" id="status"></span><span id="size"></span></div>
             </section>
         </section>
         <footer>
-            <p>放入 <code id="location"></code>，将路径添加到 <code>ui/_ui_defs.json</code> 的 <code>ui_defs</code>。<button id="guide">查看接入代码 →</button></p>
+            <p><code id="location"></code> 按 ZIP 内的接入说明合并资源。<button id="guide">查看接入代码 →</button></p>
             <span class="offline">本地处理 · 源码不上传</span>
         </footer>
     </main>
